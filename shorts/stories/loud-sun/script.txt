@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.18
+# How to write lines: see stories/eiffel-tower/script.txt
+
+What if you could / hear* / the Sun*? ~0.35
+The Sun is / incredibly loud*. ~0.1 / But sound / can't cross / empty* space. ~0.25
+So let's fill it / with air*. ~0.45
+One scientist / worked it out. ~0.1 / You'd hear about / {100|one hundred} decibels*. ~0.25
+That's nearly / a rock concert*. ~0.12 / All day*. / Every day*. ~0.3
+You'd have to shout* / just to say / hello*. ~0.35
+And if the Sun / went out*? ~0.25
+The light would stop / in {8|eight} minutes*. ~0.2 / The noise* / would go on / for {14|fourteen} years*. ~0.35
+So next time / it's nice and quiet*, / say thank you* / to empty space*. ~1.7

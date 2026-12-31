@@ -85,3 +85,20 @@ export function dog(c, p = {}) {
   const e = p.ears || 0; blob(c, c => { c.moveTo(-20, -66); c.bezierCurveTo(-90, -80 - e * 90, -116, -10 - e * 130, -86, 40 - e * 150); c.bezierCurveTo(-50, 30 - e * 90, -30, -10, -20, -66); c.closePath(); }, D, 11);
   c.restore(); c.restore();
 }
+
+// the Sun, a rock star about 900 across, centred on 0,0. Pose: spin (rays), loud (0..1, rays stretch), shades, guitar, strum, off (0..1, gone grey)
+export function sun(c, p = {}) {
+  const n = 14, L = p.loud || 0, l = (p.look || 0) * 40, col = p.off ? '#8a86a0' : '#ffc42e', ray = p.off ? '#6d6985' : '#ff8f2a';
+  c.save(); c.translate(0, p.bob || 0); c.rotate(p.tilt || 0);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + (p.spin || 0), r = 395 + L * (30 + 45 * Math.sin((p.t || 0) * 40 + i * 2.1)), w = .15; if (p.off && i % 3) continue; blob(c, c => { c.moveTo(Math.cos(a - w) * 285, Math.sin(a - w) * 285); c.lineTo(Math.cos(a) * r, Math.sin(a) * r); c.lineTo(Math.cos(a + w) * 285, Math.sin(a + w) * 285); c.closePath(); }, ray, 14); }
+  blob(c, c => c.arc(0, 0, 278, 0, 7), col, 16); c.save(); c.beginPath(); c.arc(0, 0, 270, 0, 7); c.clip(); const g = c.createRadialGradient(-80, -110, 40, 0, 0, 290); g.addColorStop(0, 'rgba(255,250,200,.75)'); g.addColorStop(.6, 'rgba(255,220,90,0)'); g.addColorStop(1, 'rgba(230,80,20,.5)'); if (!p.off) { c.fillStyle = g; c.fillRect(-300, -300, 600, 600); } c.restore();
+  if (!p.off) { c.fillStyle = 'rgba(255,90,50,.4)'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(l + s * 175, 30, 44, 30, 0, 0, 7); c.fill(); } }
+  const o = p.mouth || 0; if (p.scream) { const h = 40 + 120 * p.scream, w = 80 + 40 * p.scream; blob(c, c => c.ellipse(l, 40 + h * .75, w, h, 0, 0, 7), '#7a1a2c', 14); c.save(); c.beginPath(); c.ellipse(l, 40 + h * .75, w - 7, h - 7, 0, 0, 7); c.clip(); c.fillStyle = '#ff6a6a'; c.beginPath(); c.ellipse(l, 40 + h * 1.6, w * .8, h * .6 + Math.sin((p.t || 0) * 60) * 7, 0, 0, 7); c.fill(); c.fillStyle = '#fff8e6'; c.fillRect(l - w, 40 - h * .4, w * 2, h * .38); c.restore(); } else mouth(c, l, 95, { ...p, mouth: o }, 80);
+  if (p.shades) { blob(c, c => { c.moveTo(l - 200, -100); c.lineTo(l + 200, -100); c.lineTo(l + 185, -30); c.quadraticCurveTo(l + 110, 50, l + 28, -40); c.quadraticCurveTo(l, -66, l - 28, -40); c.quadraticCurveTo(l - 110, 50, l - 185, -30); c.closePath(); }, '#2a1b33', 12); line(c, 13, '#fff', c => { c.moveTo(l - 150, -76); c.lineTo(l - 110, -34); c.moveTo(l + 70, -76); c.lineTo(l + 110, -34); }); }
+  else for (const s of [-1, 1]) { eye(c, l + s * 84, -58, p.eyes || {}, 2, col); const b = p.brow || 0; line(c, 20, INK, c => { c.moveTo(l + s * 46, -148 - b * 18); c.lineTo(l + s * 126, -150 - Math.abs(b) * 14); }); }
+  if (p.guitar) { const st = p.strum || 0; c.save(); c.translate(0, 215); c.rotate(-.35);
+    blob(c, c => c.roundRect(60, -26, 380, 46, 8), '#5a3324', 12); blob(c, c => { c.moveTo(430, -44); c.lineTo(520, -56); c.lineTo(530, 34); c.lineTo(430, 36); c.closePath(); }, '#2a1b33', 12);
+    blob(c, c => { c.moveTo(90, -40); c.lineTo(170, -170); c.lineTo(20, -110); c.lineTo(-250, -170); c.lineTo(-170, 0); c.lineTo(-260, 160); c.lineTo(20, 100); c.lineTo(150, 150); c.closePath(); }, '#e0302e', 14); blob(c, c => c.roundRect(-70, -40, 60, 74, 8), '#f4ead0', 9); for (const k of [-12, -3, 6]) line(c, 4, '#fff8e6', c => { c.moveTo(-130, k); c.lineTo(500, k - 6); });
+    c.restore(); for (const [hx, hy, s] of [[-80, 250 + st * 50, -1], [330, 95 + st * 8, 1]]) { for (const [w, q] of [[64, INK], [40, col]]) line(c, w, q, c => { c.moveTo(s * 262, 60); c.quadraticCurveTo(s * 400, 190, hx, hy); }); blob(c, c => c.arc(hx, hy, 40, 0, 7), '#fff3dc', 11); } }
+  c.restore();
+}

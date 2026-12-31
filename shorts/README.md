@@ -4,7 +4,18 @@ Makes vertical 3D cartoon Shorts from code. A script goes in; a finished 1080×1
 
 This folder stands on its own and does not touch the chatbot.
 
-## Build the Eiffel Tower Short
+## The Shorts so far
+
+| Story | What it is about |
+| --- | --- |
+| `eiffel-tower` | True: the man who sold the Eiffel Tower |
+| `canal-plug` | True: the workmen who pulled the plug out of a canal |
+| `bus-jump` | True: the London bus that jumped Tower Bridge |
+| `falling-cloud` | What if a cloud fell on your head? |
+| `no-gravity` | What if gravity quit for one second? |
+| `loud-sun` | What if you could hear the Sun? |
+
+## Build one
 
 ```bash
 cd shorts
@@ -14,15 +25,15 @@ bash make.sh eiffel-tower   # writes out/eiffel-tower.mp4
 
 You need Node, Python 3 and ffmpeg (on Windows, run it inside WSL). `setup.sh` fetches everything else, including Chromium, which draws the frames.
 
-A full build takes about 40 minutes on a 4-core machine without a graphics card. For a quick look, `bash make.sh eiffel-tower 540` makes a smaller draft. If a build is stopped, run it again and it carries on where it left off.
+A full build takes 30 to 60 minutes on a 4-core machine without a graphics card. For a quick look, `bash make.sh eiffel-tower 540` makes a smaller draft. If a build is stopped, run it again and it carries on where it left off.
 
 ## Make a new Short
 
-1. Copy `stories/eiffel-tower` to `stories/your-story`.
+1. Copy a story folder, such as `stories/no-gravity`, to `stories/your-story`.
 2. **`script.txt`**: write the narration. The top of the file explains how to mark captions, key words, pauses and tricky names.
 3. **`cuts.json`**: say which spoken word each shot starts on, as `"shot name": [line, word, seconds to add]`. Lines and words count from 0.
 4. **`shots.js`**: write one function per shot. It picks a set, places the characters and moves the camera.
-5. **`sound.py`**: write the music and effects, timed to the words and cuts.
+5. **`sound.py`**: write the music and effects, timed to the words and cuts. `tools/score.py` has a ready-made band, chords and final mix.
 6. Run `bash make.sh your-story`.
 
 Captions, lip movement and cuts all follow the voice, so changing a line of the script moves everything else with it.
@@ -38,8 +49,9 @@ node tools/render.cjs eiffel-tower build/stills 540 "sold:.1,.9 run:.5"
 | Folder | What it holds |
 | --- | --- |
 | `stories/` | One folder per Short: script, cuts, shots and sound |
-| `sets/` | Places to film in: park with the tower, scrapyard, girders, forger's desk, hotel and salon, night street, police station, Vienna, harbour, office, prison cell, typewriter |
-| `engine/rigs.js` | The cast: Lustig, Poisson, five dealers, police, Capone, the Statue of Liberty, a pigeon and a cat |
+| `sets/` | Places to film in: park with the tower, scrapyard, girders, forger's desk, hotel and salon, night street, police station, Vienna, harbour, office, prison cell, typewriter, canal, meadow, basketball court, Tower Bridge, space |
+| `engine/rigs.js` | The cast: Lustig, Poisson, five dealers, police, Capone, canal and bus crews, people of today, the Statue of Liberty, a pigeon and a cat |
+| `engine/creatures.js` | A duck who is in most of the films, a dog, a fish, an elephant, a cloud, a raindrop and the Sun |
 | `engine/props.js` | Things to hold: suitcase, cash, letters, magnifying glass, whistle and more |
 | `engine/` (the rest) | Camera, lighting, film look, captions, flying paper, coins and snow |
 | `tools/` | Voice, instruments and sound effects, and the frame renderer |

@@ -6,7 +6,7 @@ import { sky } from './parts.js';
 
 define('meadow', root => {
   reseed(31);
-  sky(root, { top: [58, 138, 222], mid: [142, 206, 244], low: [240, 240, 222], dark: [186, 200, 232], light: [255, 255, 250], cover: .54, turn: .4, size: 1024 });
+  const dome = sky(root, { top: [58, 138, 222], mid: [142, 206, 244], low: [240, 240, 222], dark: [186, 200, 232], light: [255, 255, 250], cover: .54, turn: .4, size: 1024 });
   const near = speck('#7fb544', ['#98cb52', '#639638', '#b6da66', '#56862f'], 6000, 3, 18);
   const top = new T.CircleGeometry(30, 64); top.rotateX(-Math.PI / 2); add(root, top, std({ map: tex(near, 9, 9) }), 0, 0, 0);
   // the valley: painted fields with hedges
@@ -39,8 +39,8 @@ define('meadow', root => {
   const puddle = add(root, new T.ShapeGeometry(pt, 24), std({ color: 0x9fd6ee, roughness: .04, metalness: .45, emissive: 0x4a90b8, emissiveIntensity: .35 }), 0, .012, 0, false); puddle.rotation.x = -Math.PI / 2; puddle.visible = false;
   const mudpatch = add(root, new T.ShapeGeometry(pt, 24), std({ map: tex(speck('#8a9a48', ['#a4b45a', '#6f7f38', '#9c8a50'], 3000, 3, 14), 1, 1) }), 0, .006, 0, false); mudpatch.rotation.x = -Math.PI / 2; mudpatch.visible = false;
   return {
-    blades, flowers, balloon, knot, puddle, mudpatch,
-    reset() { for (const o of [balloon, knot, puddle, mudpatch]) o.visible = false; blades.visible = flowers.visible = true; },
+    dome, blades, flowers, balloon, knot, puddle, mudpatch,
+    reset() { for (const o of [balloon, knot, puddle, mudpatch]) o.visible = false; blades.visible = flowers.visible = true; dome.material.color.set(0xf4f4f4); },
     bag(x, y, z, r, t, wob = 1, squash = 0) { // the water balloon: wobbling, hanging a little
       balloon.visible = knot.visible = true; const q = bg.attributes.position;
       for (let i = 0; i < q.count; i++) { const X = B0[i * 3], Y = B0[i * 3 + 1], Z = B0[i * 3 + 2], a = Math.atan2(Z, X), w = 1 + wob * (.028 * Math.sin(a * 3 + t * 7) * (1 - Y * Y) + .03 * Math.sin(Y * 4 - t * 9)), s = 1 + .07 * -Y; q.setXYZ(i, X * w * s * (1 + squash * .5), Y * (1 - squash * .6) * (1 + wob * .02 * Math.sin(t * 8)), Z * w * s * (1 + squash * .5)); }
