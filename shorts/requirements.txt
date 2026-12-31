@@ -1,0 +1,5 @@
+# tested with numpy 2.6, scipy 1.18, onnx 1.24 and onnxruntime 1.32 on Python 3.13
+numpy
+scipy
+onnx
+onnxruntime

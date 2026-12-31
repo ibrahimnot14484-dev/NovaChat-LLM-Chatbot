@@ -1,0 +1,25 @@
+# voice: bm_george
+# speed: 1.18
+#
+# One line = one breath of narration. How to write a line:
+#   /             starts a new caption
+#   word*         highlights the word in the caption
+#   {show|say}    shows one thing, says another
+#   {show|=IPA}   shows the word, uses this exact pronunciation
+#   ~0.3          adds a pause (seconds), inside a line or at its end
+
+In {1925*|nineteen twenty five}, / this man / sold* / the Eiffel* Tower*. ~0.12
+Tiny {problem.|=pɹˈɒbləm.} ~0.12 / It wasn't his*. ~0.22
+Victor {Lustig*|=lˈuːstɪɡ} / had read that / the tower was / rusting*, / and {costing|=kˈɒstɪŋ} Paris / a fortune*. ~0.18
+So, the story goes, / he forged* some / government papers, / and invited / {6|six} scrap dealers / to a fancy* hotel. ~0.24
+Gentlemen, / the tower is / coming down*. / {7,000|Seven thousand} tons* / of iron, / for sale*. / But keep it / secret*. ~0.22
+One of them, / André {Poisson,*|=pwɑsˈɔn,} / {got|=ɡɒt} suspicious*. ~0.16
+So {Lustig|=lˈuːstɪɡ} did / something genius*. / He asked for / a bribe*. ~0.2
+And {Poisson|=pwɑsˈɔn} relaxed*. / Only a real / official would be / that crooked*! ~0.18
+{Lustig|=lˈuːstɪɡ} took / the cash*, / and ran*. ~0.14
+He hid in Vienna*, / and waited for / the headlines*. ~0.15 / Nothing*. ~0.42
+{Poisson|=pwɑsˈɔn} was too / embarrassed* / to tell a soul. ~0.2
+So {Lustig|=lˈuːstɪɡ} went / back to Paris, / and tried to / sell it / again*! ~0.3
+This time, / someone called / the police*! ~0.42
+He escaped / to America*, / {conned|=kˈɒnd} / Al Capone*, / and ended up / in Alcatraz*. ~0.3
+And when he died, / his death certificate / listed his {job|=ʤˈɒb} as: ~0.3 / apprentice* / salesman*. ~1.5
