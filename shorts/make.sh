@@ -24,10 +24,11 @@ src=$(cat engine/* sets/* "stories/$story"/*.js* "$b/voice.json" | openssl dgst 
 if [ "$src" != "$(cat "$f/source" 2>/dev/null)" ]; then rm -f "$f"/*.jpg; echo "$src" > "$f/source"; fi
 total=$(node -p "Math.floor(require('./$b/cuts.json').duration * 30)")
 trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
-while sleep 30; do echo "    $(find "$f" -name '*.jpg' | wc -l) of $total"; done &
+while sleep 30; do echo "    $(find "$f" -name '*.jpg' | wc -l) of $total"; done & progress=$!
 workers=()
 for ((k = 0; k < jobs; k++)); do node tools/render.cjs "$story" "$f" "$width" all "$k" "$jobs" & workers+=($!); done
 for w in "${workers[@]}"; do wait "$w"; done
+kill "$progress" 2>/dev/null || true; wait "$progress" 2>/dev/null || true
 
 echo "4/4 Video"
 ffmpeg -v error -y -framerate 30 -i "$f/%05d.jpg" -i "$b/mix.wav" -af loudnorm=I=-14:TP=-1.5 -ar 48000 \

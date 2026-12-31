@@ -14,7 +14,7 @@ bash make.sh eiffel-tower   # writes out/eiffel-tower.mp4
 
 You need Node, Python 3 and ffmpeg (on Windows, run it inside WSL). `setup.sh` fetches everything else, including Chromium, which draws the frames.
 
-A full build takes about 30 minutes on a 4-core machine without a graphics card. For a quick look, `bash make.sh eiffel-tower 540` makes a smaller draft. If a build is stopped, run it again and it carries on where it left off.
+A full build takes about 40 minutes on a 4-core machine without a graphics card. For a quick look, `bash make.sh eiffel-tower 540` makes a smaller draft. If a build is stopped, run it again and it carries on where it left off.
 
 ## Make a new Short
 

@@ -45,7 +45,7 @@ define('typewriter', root => {
   });
   const pic = group(paper, -.275, -.228, .006); pic.rotation.z = .05; const plain = panel(pic, std({ map: tex(shot({ mouth: 0 })) }), 0, 0, 0, .288, .36), wink = panel(pic, std({ map: tex(shot({ winkL: 1, mouth: .5, tilt: .07 })) }), 0, 0, .001, .288, .36);
   const clip = [[-.03, .215, -.03, .11], [.03, .235, .03, .1], [-.03, .215, .03, .235], [.012, .2, .012, .12]].map(([a, b, x, y]) => beam(V(a, b, .012), V(x, y, .012), .011, '#aeb6c2')); inst(pic, BOX, std({ metalness: .6, roughness: .3 }), clip);
-  const sold = panel(paper, std({ map: tex(inkStamp('SOLD')), transparent: true, roughness: .6, polygonOffset: true, polygonOffsetFactor: -3 }), .1, -.5, .012, .92, .39); sold.rotation.z = .2; sold.castShadow = false;
+  const sold = panel(paper, std({ map: tex(inkStamp('SOLD')), transparent: true, roughness: .6, polygonOffset: true, polygonOffsetFactor: -3 }), .015, -.5, .012, .92, .39); sold.rotation.z = .2; sold.castShadow = false;
 
   // ---------- roller and carriage
   const rubber = std({ color: 0x2a2730, roughness: .5 }), chrome = std({ color: 0xd5dae2, metalness: .75, roughness: .22 }), black = std({ color: 0x1d1a22, roughness: .22, metalness: .25 }), roll = cyl(root, rubber, 0, -.03, -.115, .1, 1.24); roll.rotation.z = Math.PI / 2;
