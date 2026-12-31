@@ -100,3 +100,18 @@ export const cigar = (c, x, y, a = 0) => {
   c.save(); c.translate(x, y); c.rotate(a);
   blob(c, c => c.roundRect(-10, -14, 118, 28, 12), '#7a4a26', 8); blob(c, c => c.rect(20, -14, 18, 28), '#e2a52b', 6); blob(c, c => c.roundRect(92, -14, 30, 28, 10), '#ff7a3c', 7); c.restore();
 };
+// a mug of tea; steam rises with time
+export const mug = (t = 0, col = '#fffaf0', word = '') => (c, x, y) => {
+  c.save(); c.translate(x, y - 16);
+  for (let i = 0; i < 3; i++) { const k = (t * .7 + i / 3) % 1; c.globalAlpha = .5 * Math.sin(k * Math.PI); line(c, 9, '#fff', c => { c.moveTo(-18 + i * 18, -44 - k * 70); c.quadraticCurveTo(-34 + i * 18, -64 - k * 70, -18 + i * 18, -84 - k * 70); }); } c.globalAlpha = 1;
+  line(c, 26, INK, c => c.arc(44, 2, 22, -1.4, 1.4)); line(c, 11, col, c => c.arc(44, 2, 22, -1.4, 1.4));
+  blob(c, c => c.roundRect(-46, -44, 92, 92, 12), col, 10); blob(c, c => c.ellipse(0, -42, 46, 12, 0, 0, 7), '#a8622e', 8);
+  if (word) { c.fillStyle = INK; c.font = '30px Cap'; c.textAlign = 'center'; c.fillText(word, 0, 20, 78); }
+  c.restore();
+};
+export const umbrella = (col = '#d8352a', w = 1) => (c, x, y) => { // held above the head; w opens it (0..1)
+  c.save(); c.translate(x, y); line(c, 20, INK, c => { c.moveTo(0, 30); c.lineTo(0, -330); }); line(c, 8, '#e9dcc4', c => { c.moveTo(0, 28); c.lineTo(0, -330); });
+  const W = 60 + 220 * w, H = 90 + 60 * (1 - w); c.translate(0, -300);
+  blob(c, c => { c.moveTo(-W, 40); c.bezierCurveTo(-W * .9, -H * 1.3, W * .9, -H * 1.3, W, 40); for (const k of [.33, -.33, -1]) c.quadraticCurveTo((k + .33) * W, 6, k * W, 40); c.closePath(); }, col, 12);
+  line(c, 8, INK, c => { c.moveTo(-W * .33, 38); c.quadraticCurveTo(-W * .3, -H * .7, 0, -H * .97); c.quadraticCurveTo(W * .3, -H * .7, W * .33, 38); }); c.restore();
+};

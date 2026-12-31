@@ -58,3 +58,10 @@ export const drift = (t, x = 0, z = -3.5) => leaves((i, o) => {
   o.rotation.set(t * 2 + i, t * 1.4 + i * 2, i);
   return o.position.distanceTo(cam.position) > 1.7; // a leaf right in front of the lens is only a blob
 });
+export const splash = lazy(() => new Swarm(new T.IcosahedronGeometry(.04, 1), std({ color: 0xa9d8e4, roughness: .15, emissive: 0x4a8a9a, emissiveIntensity: .35 }), 160));
+// a burst of drops from x,y,z at time t0: call inside splash((i, o) => ...)
+export const spray = (o, i, u, t0, x, y, z, pow = 1, life = 1.1) => {
+  const k = u - t0 - hash(i) * .05; if (k < 0 || k > life) return false;
+  const a = hash(i + 1) * 6.283, v = (.3 + hash(i + 2) * 1.1) * pow, up = (1.6 + hash(i + 3) * 2.6) * Math.sqrt(pow);
+  o.position.set(x + Math.cos(a) * v * k, y + up * k - 4.9 * k * k, z + Math.sin(a) * v * k * .7); o.scale.setScalar((.4 + hash(i + 4)) * (1 - k / life) * Math.min(1.6, .7 + pow * .3));
+};

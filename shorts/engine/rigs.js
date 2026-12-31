@@ -26,7 +26,7 @@ export function blob(c, f, fill, lw = 11, ink = INK) {
   c.beginPath(); f(c); c.fillStyle = fill; c.fill();
   if (lw) { c.lineWidth = lw; c.strokeStyle = ink; c.lineJoin = 'round'; c.stroke(); }
 }
-function line(c, w, col, f) { c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); f(c); c.stroke(); }
+export function line(c, w, col, f) { c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); f(c); c.stroke(); }
 
 function hand(c, x, y, col, a = 0, shape) {
   c.save(); c.translate(x, y); c.rotate(a);
@@ -66,7 +66,7 @@ export function eye(c, x, y, e = {}, s = 1, skin = '#f6c9a0') {
   }
   c.restore();
 }
-function mouth(c, x, y, p, w) {
+export function mouth(c, x, y, p, w) {
   const o = p.mouth || 0, m = p.mood || 'smile';
   const inside = (f, teeth, tongueY) => {
     c.save(); blob(c, f, '#5b1426', 9); c.clip();
@@ -90,7 +90,7 @@ function mouth(c, x, y, p, w) {
   if (o < .08) return line(c, 10, INK, c => { c.moveTo(x - w, y - 6); c.quadraticCurveTo(x, y + 26, x + w, y - 12); });
   inside(c => { c.moveTo(x - w, y - 8); c.quadraticCurveTo(x, y + 4, x + w, y - 12); c.quadraticCurveTo(x + w * .8, y + 30 + 60 * o, x, y + 26 + 58 * o); c.quadraticCurveTo(x - w * .8, y + 26 + 50 * o, x - w, y - 8); c.closePath(); }, 28 + 10 * o, y + 36 + 62 * o);
 }
-function shade(c, x0, x1, dark) {
+export function shade(c, x0, x1, dark) {
   const g = c.createLinearGradient(x0, 0, x1, 0);
   g.addColorStop(0, 'rgba(255,225,170,.28)'); g.addColorStop(.35, 'rgba(255,225,170,0)');
   g.addColorStop(.6, 'rgba(50,15,70,0)'); g.addColorStop(1, `rgba(50,15,70,${dark})`);
@@ -332,6 +332,7 @@ export function person(c, S, p = {}) {
     long: c => { c.moveTo(-hw * .94, top + 10); c.quadraticCurveTo(0, top - 20, hw * .94, top + 10); c.lineTo(hw, -hh * .42); c.quadraticCurveTo(hw * .8, 12, 0, 14); c.quadraticCurveTo(-hw * .8, 12, -hw, -hh * .42); c.closePath(); },
     egg: c => { c.moveTo(0, top - 6); c.bezierCurveTo(hw * 1.2, top, hw * 1.12, -hh * .12, 0, 12); c.bezierCurveTo(-hw * 1.12, -hh * .12, -hw * 1.2, top, 0, top - 6); c.closePath(); },
   }[S.shape];
+  if (S.locks) blob(c, c => { c.moveTo(-hw * 1.04, -hh * .9); c.bezierCurveTo(-hw * 1.6, -hh * .3, -hw * 1.3, 40, -hw * .8, 34); c.lineTo(hw * .8, 34); c.bezierCurveTo(hw * 1.3, 40, hw * 1.6, -hh * .3, hw * 1.04, -hh * .9); c.closePath(); }, S.hair, 11);
   for (const s of [-1, 1]) blob(c, c => c.ellipse(s * hw * 1.02 + l * .3, -hh * .5, 22, 30, 0, 0, 7), S.skin, 10);
   if (p.hatY > 8 && 'square long'.includes(S.shape)) blob(c, c => { c.moveTo(-hw * .92, top + 24); c.bezierCurveTo(-hw * .9, top - hw * .62, hw * .9, top - hw * .62, hw * .92, top + 24); }, S.hair, 12); // hair under the hat
   blob(c, SH, S.skin, 13);
@@ -404,6 +405,13 @@ function hat(c, S, p, hw, hh) {
     blob(c, c => { c.moveTo(-100, -262); c.quadraticCurveTo(-104, -392, -54, -396); c.quadraticCurveTo(0, -366, 48, -398); c.quadraticCurveTo(104, -388, 102, -262); c.closePath(); }, col, 12);
     blob(c, c => { c.moveTo(-102, -304); c.quadraticCurveTo(0, -276, 103, -304); c.lineTo(102, -256); c.quadraticCurveTo(0, -236, -101, -256); c.closePath(); }, S.band, 8);
     blob(c, c => { c.moveTo(-168, -262); c.quadraticCurveTo(0, -280, 168, -268); c.quadraticCurveTo(186, -240, 142, -236); c.quadraticCurveTo(0, -206, -142, -232); c.quadraticCurveTo(-186, -238, -168, -262); c.closePath(); }, col, 12);
+  } else if (S.hat === 'hard') {
+    blob(c, c => { c.moveTo(-hw * 1.02, 0); c.bezierCurveTo(-hw * 1.12, -150, hw * 1.12, -150, hw * 1.02, 0); c.closePath(); }, col, 12);
+    line(c, 16, S.band, c => { c.moveTo(-hw * .34, -96); c.quadraticCurveTo(-hw * .42, -50, -hw * .4, -12); c.moveTo(hw * .34, -96); c.quadraticCurveTo(hw * .42, -50, hw * .4, -12); });
+    blob(c, c => { c.moveTo(-hw * 1.24, -4); c.quadraticCurveTo(0, -34, hw * 1.24, -4); c.quadraticCurveTo(hw * 1.2, 24, hw * .9, 18); c.quadraticCurveTo(0, 0, -hw * .9, 18); c.quadraticCurveTo(-hw * 1.2, 24, -hw * 1.24, -4); c.closePath(); }, col, 11);
+  } else if (S.hat === 'mop' || S.hat === 'bun') {
+    if (S.hat === 'bun') blob(c, c => c.ellipse(0, -84, hw * .4, hw * .34, 0, 0, 7), S.hair, 11);
+    blob(c, c => { c.moveTo(-hw * 1.06, 62); c.bezierCurveTo(-hw * 1.25, -84, hw * 1.25, -84, hw * 1.06, 62); c.quadraticCurveTo(hw * .84, 40, hw * .7, 12); c.quadraticCurveTo(hw * .2, 34, -hw * .3, 4); c.quadraticCurveTo(-hw * .8, 14, -hw * 1.06, 62); c.closePath(); }, S.hair, 11);
   } else if (S.hat === 'bald') {
     c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(-hw * .4, 6, hw * .2, 12, -.4, 0, 7); c.fill();
   }
@@ -502,5 +510,14 @@ export const CAST = {
   cop, copTall: { ...cop, hw: 92, hh: 236, shape: 'long', bw: 98, bb: 98, bh: 290, leg: 330, tache: 'handlebar', tacheCol: '#8a4a22', hair: '#8a4a22', nose: 'long' },
   copShort: { ...cop, hw: 122, hh: 190, shape: 'round', bw: 132, bb: 146, bh: 220, leg: 200, hair: '#d9a441', tache: 'thick' },
   capone: { skin: '#e8b38d', hw: 138, hh: 214, shape: 'round', bw: 166, bb: 158, bh: 290, leg: 250, limb: 58, coat: '#55617a', pin: true, lapel: '#3d475c', shirt: '#f7f2e6', tie: 'tie', tieCol: '#c22f2f', flower: '#ff6a4d', trousers: '#3d475c', hat: 'fedora', hatCol: '#f1e8d6', band: '#2b2730', hair: '#2a1c1c', browW: 22, cross: true, scar: true, nose: 'big', eye: .95 },
+  // 1978: a canal crew
+  gaffer: { skin: '#efae8a', hw: 122, hh: 200, shape: 'round', bw: 140, bb: 156, bh: 240, leg: 200, limb: 54, coat: '#2f3b57', vest: '#ff7a2e', trousers: '#4b4438', shoe: '#3d5a3a', hat: 'hard', hatCol: '#ffd23e', band: '#e0a51c', hair: '#a5501f', tache: 'thick', nose: 'big' },
+  lanky: { skin: '#f4cda8', hw: 84, hh: 236, shape: 'long', bw: 88, bb: 90, bh: 290, leg: 330, limb: 38, coat: '#4f7a5a', lapel: '#3c6046', shirt: '#f3e3c3', tie: 'scarf', tieCol: '#d8352a', trousers: '#3c4258', shoe: '#3d5a3a', hat: 'cap', hatCol: '#8a6a4a', band: '#6d5238', hair: '#3a2a28', beard: 'stubble', nose: 'long' },
+  lad: { skin: '#c98d62', hw: 104, hh: 196, shape: 'egg', bw: 100, bb: 98, bh: 230, leg: 260, limb: 44, coat: '#c8433a', vest: '#ff9a3c', trousers: '#46587a', shoe: '#3d5a3a', hat: 'hard', hatCol: '#f4f0e4', band: '#c9c2b0', hair: '#2a1c1c', nose: 'button', noseCol: '#b0714a' },
+  // today: people with ordinary problems
+  mia: { skin: '#b97a50', hw: 108, hh: 204, shape: 'round', bw: 92, bb: 118, bh: 240, leg: 240, limb: 42, coat: '#ffc83a', trousers: '#35507a', shoe: '#d8352a', hat: 'bun', hair: '#2c1a24', nose: 'button', noseCol: '#a0623c' },
+  joe: { skin: '#f3c6a0', hw: 100, hh: 214, shape: 'square', bw: 104, bb: 98, bh: 260, leg: 290, limb: 44, coat: '#3f8f8a', trousers: '#3a3350', shoe: '#f1e8d6', hat: 'mop', hair: '#c96a2a', nose: 'long', tacheCol: '#c96a2a' },
+  gran: { skin: '#f3cdb0', hw: 112, hh: 190, shape: 'round', bw: 108, bb: 142, bh: 220, leg: 170, coat: '#a85c9a', trousers: '#6b5a7a', hat: 'bun', hair: '#efe9e2', glasses: true, nose: 'button', eye: .92 },
+  chef: { skin: '#eeb08c', hw: 112, hh: 206, shape: 'egg', bw: 122, bb: 136, bh: 250, leg: 220, coat: '#fbf5e8', trousers: '#4a4a5a', hat: 'mop', hair: '#33202f', tache: 'handlebar', tacheCol: '#33202f', tie: 'scarf', tieCol: '#d8352a', nose: 'big' },
 };
 export const cast = name => (c, p) => person(c, CAST[name], p);

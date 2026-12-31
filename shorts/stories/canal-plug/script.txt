@@ -1,0 +1,14 @@
+# voice: bm_george
+# speed: 1.18
+# How to write lines: see stories/eiffel-tower/script.txt
+
+In {1978*|nineteen seventy eight}, / these workmen / pulled the plug* / out of a canal*. ~0.1
+And I mean / an actual* plug*. ~0.22
+They were clearing / junk* / from a canal / in {Retford*,|=ɹˈɛtfəd,} England, / when they hooked / a heavy* chain*. ~0.15
+So they heaved* it up, / threw it aside*, / and went for / a cup of tea*. ~0.3
+When they came back, / the water* / was gone*. ~0.4
+It turns out / the canal / had a plughole*. / Like a bath*. ~0.2
+It was built in / {200|two hundred} years* before, / so the canal / could be drained / for repairs*. ~0.15
+But the records / had burned* / in the war*, / so nobody knew / it was there*. ~0.25
+Down it all went. / And the boats* / just sat there, / in the mud*. ~0.3
+So if you ever find / a mystery* chain* / in the water, ~0.3 / have your tea* / first*. ~1.5
