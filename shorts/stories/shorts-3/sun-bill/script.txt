@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if the Sun* / sent us / a bill*? ~0.3
+It's left the light on* / for four and a half / billion* years. ~0.2 / For free*. ~0.35
+Sunlight hits the Earth / with {173,000|a hundred and seventy three thousand}* / terawatts of power*. ~0.3
+At British electricity prices*, / that's about / {£56 trillion|fifty six trillion pounds}* / an hour. ~0.35
+We'd spend a year / of the whole world's money* / in under two hours*. ~0.35
+About a third* of it / bounces straight off*. ~0.15 / So we'd want a refund*. ~0.35
+And the Sun / would cut us off*. ~0.4
+We'd find out / eight minutes* later. ~0.5
+Luckily, / the duck / has found the meter*. ~1.5
