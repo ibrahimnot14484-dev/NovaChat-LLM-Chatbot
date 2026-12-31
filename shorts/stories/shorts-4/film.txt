@@ -1,0 +1,31 @@
+# Three Shorts on subjects with no matching video found on YouTube (checked 31 December 2026). Each == is one Short.
+== big-ben-birds
+[title] In {1949|nineteen forty nine}, / Big Ben* was <late>late*, / because of some <birds>birds*. ~0.35
+[land] One summer evening, / a flock of <flock>starlings* / landed on the <hand>minute hand*. ~0.3
+[sit] It's more than / four metres* long. ~0.15 / A lovely place / for a <sit>sit down*. ~0.35
+[climb] But the hand / was <climb>climbing* up / towards nine o'clock*. ~0.2 / And the birds / were too <heavy>heavy*. ~0.35
+[slow] So the most famous clock* / in Britain / <slow>slowed down*. ~0.4
+[news] On the radio*, / the nine o'clock news / started / <bongs>without its bongs*. ~0.4
+[late] Big Ben was / four and a half* / minutes <min>late*. ~0.35
+[fix] By midnight*, / it was <right>right* again. ~0.4
+[duck] The duck says / he was / <duck>nowhere near it*. ~1.4
+== world-tea
+[title] What if you had to make / a cup of <tea>tea* / for everyone* on <earth>Earth*? ~0.3
+[pools] Eight billion* mugs of tea / would fill about / eight hundred* / Olympic swimming <pool>pools*. ~0.35
+[kettle] With one kettle*, / you'd be boiling water / for more than / seven thousand <years>years*. ~0.35
+[stone] So you should have started / in the <stone>Stone Age*. ~0.4
+[power] Or you could / boil it all at once*. ~0.2 / That would take / all of <britain>Britain's* electricity, / for about six <six>hours*. ~0.35
+[dark] So everyone / would drink it / in the <dark>dark*. ~0.4
+[done] And when you'd finally / finished*, / someone would <say>say*, ~0.3
+[coffee] <coffee>Actually*, / I'd prefer coffee*. ~0.5
+[duck] The duck / is in the <duck>teapot*. ~1.4
+== earth-scarf
+[title] What if / the Earth* / wore a <scarf>scarf*? ~0.35
+[long] To go round the middle*, / it would have to be / forty thousand* / <km>kilometres* long. ~0.35
+[norm] That's about / twenty five million* / normal <norm>scarves*. ~0.3
+[knit] At five hours each, / that's fourteen thousand years* / of <knit>knitting*. ~0.2 / Without <stop>stopping*. ~0.4
+[sheep] You'd need the wool / from about / four million <sheep>sheep*. ~0.35
+[wales] Luckily, / <wales>Wales* has / more than eight million*. ~0.4
+[wet] But most of the equator / is sea*. ~0.15 / So your scarf / would be <wet>soggy*. ~0.35
+[moon] And then the <moon>Moon* / would want <one>one*. ~0.4
+[duck] The duck / has found / a loose <duck>thread*. ~1.5

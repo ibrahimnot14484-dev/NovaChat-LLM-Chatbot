@@ -1,0 +1,19 @@
+// The clock face of Big Ben, close up on a summer evening. The face is 2 across, centred on FACE.
+import * as T from 'three';
+import { BOX, add, box, cv, cyl, group, inst, reseed, rnd, rr, std, tex } from '../engine/kit.js';
+import { define } from '../engine/stage.js';
+import { sky } from './parts.js';
+export const FACE = [0, 1.72, 0];
+const INK = '#2a1526', GOLD = std({ color: 0xffc23e, metalness: .2, roughness: .4 }), STONE = std({ color: 0xe6c896 }), DARK = std({ color: 0xb8945e });
+const dial = cv(1024, 1024, (c, w) => { c.translate(w / 2, w / 2); c.fillStyle = '#f0b83a'; c.beginPath(); c.arc(0, 0, 510, 0, 7); c.fill(); c.fillStyle = '#fff6df'; c.beginPath(); c.arc(0, 0, 472, 0, 7); c.fill(); c.strokeStyle = '#2f4a7a'; c.lineWidth = 9; for (const r of [462, 402, 262]) { c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); } for (let i = 0; i < 60; i++) { c.save(); c.rotate(i * Math.PI / 30); c.fillStyle = '#2f4a7a'; c.fillRect(i % 5 ? -4 : -10, -460, i % 5 ? 8 : 20, 56); c.restore(); } c.fillStyle = INK; c.font = '92px Cap'; c.textAlign = 'center'; c.textBaseline = 'middle'; ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((s, i) => { c.save(); c.rotate(i * Math.PI / 6); c.translate(0, -330); c.scale(s.length > 3 ? .62 : .8, 1); c.fillText(s, 0, 0); c.restore(); }); c.strokeStyle = 'rgba(47,74,122,.4)'; c.lineWidth = 6; for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * Math.PI / 6); c.beginPath(); c.moveTo(0, -60); c.quadraticCurveTo(66, -160, 0, -256); c.quadraticCurveTo(-66, -160, 0, -60); c.stroke(); c.restore(); } });
+define('bigben', root => {
+  reseed(1949); const dome = sky(root, { top: [52, 112, 204], mid: [250, 184, 140], low: [255, 226, 160], dark: [214, 150, 170], light: [255, 240, 210], cover: .46, turn: .6, size: 1024 });
+  box(root, STONE, 0, 1.2, -.6, 2.7, 6, 1); box(root, std({ color: 0x3f7a6a }), 0, 1.72, -.08, 2.24, 2.24, .06); const f = add(root, new T.CircleGeometry(1, 80), std({ map: tex(dial), emissive: 0xffe0a0, emissiveIntensity: .12 }), 0, 1.72, .01, false); f.receiveShadow = true;
+  for (const s of [-1, 1]) { box(root, DARK, s * 1.2, 1.2, .02, .16, 6, .3); box(root, GOLD, 0, 1.72 + s * 1.17, .02, 2.3, .09, .16); box(root, GOLD, s * 1.12, 1.72, .02, .07, 2.3, .14); for (const y of [.9, 2.54]) { const o = box(root, GOLD, s * .92, y, -.02, .22, .22, .06); o.rotation.z = Math.PI / 4; } }
+  box(root, DARK, 0, .34, .5, 3.1, .16, 1.3); box(root, STONE, 0, .12, .42, 2.9, .3, 1.1); const br = []; for (let y = -2.4; y < 0; y += .3) for (let x = -1; x <= 1; x += .5) br.push({ p: [x + (Math.round(y / .3) % 2) * .22, y, -.09], s: [.46, .26, .06], c: ['#e8cc9c', '#dcb884', '#f0d8ac'][Math.floor(rnd() * 3)] }); inst(root, BOX, std({}), br);
+  const roof = add(root, new T.ConeGeometry(2, 3.2, 4), std({ color: 0x5a6a7a }), 0, 5.2, -.8); roof.rotation.y = Math.PI / 4; box(root, GOLD, 0, 3.6, -.4, 2.9, .14, 1.1);
+  const town = []; for (let i = 0; i < 70; i++) { const h = rr(2, 6); town.push({ p: [rr(-40, 40), -9 + h / 2, rr(-50, -24)], s: [rr(2, 5), h, 2], c: ['#c88a7a', '#b87a80', '#d8a088', '#a87088'][i % 4] }); } inst(root, BOX, std({}), town);
+  const hand = (l, w, z, mat) => { const g = group(root, 0, 1.72, z); box(g, mat, 0, l / 2 - .06, 0, w, l, .035); const tip = box(g, mat, 0, l - .05, 0, w * 1.0, w * 1.0, .035); tip.rotation.z = Math.PI / 4; return g; }, blue = std({ color: 0x2f3f7a, roughness: .5 });
+  const hr = hand(.56, .1, .06, blue), mi = hand(.9, .065, .12, blue); const hub = cyl(root, GOLD, 0, 1.72, .14, .075, .08); hub.rotation.x = Math.PI / 2;
+  return { dome, time(m) { mi.rotation.z = -m / 60 * Math.PI * 2; hr.rotation.z = -m / 720 * Math.PI * 2; }, reset() { this.time(20 * 60 + 50); dome.material.color.set(0xf4f4f4); }, night() { dome.material.color.set(0x24244c); } };
+});
