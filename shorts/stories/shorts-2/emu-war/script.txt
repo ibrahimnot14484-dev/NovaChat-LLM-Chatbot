@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+In {1932|nineteen thirty two}*, / Australia* went to war / with emus*. ~0.3
+As many as / {20,000|twenty thousand}* hungry emus / had marched* into the farms / and were eating / all the wheat*. ~0.3
+So the army sent / three men*, / and two machine guns*. ~0.3
+They crept up / on the emus*. ~0.2 / The emus / ran away*. ~0.35
+So they put a gun / on a truck*. ~0.2 / It was too bumpy* to aim, / and the emus / were faster*. ~0.4
+After nearly / ten thousand* bullets, / they'd stopped / fewer than a thousand* birds. ~0.35
+So the army / went home*. ~0.4
+Final score*. ~0.15 / Emus, one*. ~0.15 / Australia, nil*. ~0.45
+The duck / would like to join*. ~1.3

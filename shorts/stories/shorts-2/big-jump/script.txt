@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if / everyone on Earth* / jumped* / at the same time? ~0.3
+Eight billion* people, / really squashed up*, / would just about fit / into London*. ~0.35
+Three*. ~0.2 / Two*. ~0.2 / One*. ~0.3
+Jump*! ~0.5
+And the Earth* / moves the other way. ~0.2 / By less than the width / of an atom*. ~0.4
+Then everybody / lands*, ~0.35 / and the Earth / moves straight back*. ~0.35
+The ground shakes*. ~0.1 / The windows rattle*. ~0.15 / But the planet / doesn't care*. ~0.4
+And then / eight billion people* / need / the same toilet*. ~0.6
+The duck / didn't jump*. ~0.25 / He was busy*. ~1.4
