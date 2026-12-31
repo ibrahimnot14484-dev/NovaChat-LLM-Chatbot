@@ -394,7 +394,7 @@ function hat(c, S, p, hw, hh) {
     line(c, 13, INK, c => { c.moveTo(6, -98); c.lineTo(14, -122); });
   } else if (S.hat === 'kepi') {
     blob(c, c => { c.moveTo(-hw * .98, 0); c.lineTo(-hw * .86, -112); c.quadraticCurveTo(0, -140, hw * .86, -112); c.lineTo(hw * .98, 0); c.closePath(); }, col, 12);
-    line(c, 13, '#d8352a', c => { c.moveTo(-hw * .84, -104); c.quadraticCurveTo(0, -130, hw * .84, -104); });
+    line(c, 13, S.trim || '#d8352a', c => { c.moveTo(-hw * .84, -104); c.quadraticCurveTo(0, -130, hw * .84, -104); });
     line(c, 11, '#e8edf5', c => { c.moveTo(-hw * .92, -28); c.quadraticCurveTo(0, -12, hw * .92, -28); });
     if (!p.back) {
       blob(c, c => c.arc(0, -68, 19, 0, 7), '#e8edf5', 7);
@@ -514,6 +514,10 @@ export const CAST = {
   gaffer: { skin: '#efae8a', hw: 122, hh: 200, shape: 'round', bw: 140, bb: 156, bh: 240, leg: 200, limb: 54, coat: '#2f3b57', vest: '#ff7a2e', trousers: '#4b4438', shoe: '#3d5a3a', hat: 'hard', hatCol: '#ffd23e', band: '#e0a51c', hair: '#a5501f', tache: 'thick', nose: 'big' },
   lanky: { skin: '#f4cda8', hw: 84, hh: 236, shape: 'long', bw: 88, bb: 90, bh: 290, leg: 330, limb: 38, coat: '#4f7a5a', lapel: '#3c6046', shirt: '#f3e3c3', tie: 'scarf', tieCol: '#d8352a', trousers: '#3c4258', shoe: '#3d5a3a', hat: 'cap', hatCol: '#8a6a4a', band: '#6d5238', hair: '#3a2a28', beard: 'stubble', nose: 'long' },
   lad: { skin: '#c98d62', hw: 104, hh: 196, shape: 'egg', bw: 100, bb: 98, bh: 230, leg: 260, limb: 44, coat: '#c8433a', vest: '#ff9a3c', trousers: '#46587a', shoe: '#3d5a3a', hat: 'hard', hatCol: '#f4f0e4', band: '#c9c2b0', hair: '#2a1c1c', nose: 'button', noseCol: '#b0714a' },
+  // London, 1952
+  albert: { skin: '#f0bd97', hw: 116, hh: 204, shape: 'square', bw: 122, bb: 128, bh: 250, leg: 230, limb: 50, coat: '#34406b', lapel: '#273156', shirt: '#f4ead8', tie: 'tie', tieCol: '#1f2742', trousers: '#2b3048', hat: 'kepi', trim: '#1f2742', hatCol: '#2c365c', band: '#e2a52b', hair: '#7a4a2a', tache: 'thin', tacheCol: '#7a4a2a', nose: 'big' },
+  clippie: { skin: '#f3c9a6', hw: 86, hh: 230, shape: 'long', bw: 88, bb: 90, bh: 280, leg: 320, limb: 38, coat: '#34406b', lapel: '#273156', shirt: '#f4ead8', tie: 'tie', tieCol: '#1f2742', trousers: '#2b3048', hat: 'kepi', trim: '#1f2742', hatCol: '#2c365c', band: '#e2a52b', hair: '#2a1c1c', nose: 'long' },
+  wife: { skin: '#f3c6a4', hw: 106, hh: 200, shape: 'round', bw: 92, bb: 128, bh: 240, leg: 220, limb: 42, coat: '#d84a6a', lapel: '#b03350', tie: 'scarf', tieCol: '#ffd24a', trousers: '#5a3a5a', shoe: '#7a1f33', hat: 'bun', hair: '#b5602c', nose: 'button' },
   // today: people with ordinary problems
   mia: { skin: '#b97a50', hw: 108, hh: 204, shape: 'round', bw: 92, bb: 118, bh: 240, leg: 240, limb: 42, coat: '#ffc83a', trousers: '#35507a', shoe: '#d8352a', hat: 'bun', hair: '#2c1a24', nose: 'button', noseCol: '#a0623c' },
   joe: { skin: '#f3c6a0', hw: 100, hh: 214, shape: 'square', bw: 104, bb: 98, bh: 260, leg: 290, limb: 44, coat: '#3f8f8a', trousers: '#3a3350', shoe: '#f1e8d6', hat: 'mop', hair: '#c96a2a', nose: 'long', tacheCol: '#c96a2a' },

@@ -341,6 +341,19 @@ def door():
     return reverb(x, 2.4, .42, 2600)
 
 
+def quack():
+    t = secs(.2); x = 2 * ((np.cumsum(300 - 420 * t) / SR) % 1) - 1; return bp(x, 700, 2400) * np.sin(np.pi * t / .2) ** .5
+
+
+def slide(a, b, d):
+    """A slide whistle from pitch a to pitch b."""
+    t = secs(d); q = np.cumsum(a * (b / a) ** (t / d) * (1 + .012 * np.sin(2 * np.pi * 7 * t))) / SR; return fade(np.sin(2 * np.pi * q) + .25 * np.sin(4 * np.pi * q), .02, .06)
+
+
+def splosh(d=.9, big=1.):
+    t = secs(d); return fade(lp(noise(d), 1800) * np.exp(-t * 6) * np.minimum(1, t * 90) + bp(noise(d), 1500, 6000) * np.exp(-t * 9) * .5 + thud(70, d)[:len(t)] * big * .7, .002, .1)
+
+
 def shimmer(d=1.):
     """Angelic: a halo appearing."""
     out = np.zeros(int(d * SR))

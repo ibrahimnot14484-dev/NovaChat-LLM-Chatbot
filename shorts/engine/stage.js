@@ -123,7 +123,7 @@ export function puff(i0, n, t, t0, x, y, z, spread, size, col, o = {}) {
 }
 
 // ---------- lens effects
-let R, W, H, A, D, S, F, ao, ao2, b1, b2, out, oc;
+let R, W, H, A, M, D, S, F, ao, ao2, b1, b2, out, oc;
 let mAO, mAB, mBr, mBl, mDof, mAcc, mFin, mAA;
 const fsq = new T.Mesh(new T.PlaneGeometry(2, 2)), fs = new T.Scene(), fc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 fs.add(fsq);
@@ -135,6 +135,7 @@ export function init(width) {
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.NoToneMapping;
   const rt = (w, h, o = {}) => new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, ...o });
   A = rt(W, H, { samples: 4 }); A.depthTexture = new T.DepthTexture(W, H, T.UnsignedIntType);
+  M = rt(W, H); M.depthTexture = new T.DepthTexture(W, H, T.UnsignedIntType); // for motion blur: the jittered samples smooth the edges, so no multisampling
   ao = rt(W / 2, H / 2); ao2 = rt(W / 2, H / 2); b1 = rt(W / 4, H / 4); b2 = rt(W / 4, H / 4); D = rt(W, H); S = rt(W, H);
   F = rt(W, H, { type: T.UnsignedByteType });
   const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
@@ -156,11 +157,11 @@ export function init(width) {
   mBl = mat({ t: b1.texture, dir: new T.Vector2() }, `uniform sampler2D t;uniform vec2 dir;
     void main(){vec3 s=vec3(0.);float w=0.;for(int i=-9;i<=9;i++){float g=exp(-float(i*i)/32.);s+=texture2D(t,v+dir*float(i)).rgb*g;w+=g;}gl_FragColor=vec4(s/w,1.);}`);
   // depth of field: fo = focus distance, ap = how fast things blur
-  mDof = mat({ t: A.texture, a: ao2.texture, fo: 4, ap: 1, mx: .011 }, `uniform sampler2D t,a;uniform float fo,ap,mx;
+  mDof = mat({ t: A.texture, a: ao2.texture, fo: 4, ap: 1, mx: .011, N: 44, sp: 0 }, `uniform sampler2D t,a;uniform float fo,ap,mx,N,sp;
     float coc(float z){return clamp(abs(z-fo)/z*ap-.0010,0.,mx);}
     vec3 S(vec2 p){return min(texture2D(t,p).rgb,vec3(5.))*mix(vec3(.42,.32,.42),vec3(1.),texture2D(a,p).r);}
     void main(){float z=lz(v),c=coc(z);vec3 s=S(v);float w=1.;
-    for(int i=0;i<44;i++){float q=sqrt((float(i)+.5)/44.),th=float(i)*2.39996;float R=mx*q;vec2 p=v+vec2(cos(th),sin(th)*.5625)*R;
+    for(int i=0;i<44;i++){if(float(i)>=N)break;float q=sqrt((float(i)+.5)/N),th=float(i)*2.39996+sp;float R=mx*q;vec2 p=v+vec2(cos(th),sin(th)*.5625)*R;
     float zz=lz(p),cc=coc(zz);float e=zz<z?cc:min(cc,c);float k=smoothstep(R-.0012,R+.0004,e);s+=S(p)*k;w+=k;}
     gl_FragColor=vec4(s/w,1.);}`);
   mAcc = mat({ t: D.texture, k: 1 }, 'uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}', { blending: T.AdditiveBlending });
@@ -182,9 +183,15 @@ export function init(width) {
   motes();
 }
 
-function shoot(p) {
+// i of n: which motion-blur sample this is. Each one shifts the picture by part of a pixel and turns the blur pattern.
+function shoot(p, i = 0, n = 1) {
+  const many = n > 3, to = many ? M : A;
+  for (const m of [mAO, mAB, mDof]) m.uniforms.d.value = to.depthTexture;
+  mDof.uniforms.t.value = to.texture; mDof.uniforms.N.value = many ? 16 : 44; mDof.uniforms.sp.value = many ? i * 2.1 : 0;
+  if (many) cam.setViewOffset(W, H, (i + .5) / n - .5, (i * .618 + .3) % 1 - .5, W, H);
+  sun.shadow.autoUpdate = spot.shadow.autoUpdate = i % 2 === 0; // shadows every other sample
   mAO.uniforms.k.value = p.ao ?? 1;
-  R.setRenderTarget(A); R.render(scene, cam);
+  R.setRenderTarget(to); R.render(scene, cam); if (many) cam.clearViewOffset();
   pass(mAO, ao); pass(mAB, ao2);
   mDof.uniforms.fo.value = p.fo ?? 4; mDof.uniforms.ap.value = p.ap ?? .008; mDof.uniforms.mx.value = p.mx ?? .011;
   pass(mDof, D);
@@ -201,7 +208,7 @@ export function frame(draw, t, overlay) {
     mAcc.uniforms.k.value = 1 / n;
     for (let i = 0; i < n; i++) {
       if (i) p = start(t + i / n * (p.shutter || .7) / 30);
-      shoot(p);
+      shoot(p, i, n);
       R.autoClear = i === 0; pass(mAcc, S); R.autoClear = true;
     }
   }
