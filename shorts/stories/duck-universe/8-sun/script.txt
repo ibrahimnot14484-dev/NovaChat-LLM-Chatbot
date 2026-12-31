@@ -1,0 +1,26 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Now there's just / one lever left*. ~0.25 / It's the big* one. ~0.25 / It has a cover*. ~0.15 / And it has / a sign*. ~0.5
+The duck / can't read*. ~0.6
+Click*. ~0.8
+For eight minutes*, / nothing* happens. ~0.2 / The last of the sunlight / is still on its way. ~0.15 / People finish / their sandwiches*. ~0.5
+And then, ~0.2 / the sky goes out*. ~0.7
+The stars* come out, / all of them, / at lunchtime*. ~0.25 / And the Moon disappears*, / because moonlight / is only sunlight / that bounced*. ~0.45
+The ground / is still warm, / so you don't freeze / straight away. ~0.2 / But in about a week*, / the world is / below freezing*. ~0.35
+In a year, / it's about / minus seventy*. ~0.5
+The seas freeze over*, / but only on top. ~0.15 / Ice is a very good / blanket*. ~0.35
+And right at the bottom, / by the hot vents*, / strange little creatures / that have never seen / the Sun* ~0.1 / carry on / as if nothing happened*. ~0.6
+Up here, / it's going less well*. ~0.6
+So the duck / has to turn it / back on*. ~0.25 / There's one problem*. ~0.2 / It's dark*, / and all the levers / feel the same*. ~0.5
+That's gravity*. ~0.5 / That's friction*. ~0.5 / And nobody knows / what that* one is. ~0.6
+And then, ~0.3 / the door opens*. ~0.9
+It's Gran*. ~0.3 / With a torch*. ~0.2 / And a biscuit*. ~0.8
+Click*. ~0.7
+Sunrise*. ~1.0
+So here's the thing. ~0.2 / Every one / of those levers / is set just right*. ~0.3
+A bit more gravity*, / a bit less grip*, / a Moon too close*, ~0.15 / and all of this / falls to bits*. ~0.5
+So a normal* day, ~0.15 / with shoes that stay on*, / and tea / that stays in the cup*, ~0.2 / is the luckiest thing / there is*. ~0.7
+And the duck / has learned / his lesson*. ~0.9
+He hasn't*. ~0.6 / There was / one more lever*. ~4.2

@@ -44,6 +44,14 @@ To check single moments without a full build, name a shot and how far through it
 node tools/render.cjs eiffel-tower build/stills 540 "sold:.1,.9 run:.5"
 ```
 
+## Make a long film
+
+`bash make-film.sh duck-universe` builds *What If a Duck Ran the Universe?*, a widescreen film of about 11 minutes. It takes several hours. Add `360` for a quick draft.
+
+- `stories/<film>/film.txt` holds the whole script. `== name` starts a chapter, `[shot]` starts a shot, and `<mark>` names the moment a word is said.
+- `tools/chapters.py` splits it, so each chapter is built like a Short (`shots.js` and `sound.py`). Edit `film.txt`, not the files it writes.
+- `stories/<film>/lib.js` and `chapter.py` hold the cast, the poses and the music that all chapters share.
+
 ## What is here
 
 | Folder | What it holds |

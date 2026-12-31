@@ -521,6 +521,8 @@ export const CAST = {
   // today: people with ordinary problems
   mia: { skin: '#b97a50', hw: 108, hh: 204, shape: 'round', bw: 92, bb: 118, bh: 240, leg: 240, limb: 42, coat: '#ffc83a', trousers: '#35507a', shoe: '#d8352a', hat: 'bun', hair: '#2c1a24', nose: 'button', noseCol: '#a0623c' },
   joe: { skin: '#f3c6a0', hw: 100, hh: 214, shape: 'square', bw: 104, bb: 98, bh: 260, leg: 290, limb: 44, coat: '#3f8f8a', trousers: '#3a3350', shoe: '#f1e8d6', hat: 'mop', hair: '#c96a2a', nose: 'long', tacheCol: '#c96a2a' },
+  vest: { skin: '#f3c6a0', hw: 100, hh: 214, shape: 'square', bw: 104, bb: 98, bh: 260, leg: 290, limb: 44, coat: '#fbf6ea', sleeve: '#f3c6a0', trousers: '#8fc0e0', shoe: '#f1e8d6', hat: 'mop', hair: '#c96a2a', nose: 'long' },
+  strong: { skin: '#d99a70', hw: 92, hh: 190, shape: 'square', bw: 190, bb: 104, bh: 300, leg: 250, limb: 74, coat: '#e0402e', sleeve: '#d99a70', trousers: '#35507a', shoe: '#2b1c22', hat: 'bald', hair: '#33202f', tache: 'handlebar', nose: 'big' },
   gran: { skin: '#f3cdb0', hw: 112, hh: 190, shape: 'round', bw: 108, bb: 142, bh: 220, leg: 170, coat: '#a85c9a', trousers: '#6b5a7a', hat: 'bun', hair: '#efe9e2', glasses: true, nose: 'button', eye: .92 },
   chef: { skin: '#eeb08c', hw: 112, hh: 206, shape: 'egg', bw: 122, bb: 136, bh: 250, leg: 220, coat: '#fbf5e8', trousers: '#4a4a5a', hat: 'mop', hair: '#33202f', tache: 'handlebar', tacheCol: '#33202f', tie: 'scarf', tieCol: '#d8352a', nose: 'big' },
 };

@@ -129,8 +129,10 @@ const fsq = new T.Mesh(new T.PlaneGeometry(2, 2)), fs = new T.Scene(), fc = new 
 fs.add(fsq);
 const pass = (m, t) => { fsq.material = m; R.setRenderTarget(t); R.render(fs, fc); };
 
-export function init(width) {
-  W = width; H = W * 16 / 9;
+export let FPS = 30;
+export function init(width, wide = false, fps = 30) { // wide: 16:9 landscape, where width is still the short side
+  FPS = fps; W = wide ? width * 16 / 9 : width; H = wide ? width : W * 16 / 9; cam.aspect = W / H;
+  const AR = (W / H).toFixed(5), KW = (width / W).toFixed(5); // blur sizes are measured against the short side
   R = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   R.setSize(W, H, false); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.NoToneMapping;
   const rt = (w, h, o = {}) => new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, ...o });
@@ -147,7 +149,7 @@ export function init(width) {
   // contact shadows
   mAO = mat({ k: 1 }, `uniform float k;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.2)))*43758.5);}
     void main(){float z=lz(v),o=0.;float r=.32*k/z;float a=h(gl_FragCoord.xy)*6.28;
-    for(int i=0;i<14;i++){float q=(float(i)+.5)/14.;float t=a+float(i)*2.4;vec2 p=v+vec2(cos(t),sin(t)*.5625)*r*sqrt(q);float w=z-lz(p);
+    for(int i=0;i<14;i++){float q=(float(i)+.5)/14.;float t=a+float(i)*2.4;vec2 p=v+vec2(cos(t),sin(t)*${AR})*r*${KW}*sqrt(q);float w=z-lz(p);
     o+=smoothstep(min(.01+.003*z,.1),.14,w)*(1.-smoothstep(.35,.9,w));}
     gl_FragColor=vec4(1.-o/14.*1.15*(1.-smoothstep(12.,30.,z)));}`);
   mAB = mat({ t: ao.texture, px: new T.Vector2(2 / W, 2 / H) }, `uniform sampler2D t;uniform vec2 px;
@@ -161,7 +163,7 @@ export function init(width) {
     float coc(float z){return clamp(abs(z-fo)/z*ap-.0010,0.,mx);}
     vec3 S(vec2 p){return min(texture2D(t,p).rgb,vec3(5.))*mix(vec3(.42,.32,.42),vec3(1.),texture2D(a,p).r);}
     void main(){float z=lz(v),c=coc(z);vec3 s=S(v);float w=1.;
-    for(int i=0;i<44;i++){if(float(i)>=N)break;float q=sqrt((float(i)+.5)/N),th=float(i)*2.39996+sp;float R=mx*q;vec2 p=v+vec2(cos(th),sin(th)*.5625)*R;
+    for(int i=0;i<44;i++){if(float(i)>=N)break;float q=sqrt((float(i)+.5)/N),th=float(i)*2.39996+sp;float R=mx*q;vec2 p=v+vec2(cos(th),sin(th)*${AR})*R*${KW};
     float zz=lz(p),cc=coc(zz);float e=zz<z?cc:min(cc,c);float k=smoothstep(R-.0012,R+.0004,e);s+=S(p)*k;w+=k;}
     gl_FragColor=vec4(s/w,1.);}`);
   mAcc = mat({ t: D.texture, k: 1 }, 'uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}', { blending: T.AdditiveBlending });
@@ -201,13 +203,13 @@ function shoot(p, i = 0, n = 1) {
 export function frame(draw, t, overlay) {
   const start = u => { for (const a of actors) a.o.visible = false; for (const s of dust) s.visible = false; for (const f of resets) f(); return draw(u); };
   let p = start(t), src = D;
-  const n = p.n > 1 ? p.n * (W >= 1080 ? 2 : 1) : 1; // twice the samples at full size, so fast things smear instead of ghosting
+  const n = p.n > 1 ? p.n * (Math.min(W, H) >= 1080 && FPS === 30 ? 2 : 1) : 1; // twice the samples at full size, so fast things smear instead of ghosting
   if (n === 1) shoot(p);
   else {
     src = S;
     mAcc.uniforms.k.value = 1 / n;
     for (let i = 0; i < n; i++) {
-      if (i) p = start(t + i / n * (p.shutter || .7) / 30);
+      if (i) p = start(t + i / n * (p.shutter || .7) / FPS);
       shoot(p, i, n);
       R.autoClear = i === 0; pass(mAcc, S); R.autoClear = true;
     }
@@ -221,7 +223,7 @@ export function frame(draw, t, overlay) {
   u.t.value = src.texture; u.fl.value = p.fl || 0; u.sat.value = p.sat ?? 1.12; u.ex.value = p.ex ?? .92; u.vig.value = p.vig ?? .55; u.blm.value = p.blm ?? .42;
   u.tint.value.setRGB(...(p.tint || [1, 1, 1]));
   pass(mFin, F);
-  mAA.uniforms.T0.value = Math.floor(t * 30) % 61;
+  mAA.uniforms.T0.value = Math.floor(t * FPS) % 61;
   pass(mAA, null);
   oc.drawImage(R.domElement, 0, 0);
   if (overlay) overlay(oc, W, H, t);

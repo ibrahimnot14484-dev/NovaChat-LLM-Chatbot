@@ -1,0 +1,18 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number three*. ~0.15 / The Moon*. ~0.2 / One end says far*. ~0.1 / The other end says near*. ~0.2 / The duck picks near*. ~0.5
+At half* the distance, / the Moon looks / twice as wide*, / and four times as bright*. ~0.3
+It's beautiful*. ~0.15 / You could almost / read a book* / at midnight. ~0.4
+It also races / around the Earth / in under ten days*. ~0.2 / So a month / is now ten days long*, / and your rent is due*. ~0.15 / Again*. ~0.5
+But the Moon / also pulls on the sea*. ~0.15 / That's what makes / the tides*. ~0.2 / And when you halve / the distance, / the tides don't double*. ~0.2 / They get eight times* bigger. ~0.5
+So a two metre* tide / becomes / a sixteen metre* tide. ~0.2 / That's about as tall / as a five storey building*. ~0.4
+Twice a day, / the sea goes out / for miles*. ~0.35
+And twice a day, ~0.15 / it comes back*. ~0.8
+Goodbye, beach*. ~0.15 / Goodbye, / deckchair*. ~0.5
+So the duck / tries far* instead. ~0.2 / Very* far. ~0.4
+Now there's no Moon* at all. ~0.2 / The nights are darker*, / and the tides shrink / to about a third*, / because the Sun / still pulls a little. ~0.4
+And over / millions* of years, / the Earth might start / to wobble*. ~0.15 / The Moon was helping / to hold it steady*. ~0.4
+And somewhere, / a dog* looks up / at the empty sky, ~0.2 / and has no idea* / what to do. ~0.7
+So the duck / puts the Moon back*. ~0.25 / It's a bit crooked*. ~0.2 / Nobody will notice. ~0.6

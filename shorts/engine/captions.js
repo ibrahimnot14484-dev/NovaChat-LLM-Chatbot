@@ -15,18 +15,18 @@ export const captions = (list, cuts) => {
 };
 
 const show = (g, c, W, H, t, p) => {
-  const s = W / 1080, a = g.from, pop = lerp(.72, 1, back(seg(t, a, a + .13)));
+  const wide = W > H, s = (wide ? H * .66 : W) / 1080, a = g.from, pop = lerp(.72, 1, back(seg(t, a, a + .13)));
   c.save();
-  c.translate(W / 2, H * (p.cap ?? .715)); c.scale(pop * s, pop * s);
+  c.translate(W / 2, H * (wide ? .905 : p.cap ?? .715)); c.scale(pop * s, pop * s);
   c.font = '92px Cap'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
-  const gap = 24, wide = g.words.map(([w]) => c.measureText(w).width), all = wide.reduce((x, y) => x + y, 0) + gap * (wide.length - 1);
+  const gap = 24, wd = g.words.map(([w]) => c.measureText(w).width), all = wd.reduce((x, y) => x + y, 0) + gap * (wd.length - 1);
   if (all > 980) c.scale(980 / all, 980 / all);
   let x = -all / 2;
   g.words.forEach(([w, hi], k) => {
     c.shadowColor = 'rgba(20,5,25,.55)'; c.shadowBlur = 18 * s; c.shadowOffsetY = 8 * s;
     c.strokeStyle = '#1d0d1f'; c.lineWidth = 24; c.strokeText(w, x, 0);
     c.shadowColor = 'transparent'; c.fillStyle = hi ? '#ff8a5c' : '#fffaf0'; c.fillText(w, x, 0);
-    x += wide[k] + gap;
+    x += wd[k] + gap;
   });
   c.restore();
 };

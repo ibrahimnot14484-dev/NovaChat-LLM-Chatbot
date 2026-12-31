@@ -1,0 +1,19 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number seven*. ~0.15 / The speed of light*. ~0.4
+Light is / the fastest* thing there is. ~0.15 / In one second, / it could go round the Earth / more than seven times*. ~0.35
+The duck sets it / to walking pace*. ~0.5
+Now, really, / your atoms / would stop working*. ~0.2 / We're going to / ignore* that. ~0.5
+Turn on a lamp, ~0.2 / and wait*. ~0.5 / The light has to walk* / across the room. ~0.5 / There* it is. ~0.4
+You never see things / as they are now*. ~0.15 / You see them / as they were*, / when the light left them. ~0.35
+So that's Joe, / on the far side / of the park*. ~0.25 / Or it was, / a minute ago*. ~0.4
+Joe is / behind you*. ~0.6
+And nothing* / can go faster than light. ~0.2 / So now, / nothing can go faster / than a walk*. ~0.35
+Not a bus*. ~0.15 / Not a dog*. ~0.15 / The harder you push, / the harder it gets / to go any faster*. ~0.4
+Colours change* too. ~0.2 / Walk towards something, / and it turns bluer*. ~0.2 / Walk away, / and it turns redder*. ~0.4
+But here's / the strangest* bit. ~0.15 / The closer you get / to the speed of light, / the slower your time* goes. ~0.3
+So Mia hurries / to the shop. ~0.15 / For her, / it takes five minutes*. ~0.3 / For Joe, ~0.2 / it takes a month*. ~0.6
+And that part / is real*. ~0.2 / Astronauts who spend / six months / on the space station / come home / about / five thousandths* / of a second / younger* than if they'd stayed. ~0.4
+The duck / pushes the lever up*. ~0.2 / And the light / catches up*. ~0.7

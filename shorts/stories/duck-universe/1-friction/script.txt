@@ -1,0 +1,19 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number one*. ~0.15 / Friction*. ~0.4
+Friction is the grip* / between two things / that touch. ~0.15 / It's why your shoes / don't slide*, / and why this mug / stays on the table*. ~0.3
+And off* it goes. ~0.5
+Joe was walking*. ~0.2 / Now he isn't*. ~0.5
+To walk, / you push the ground / backwards*, / and the ground pushes you / forwards*. ~0.2 / But with no grip, / your foot just slides*. ~0.15 / So you can run, / and run, / and go nowhere*. ~0.4
+Mia was already moving*. ~0.15 / That's worse*. ~0.2 / Nothing slows her down, / so she keeps going, / at exactly / the same speed*, / until she hits something*. ~0.45
+She hits something*. ~0.7
+Then it gets personal*. ~0.2 / Shoelaces stay tied / because the loops / grip* each other. ~0.15 / Not any more*. ~0.3
+And a woolly jumper / is really just / one long thread*, / held together / by friction. ~0.2 / So that goes too*. ~0.5
+Nails slide / out of the walls*. ~0.1 / Screws / unscrew* themselves. ~0.15 / And your house, ~0.1 / very politely*, ~0.1 / falls apart*. ~0.7
+So now Joe / is stuck* in the road, / in his vest*. ~0.2 / He can't walk*. ~0.1 / He can't crawl*. ~0.2 / But he can / throw* something. ~0.3
+Throw a shoe* one way, / and you slide / the other* way. ~0.15 / It's how a rocket* works. ~0.3
+One shoe, thrown hard, / moves Joe about / ten centimetres* / a second. ~0.2 / That's roughly the speed / of a tortoise*. ~0.5
+A quick* tortoise. ~0.5
+The duck / has seen enough*. ~0.15 / Friction goes back on*. ~0.3 / And he has noticed* / the next lever. ~0.5

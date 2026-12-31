@@ -1,0 +1,20 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number six*. ~0.15 / Size*. ~0.25 / The duck sets people / to one centimetre* tall. ~0.6
+This is Mia, / next to a mug*. ~0.6
+Here's the good* news. ~0.2 / You can fall / off anything*. ~0.35
+When you're tiny, / you have lots of surface*, / and hardly any weight*, / so the air slows you down*. ~0.35
+Mia falls / off the table*. ~0.35 / Mia is fine*. ~0.5
+And for your size, / you're incredibly strong*. ~0.2 / You could lift / many times* / your own weight, / just like an ant*. ~0.5
+A hundred years ago, / a scientist called / {Haldane|=hˈɔːldeɪn}* / wrote down the rule. ~0.2 / Drop a mouse* / down a mine, / and it walks away*. ~0.35
+Drop a horse*, / and, ~0.35 / well*. ~0.3 / Please don't drop a horse. ~0.6
+Now the bad* news. ~0.25 / Water*. ~0.5
+At your normal size, / when you climb / out of the bath*, / you carry about / half a kilo* / of water with you. ~0.15 / You don't even notice*. ~0.4
+But when you're / one centimetre tall, / that same thin layer / weighs more than you do*. ~0.4
+A single drop* / can hold you like glue*. ~0.35 / So a light shower / is now / a very serious problem*. ~0.6
+You'd be freezing, too. ~0.1 / Small things / lose heat fast*, / so you'd have to eat / something like / your own weight* / in cake, / every day*. ~0.3
+Joe is willing / to try*. ~0.6
+And then there's / one last* problem. ~0.25 / To certain animals, / you now look / like a snack*. ~0.9
+The duck / thinks about it. ~0.4 / For quite a long time*. ~0.6 / Then he puts them back*. ~0.6

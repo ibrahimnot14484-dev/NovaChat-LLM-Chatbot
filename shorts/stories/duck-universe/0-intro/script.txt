@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Somewhere / behind the sky*, ~0.15 / there is a room / full of levers*. ~0.4
+Every lever sets / one rule* / of the universe. ~0.25 / Gravity*. ~0.1 / Friction*. ~0.1 / Light*. ~0.1 / The Sun*. ~0.4
+And the person / in charge* / is Gran*. ~0.4
+Her job is simple. ~0.15 / Check* the levers. ~0.1 / Dust* the levers. ~0.1 / And never, ever*, / touch* the levers. ~0.5
+But every day, / at four o'clock*, / Gran goes for / a cup of tea*. ~0.35
+And today, ~0.15 / she didn't shut / the door*. ~0.6
+This is / a duck*. ~0.5
+He has / no training*. ~0.1 / He has no plan*. ~0.2 / And he has just found / the controls of the universe*. ~0.6
+So. ~0.15 / What if / a duck* / ran the universe*? ~1.6

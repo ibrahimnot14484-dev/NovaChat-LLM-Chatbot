@@ -7,7 +7,8 @@ const q = new URLSearchParams(location.search), story = q.get('story');
 const json = async u => (await fetch(u)).json();
 const voice = await json(`/build/${story}/voice.json`), anchors = await json(`/stories/${story}/cuts.json`);
 await Promise.all(['Cap', 'Head', 'Body', 'Type', 'Deco'].map(f => document.fonts.load(`100px ${f}`)));
-stage.init(+(q.get('w') || 1080));
+const wide = !!q.get('wide');
+stage.init(+(q.get('w') || 1080), wide, +(q.get('fps') || 30));
 const shots = (await import(`/stories/${story}/shots.js`)).default;
 
 // cuts.json says which spoken word each shot starts on: "name": [line, word, seconds to add]

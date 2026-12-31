@@ -1,0 +1,156 @@
+# What if a duck ran the universe? One file for the whole film; tools/chapters.py splits it into chapters.
+#   == name        starts a chapter         [shot]  starts a shot at the next word
+#   <mark>         names the moment the next word starts, for shots.js and sound.py
+#   everything else is written as in stories/eiffel-tower/script.txt
+
+== 0-intro
+[control] Somewhere / behind the sky*, ~0.15 / there is a room / full of levers*. ~0.4
+[names] Every lever sets / one rule* / of the universe. ~0.25 / <n1>Gravity*. ~0.1 / <n2>Friction*. ~0.1 / <n3>Light*. ~0.1 / <n4>The Sun*. ~0.4
+[gran] And the person / in charge* / <gran>is Gran*. ~0.4
+[job] Her job is simple. ~0.15 / <check>Check* the levers. ~0.1 / <dust>Dust* the levers. ~0.1 / <never>And never, ever*, / touch* the levers. ~0.5
+[tea] But every day, / at four o'clock*, / Gran goes for / <tea>a cup of tea*. ~0.35
+[door] And today, ~0.15 / she didn't shut / <door>the door*. ~0.6
+[duck] This is / <duck>a duck*. ~0.5
+[plan] He has / no training*. ~0.1 / He has no plan*. ~0.2 / And he has just found / <found>the controls of the universe*. ~0.6
+[title] So. ~0.15 / What if / a duck* / <title>ran the universe*? ~1.6
+
+== 1-friction
+[lever] Lever number one*. ~0.15 / <name>Friction*. ~0.4
+[what] Friction is the grip* / between two things / that touch. ~0.15 / It's why your shoes / don't slide*, / and why this mug / <mug>stays on the table*. ~0.3
+[off] And <off>off* it goes. ~0.5
+[slip] Joe was walking*. ~0.2 / <slip>Now he isn't*. ~0.5
+[walk] To walk, / you push the ground / <back>backwards*, / and the ground pushes you / <fwd>forwards*. ~0.2 / But with no grip, / your foot just <slides>slides*. ~0.15 / So you can run, / and run, / and go <nowhere>nowhere*. ~0.4
+[slide] Mia was already moving*. ~0.15 / That's worse*. ~0.2 / Nothing slows her down, / so she keeps going, / at exactly / the same speed*, / until she hits something*. ~0.45
+[hit] <hit>She hits something*. ~0.7
+[laces] Then it gets personal*. ~0.2 / Shoelaces stay tied / because the loops / grip* each other. ~0.15 / <undone>Not any more*. ~0.3
+[jumper] And a woolly jumper / is really just / one long thread*, / held together / by friction. ~0.2 / <gone>So that goes too*. ~0.5
+[house] Nails slide / <nails>out of the walls*. ~0.1 / Screws / unscrew* themselves. ~0.15 / And your house, ~0.1 / <polite>very politely*, ~0.1 / falls apart*. ~0.7
+[stuck] So now Joe / is stuck* in the road, / in his vest*. ~0.2 / He can't walk*. ~0.1 / He can't crawl*. ~0.2 / But he can / <throw>throw* something. ~0.3
+[shoe] <shoe>Throw a shoe* one way, / and you slide / the other* way. ~0.15 / It's how a rocket* works. ~0.3
+[slow] One shoe, thrown hard, / moves Joe about / ten centimetres* / a second. ~0.2 / That's roughly the speed / of <tort>a tortoise*. ~0.5
+[overtake] <over>A quick* tortoise. ~0.5
+[back] The duck / has seen enough*. ~0.15 / Friction <on>goes back on*. ~0.3 / And he has noticed* / <next>the next lever. ~0.5
+
+== 2-gravity
+[lever] Lever number two*. ~0.15 / <name>Gravity*. ~0.25 / This one has a dial, / and the duck turns it / <double>to double*. ~0.5
+[weigh] Suddenly, everyone on Earth / weighs <twice>twice* as much. ~0.3
+[carry] It's like carrying / <another>another you*, / everywhere you go, / all day*. ~0.45
+[arms] Your arms are heavy*. ~0.1 / Your head is heavy*. ~0.1 / Even your <eyelids>eyelids* / have to try harder. ~0.4
+[heart] Your heart has to pump blood / all the way up / to your brain*, / and now the blood / is twice as heavy* too. ~0.2 / So if you stand up / too quickly, ~0.1 / <faint>you fall down* again. ~0.6
+[study] Could you get used to it*? ~0.2 / <maybe>Maybe. ~0.15 / One study worked out / that a very strong*, / very well trained human / could still walk / in about four times* / normal gravity. ~0.4
+[you] You are not / <you>a very strong human*. ~0.6
+[toast] Things fall / faster* too. ~0.15 / Drop your toast, / <drop>and it lands / in about seven tenths* / of the time. ~0.2 / <butter>Still butter side down*. ~0.5
+[jump] And your best jump / <jump>is now / half* a jump. ~0.5
+[air] But the strangest part / is the sky*. ~0.2 / Air has weight*. ~0.15 / So all the air / above your head / now <press>presses down* / twice as hard. ~0.25
+[pop] <pop>Your ears go pop*. ~0.25 / <pop2>Everybody's* ears / go pop. ~0.5
+[cake] And every cake* / in the world ~0.15 / <flat>goes flat*. ~0.7
+[back] The duck / does not enjoy this*. ~0.15 / He only wanted / a sit down*. ~0.2 / Gravity <on>goes back to normal*. ~0.25 / <next>The duck does not. ~0.5
+
+== 3-moon
+[lever] Lever number three*. ~0.15 / <name>The Moon*. ~0.2 / One end says far*. ~0.1 / The other end says near*. ~0.2 / The duck <near>picks near*. ~0.5
+[big] At half* the distance, / the Moon looks / <wide>twice as wide*, / and four times as bright*. ~0.3
+[book] It's beautiful*. ~0.15 / You could almost / read a book* / at midnight. ~0.4
+[month] It also races / around the Earth / in <ten>under ten days*. ~0.2 / So a month / is now ten days long*, / and <rent>your rent is due*. ~0.15 / Again*. ~0.5
+[tide] But the Moon / also pulls on the sea*. ~0.15 / That's what makes / the tides*. ~0.2 / And when you halve / the distance, / the tides don't double*. ~0.2 / They get <eight>eight times* bigger. ~0.5
+[tall] So a two metre* tide / becomes / <sixteen>a sixteen metre* tide. ~0.2 / That's about as tall / as a five storey building*. ~0.4
+[out] Twice a day, / the sea goes out / <out>for miles*. ~0.35
+[in] And twice a day, ~0.15 / <in>it comes back*. ~0.8
+[gone] Goodbye, beach*. ~0.15 / Goodbye, / <deck>deckchair*. ~0.5
+[far] So the duck / tries far* instead. ~0.2 / <far>Very* far. ~0.4
+[dark] Now there's no Moon* at all. ~0.2 / The nights are darker*, / and the tides shrink / <third>to about a third*, / because the Sun / still pulls a little. ~0.4
+[wobble] And over / millions* of years, / the Earth might start / <wob>to wobble*. ~0.15 / The Moon was helping / to hold it steady*. ~0.4
+[howl] And somewhere, / a dog* looks up / at the empty sky, ~0.2 / <howl>and has no idea* / what to do. ~0.7
+[back] So the duck / puts the Moon <on>back*. ~0.25 / It's a bit crooked*. ~0.2 / <next>Nobody will notice. ~0.6
+
+== 4-spin
+[lever] Lever number four*. ~0.15 / <name>Spin*. ~0.4
+[still] You think / you're sitting still*. ~0.15 / <not>You're not*. ~0.3
+[globe] The Earth is turning, / and at the equator, / it carries you along / at more than / <speed>sixteen hundred kilometres* / an hour. ~0.35
+[tea] You don't feel* it, / because everything around you / is moving too*. ~0.15 / The ground*. The air*. ~0.1 / <cup>Your tea*. ~0.5
+[off] Then the duck / <off>stops the Earth*. ~0.5
+[ground] The ground stops*. ~0.35 / <you>You don't*. ~0.5
+[fly] Every person, / every dog*, / and <every>every elephant* / carries on going east*, / faster than / <jet>a passenger jet*. ~0.5
+[wind] The air keeps going too, / so now there's a wind / <wind>faster than sound*. ~0.35
+[sea] And so does the sea*. ~0.3 / <talk>Let's not talk about / the sea*. ~0.6
+[pole] There is one safe* place. ~0.2 / Stand exactly / on the <pole>North Pole*, / and you just / stop turning round*. ~0.2 / <barely>You'd barely notice*. ~0.6
+[year] And once the wind dies down, / there's a new problem. ~0.15 / With no spin, / one day* / lasts <year>a whole year*. ~0.35
+[half] That's six months / of sunshine*, ~0.2 / <night>then six months / of night*. ~0.4
+[nap] It's a great time / for a nap*. ~0.2 / It's a terrible time / to say, / <tomorrow>see you tomorrow*. ~0.6
+[slowing] And here's a true* one. ~0.15 / The Earth really is / <slowing>slowing down*. ~0.15 / Every century, / a day gets longer / by about / two thousandths* / of a second. ~0.35
+[waste] So you have / slightly more time* / than your great grandparents. ~0.2 / <ducks>Don't waste it on ducks*. ~0.6
+[back] Spin <on>goes back on*. ~0.2 / Everybody / <next>please hold on*. ~0.7
+
+== 5-oxygen
+[lever] Lever number five*. ~0.15 / <name>Oxygen*. ~0.4
+[fifth] About one fifth* / of the air you breathe / is oxygen. ~0.2 / The duck <two>makes it two* fifths. ~0.5
+[good] At first, / it's brilliant*. ~0.15 / You can <run>run further*. ~0.1 / You get less tired*. ~0.15 / <gran>Everyone feels great*. ~0.5
+[fire] But you know / who else / loves* oxygen? ~0.25 / <fire>Fire*. ~0.5
+[camp] It burns hotter* / and it spreads faster*. ~0.15 / A tiny campfire / <big>is now / a very big* campfire. ~0.4
+[wood] Even damp* wood burns. ~0.2 / So please, / <bbq>nobody have a barbecue*. ~0.6
+[bugs] And then, / there are / <bugs>the insects*. ~0.4
+[holes] Insects don't have / lungs* like ours. ~0.15 / Air gets in / through <holes>tiny holes* / in their sides. ~0.2 / So how big they can grow / may depend / on how much oxygen* / there is. ~0.4
+[past] Three hundred million* years ago, / the air probably had / a lot more* oxygen. ~0.2 / And there were dragonflies / <across>seventy centimetres* across. ~0.4
+[duckw] That's nearly / as wide as / <aduck>a duck*. ~0.7
+[argue] Scientists still argue* / about whether / the oxygen did it. ~0.25 / <notarg>The duck / is not* arguing. ~0.5
+[time] And it wouldn't happen / overnight*. ~0.15 / It would take / millions of years*. ~0.2 / <read>The duck / did not read* that part. ~0.6
+[toxic] Besides, / you can have / too much* of a good thing. ~0.15 / Breathe pure* oxygen / for a day or so, / and it starts / to <lungs>hurt your lungs*. ~0.4
+[back] So the lever / <on>goes back*. ~0.25 / <next>Quickly*. ~0.7
+
+== 6-size
+[lever] Lever number six*. ~0.15 / <name>Size*. ~0.25 / The duck sets people / <tiny>to one centimetre* tall. ~0.6
+[mug] This is Mia, / <mug>next to a mug*. ~0.6
+[good] Here's the good* news. ~0.2 / You can fall / off <any>anything*. ~0.35
+[fall] When you're tiny, / you have lots of surface*, / and hardly any weight*, / so <air>the air slows you down*. ~0.35
+[land] Mia falls / off the table*. ~0.35 / <fine>Mia is fine*. ~0.5
+[strong] And for your size, / you're incredibly strong*. ~0.2 / You could lift / <lift>many times* / your own weight, / just like an ant*. ~0.5
+[haldane] A hundred years ago, / a scientist called / {Haldane|=hˈɔːldeɪn}* / wrote down the rule. ~0.2 / Drop a mouse* / down a mine, / <walks>and it walks away*. ~0.35
+[horse] Drop a horse*, / and, ~0.35 / <horse>well*. ~0.3 / Please don't drop a horse. ~0.6
+[bad] Now the bad* news. ~0.25 / <water>Water*. ~0.5
+[bath] At your normal size, / when you climb / out of the bath*, / you carry about / half a kilo* / of water with you. ~0.15 / <dry>You don't even notice*. ~0.4
+[film] But when you're / one centimetre tall, / that same thin layer / weighs <more>more than you do*. ~0.4
+[stuck] A single drop* / <stuck>can hold you like glue*. ~0.35 / So a light shower / is now / <rain>a very serious problem*. ~0.6
+[eat] You'd be freezing, too. ~0.1 / Small things / lose heat fast*, / so you'd have to eat / something like / <weight>your own weight* / in cake, / every day*. ~0.3
+[willing] Joe is willing / <try>to try*. ~0.6
+[snack] And then there's / one last* problem. ~0.25 / To certain animals, / you now look / <snack>like a snack*. ~0.9
+[back] The duck / thinks about it. ~0.4 / <long>For quite a long time*. ~0.6 / Then he <on>puts them back*. ~0.6
+
+== 7-light
+[lever] Lever number seven*. ~0.15 / <name>The speed of light*. ~0.4
+[fast] Light is / the fastest* thing there is. ~0.15 / In one second, / it could go round the Earth / <seven>more than seven times*. ~0.35
+[slow] The duck sets it / <walk>to walking pace*. ~0.5
+[atoms] Now, really, / your atoms / would stop working*. ~0.2 / <ignore>We're going to / ignore* that. ~0.5
+[lamp] Turn on a lamp, ~0.2 / <wait>and wait*. ~0.5 / The light has to walk* / across the room. ~0.5 / <there>There* it is. ~0.4
+[past] You never see things / as they are now*. ~0.15 / You see them / as they were*, / when the light left them. ~0.35
+[park] So that's Joe, / on the far side / of the park*. ~0.25 / Or it was, / <ago>a minute ago*. ~0.4
+[behind] Joe is / <behind>behind you*. ~0.6
+[limit] And nothing* / can go faster than light. ~0.2 / So now, / nothing can go faster / <walk2>than a walk*. ~0.35
+[bus] Not a bus*. ~0.15 / Not a dog*. ~0.15 / The harder you push, / the harder it gets / <push>to go any faster*. ~0.4
+[colour] Colours change* too. ~0.2 / Walk towards something, / and it turns <blue>bluer*. ~0.2 / Walk away, / and it turns <red>redder*. ~0.4
+[shop] But here's / the strangest* bit. ~0.15 / The closer you get / to the speed of light, / the slower your time* goes. ~0.3
+[week] So Mia hurries / to the shop. ~0.15 / For her, / <five>it takes five minutes*. ~0.3 / For Joe, ~0.2 / <week>it takes a month*. ~0.6
+[real] And that part / is real*. ~0.2 / Astronauts who spend / six months / on the space station / come home / about / five thousandths* / of a second / <younger>younger* than if they'd stayed. ~0.4
+[back] The duck / pushes the lever <on>up*. ~0.2 / And the light / <next>catches up*. ~0.7
+
+== 8-sun
+[lever] Now there's just / one lever left*. ~0.25 / <big>It's the big* one. ~0.25 / It has a cover*. ~0.15 / And it has / <sign>a sign*. ~0.5
+[read] The duck / <read>can't read*. ~0.6
+[off] <off>Click*. ~0.8
+[eight] For <eight>eight minutes*, / nothing* happens. ~0.2 / The last of the sunlight / is still on its way. ~0.15 / People finish / <sand>their sandwiches*. ~0.5
+[dark] And then, ~0.2 / <dark>the sky goes out*. ~0.7
+[stars] The stars* come out, / all of them, / at lunchtime*. ~0.25 / And the Moon <moon>disappears*, / because moonlight / is only sunlight / that bounced*. ~0.45
+[cold] The ground / is still warm, / so you don't freeze / straight away. ~0.2 / But in about <week>a week*, / the world is / below freezing*. ~0.35
+[year] In a year, / it's about / <minus>minus seventy*. ~0.5
+[ice] The seas freeze over*, / but only on top. ~0.15 / Ice is a very good / <blanket>blanket*. ~0.35
+[deep] And right at the bottom, / by the hot vents*, / strange little creatures / that have never seen / the Sun* ~0.1 / carry on / <carry>as if nothing happened*. ~0.6
+[huddle] Up here, / <huddle>it's going less well*. ~0.6
+[search] So the duck / has to turn it / back on*. ~0.25 / There's one problem*. ~0.2 / It's dark*, / and all the levers / <same>feel the same*. ~0.5
+[wrong] <w1>That's gravity*. ~0.5 / <w2>That's friction*. ~0.5 / <w3>And nobody knows / what that* one is. ~0.6
+[steps] And then, ~0.3 / <steps>the door opens*. ~0.9
+[torch] It's <granb>Gran*. ~0.3 / With a torch*. ~0.2 / And <biscuit>a biscuit*. ~0.8
+[on] <on>Click*. ~0.7
+[rise] <rise>Sunrise*. ~1.0
+[point] So here's the thing. ~0.2 / Every one / of those levers / is set <right>just right*. ~0.3
+[bits] A bit more gravity*, / a bit less grip*, / a Moon too close*, ~0.15 / <bits>and all of this / falls to bits*. ~0.5
+[normal] So a normal* day, ~0.15 / with shoes that stay on*, / and tea / that stays in the cup*, ~0.2 / <rare>is the luckiest thing / there is*. ~0.7
+[lesson] And the duck / has learned / <lesson>his lesson*. ~0.9
+[last] <hasnt>He hasn't*. ~0.6 / There was / <one>one more lever*. ~4.2
