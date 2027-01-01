@@ -37,6 +37,7 @@ try {
     for (const f of files) copyFileSync(join(dir, 'package', f), lib + f.split('/').pop());
     whisper = join(dir, 'package');
   }
+  copyFileSync(new URL('../fonts/Anton-Regular.ttf', import.meta.url).pathname, lib + 'Anton-Regular.ttf');
   // Checksums are those of onnx-community/whisper-tiny.en on Hugging Face.
   const model = (f, sha) => check(readFileSync(join(whisper, f)), sha, f);
   const manifest = {

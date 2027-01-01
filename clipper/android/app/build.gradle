@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// The app's screen is the website in ../../web. Run `node build-lib.mjs` there first.
+def web = rootProject.file('../web')
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(web) { include 'index.html', 'app.js', 'logic.js', 'speech.js', 'lib/**' }
+    into layout.buildDirectory.dir('web/site')
+    doFirst { if (!new File(web, 'lib/speech.json').exists()) throw new GradleException('Run "node build-lib.mjs" in clipper/web first.') }
+}
+
+def keys = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'app.streamclipper'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.streamclipper'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keys.storeFile); storePassword keys.storePassword
+                keyAlias keys.keyAlias; keyPassword keys.keyPassword
+            }
+        }
+    }
+    buildTypes { release { signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug } }
+    splits { abi { enable true; reset(); include 'arm64-v8a', 'armeabi-v7a', 'x86_64'; universalApk false } }
+    packaging { jniLibs { useLegacyPackaging true } }      // the downloader runs programs from this folder
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('web'))
+    lint { checkReleaseBuilds false }
+}
+tasks.named('preBuild') { dependsOn copyWeb }
+
+dependencies {
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+}

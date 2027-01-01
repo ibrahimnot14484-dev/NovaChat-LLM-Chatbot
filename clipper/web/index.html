@@ -5,8 +5,9 @@
 <title>Stream clipper</title>
 <meta name="claude:search" content="A video clipping tool that turns a long stream recording into short vertical clips with captions. A person drops in a video file, and the page finds the loudest reactions, puts the webcam above the gameplay, writes word-by-word captions and offers each clip to download. A link opens a companion notebook that starts from a video link. Coral header with a phone-shaped sample clip. Also known as a shorts maker, highlight finder or auto clipper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
 <style>
+@font-face{font-family:Anton;src:url(lib/Anton-Regular.ttf);font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#21110e,#fff3ee);--dim:light-dark(#6d5650,#c9aaa1);--line:light-dark(#d9c6c0,#573d36);--field:light-dark(#fff,#2b1b18);--hot:#ff5a3c;--deep:#21110e;--sun:#ffe14a;--bad:light-dark(#b3200a,#ff9d8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,8 +45,10 @@ button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default
   <div>
     <h1>Turn a stream into clips</h1>
     <p>Choose a recording. The page finds the big reactions and makes vertical clips with captions. Your video stays on this device.</p>
-    <p class="link"><b>Have a link instead?</b> <a href="https://colab.research.google.com/github/ibrahimnot14484-dev/NovaChat-LLM-Chatbot/blob/f313b6b7f27df473f3405fb4524b5c42a84458e4/clipper/clipper.ipynb" target="_blank" rel="noopener">Open the link version</a>. It runs free on Google Colab and needs a Google account.</p>
+    <p class="link" id="colab"><b>Have a link instead?</b> <a href="https://colab.research.google.com/github/ibrahimnot14484-dev/NovaChat-LLM-Chatbot/blob/f313b6b7f27df473f3405fb4524b5c42a84458e4/clipper/clipper.ipynb" target="_blank" rel="noopener">Open the link version</a>. It runs free on Google Colab and needs a Google account.</p>
     <form id="form">
+      <label class="wide" id="linkbox" hidden>YouTube, Twitch or Kick link<input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://"></label>
+      <p class="wide" id="or" hidden>Or use a video on this phone:</p>
       <label id="drop" class="wide"><span id="name">Choose a video or drop it here</span><small>MP4, MOV, WebM, MKV or TS</small>
         <input id="file" type="file" accept="video/*,.mkv,.ts"></label>
       <label>Number of clips<input id="count" type="number" min="1" max="10" value="3"></label>

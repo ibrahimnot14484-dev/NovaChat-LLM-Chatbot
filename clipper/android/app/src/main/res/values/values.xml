@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="coral">#FF5A3C</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/coral</item>
+        <item name="android:colorAccent">@color/coral</item>
+        <item name="android:statusBarColor">@color/coral</item>
+        <item name="android:navigationBarColor">@color/coral</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

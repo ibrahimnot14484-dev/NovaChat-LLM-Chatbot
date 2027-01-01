@@ -1,5 +1,5 @@
 import * as MB from './lib/mediabunny.min.mjs';
-import { W, H, CAM_H, HOP, PAD, excitement, pickMoments, snap, groups, retime, steadyFace, frame } from './logic.js';
+import { W, H, CAM_H, HOP, PAD, excitement, pickMoments, locate, snap, groups, retime, steadyFace, frame } from './logic.js';
 
 const $ = id => document.getElementById(id);
 const say = (step, detail = '', share = null) => {
@@ -11,19 +11,31 @@ const clock = s => [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)
 const FRAMING = { auto: 'Automatic', fit: 'Whole picture', crop: 'Middle only', tl: 'Webcam top left', tr: 'Webcam top right', bl: 'Webcam bottom left', br: 'Webcam bottom right' };
 let file, busy = false, urls = [];
 
+// The Android app adds window.ClipperApp, which downloads links and saves files.
+const phone = (() => {
+  if (!self.ClipperApp) return null;
+  const waiting = new Map(); let next = 0;
+  self.clipperReply = (id, ok, value) => { const w = waiting.get(id); waiting.delete(id); ok ? w?.ok(value) : w?.no(new Error(value)); };
+  self.clipperProgress = (id, share, text) => waiting.get(id)?.tell?.(share, text);
+  return (method, args = {}, tell) => new Promise((ok, no) => {
+    const id = ++next; waiting.set(id, { ok, no, tell }); self.ClipperApp.call(id, method, JSON.stringify(args));
+  });
+})();
+
 // ------------------------------------------------------------ reading the video
 
-async function open(f) {
+async function open(f, soundOnly = false) {
   if (!window.VideoEncoder || !window.VideoDecoder) throw new Error('This browser cannot edit video. Use an up-to-date Chrome, Edge or Safari.');
   const input = new MB.Input({ source: new MB.BlobSource(f), formats: MB.ALL_FORMATS });
   if (!await input.canRead()) throw new Error('This file is not a video the page can read. Try an MP4 file.');
   const video = await input.getPrimaryVideoTrack(), audio = await input.getPrimaryAudioTrack();
+  if (soundOnly && audio) return { audio, duration: await input.computeDuration() };
   if (!video || !audio) throw new Error('The file needs both picture and sound.');
   if (!await video.canDecode() || !await audio.canDecode()) throw new Error('This browser cannot play this type of video. Try Chrome, or an MP4 file.');
   return { video, audio, duration: await input.computeDuration(), vw: await video.getDisplayWidth(), vh: await video.getDisplayHeight() };
 }
 
-async function loudness(src) {
+async function loudness(src, quiet = false) {
   const sum = [], n = []; let shown = 0;
   for await (const { buffer, timestamp } of new MB.AudioBufferSink(src.audio).buffers()) {
     const d = buffer.getChannelData(0);
@@ -31,9 +43,29 @@ async function loudness(src) {
       const k = Math.max(0, Math.floor((timestamp + i / buffer.sampleRate) / HOP));
       sum[k] = (sum[k] || 0) + d[i] * d[i]; n[k] = (n[k] || 0) + 1;
     }
-    if (timestamp - shown > 5) { shown = timestamp; say('Listening for the best moments', `${clock(timestamp)} of ${clock(src.duration)}`, timestamp / src.duration); }
+    if (!quiet && timestamp - shown > 5) { shown = timestamp; say('Listening for the best moments', `${clock(timestamp)} of ${clock(src.duration)}`, timestamp / src.duration); }
   }
   return Array.from(sum, (s, k) => 10 * Math.log10((s || 0) / (n[k] || 1) + 1e-7));
+}
+
+const fetchBlob = async path => { const r = await fetch(path); if (!r.ok) throw new Error('The download went missing.'); return r.blob(); };
+
+/** A link, by way of the app: listen to a small audio track, then fetch only the chosen parts. */
+async function fromLink(link, count, length) {
+  const meter = text => (share, line) => say(text, line || '', share >= 0 ? share : null);
+  say('Opening the link'); const info = await phone('info', { link }, meter('Opening the link'));
+  say('Downloading the sound'); const path = await phone('audio', {}, meter('Downloading the sound'));
+  const src = await open(await fetchBlob(path), true), duration = info.duration || src.duration, levels = await loudness(src);
+  return { duration, moments: pickMoments(excitement(levels, info.heatmap), duration, count, length),
+    async section(a, b, label) {
+      say(`${label}: downloading`); const part = await open(await fetchBlob(await phone('section', { start: a, end: b }, meter(`${label}: downloading`))));
+      return { part, from: locate(levels, await loudness(part, true), a) };
+    } };
+}
+
+async function fromFile(f, count, length) {
+  say('Opening the video'); const src = await open(f);
+  return { duration: src.duration, moments: pickMoments(excitement(await loudness(src)), src.duration, count, length), section: async () => ({ part: src, from: 0 }) };
 }
 
 /** Sound of one section, resampled. */
@@ -173,8 +205,18 @@ async function render(src, clip, label) {
 // ------------------------------------------------------------ page
 
 const save = self.claude?.use ? claude.use('downloads') : Promise.resolve(null);
+async function toPhone(blob, filename, note) {
+  const step = 1.5e6;            // divisible by 3, so the base64 pieces join cleanly
+  note.textContent = 'Saving'; await phone('saveStart', { filename });
+  for (let i = 0; i < blob.size; i += step) {
+    const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => no(r.error); r.readAsDataURL(blob.slice(i, i + step)); });
+    await phone('saveChunk', { data });
+  }
+  return phone('saveEnd');
+}
 async function download(blob, filename, note) {
   try {
+    if (phone) { await toPhone(blob, filename, note); note.textContent = 'Saved to your gallery, in Movies / Stream Clipper.'; return; }
     const d = await save;
     if (d) await d.save({ filename, data: blob });
     else if (!self.claude?.use) Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: filename }).click();
@@ -192,11 +234,12 @@ function card(src, clip, n) {
   box.className = 'clip'; edit.className = 'edit'; row.className = 'row'; get.className = 'go'; note.setAttribute('role', 'status');
   const show = b => { blob = b; const u = URL.createObjectURL(b); urls.push(u); v.src = u; };
   v.controls = true; v.playsInline = true; show(blob);
-  h.textContent = `Clip ${n}`; info.textContent = `${Math.round(clip.end - clip.start)} seconds, from ${clock(clip.start)} in the video`;
+  h.textContent = `Clip ${n}`; info.textContent = `${Math.round(clip.end - clip.start)} seconds, from ${clock(clip.from + clip.start)} in the video`;
   text.value = clip.words.map(w => w.text).join(' '); text.id = `text${n}`; head.value = clip.headline; head.maxLength = 80; head.id = `head${n}`; mode.id = `mode${n}`;
   for (const [k, t] of Object.entries(FRAMING)) mode.add(new Option(t, k));
   get.textContent = 'Download'; again.textContent = 'Apply changes';
-  get.onclick = () => download(blob, `clip-${n}.mp4`, note);
+  const stamp = new Date().toTimeString().slice(0, 8).replaceAll(':', ''), name = () => `clip-${n}-${stamp}.mp4`;
+  get.onclick = () => download(blob, name(), note);
   again.onclick = async () => {
     if (busy) { note.textContent = 'Wait for the current clip to finish.'; return; }
     lock(true); note.textContent = 'Updating, see progress above.';
@@ -207,12 +250,22 @@ function card(src, clip, n) {
     lock(false);
   };
   row.append(get, again);
+  if (phone) {
+    const share = document.createElement('button'); share.textContent = 'Share'; row.append(share);
+    share.onclick = async () => { try { const uri = await toPhone(blob, name(), note); note.textContent = ''; await phone('share', { uri }); } catch (e) { note.textContent = `Could not share: ${e.message}`; } };
+  }
   edit.append(h, info, field('Captions', text), field('Headline', head), field('Framing', mode), row, note);
   box.append(v, edit); $('clips').append(box);
 }
 
-function lock(on) { busy = on; $('make').disabled = on || !file; }
-function choose(f) { if (!f || busy) return; file = f; $('name').textContent = f.name; lock(false); }
+function lock(on) { busy = on; $('make').disabled = on || !(file || (phone && $('link').value.trim())); }
+function choose(f) { if (!f || busy) return; file = f; $('name').textContent = f.name; $('link').value = ''; lock(false); }
+if (phone) {
+  $('linkbox').hidden = $('or').hidden = false; $('colab').hidden = true;
+  $('link').oninput = () => { if (!busy) { file = null; $('file').value = ''; $('name').textContent = 'Choose a video'; lock(false); } };
+  self.clipperLink = link => { if (!busy) { $('link').value = link; $('link').oninput(); } };   // shared from another app
+  phone('ready').then(link => link && self.clipperLink(link));
+}
 $('file').onchange = e => choose(e.target.files[0]);
 for (const ev of ['dragenter', 'dragover', 'dragleave', 'drop']) $('drop').addEventListener(ev, e => {
   e.preventDefault(); $('drop').classList.toggle('over', ev === 'dragenter' || ev === 'dragover');
@@ -221,16 +274,22 @@ for (const ev of ['dragenter', 'dragover', 'dragleave', 'drop']) $('drop').addEv
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 
 $('form').onsubmit = async e => {
-  e.preventDefault(); if (busy || !file) return;
+  e.preventDefault(); if (busy) return;
+  const link = phone ? $('link').value.trim() : ''; if (!file && !link) return;
+  if (link && !/^https?:\/\/\S+$/i.test(link)) { fail(new Error('Paste a full link starting with https://')); return; }
   lock(true); $('clips').replaceChildren(); urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
   const count = Number($('count').value), length = Number($('length').value), headline = $('headline').value.trim(), captions = $('captions').checked;
   const warn = new Set();
   try {
-    say('Opening the video'); $('state').scrollIntoView({ block: 'center' });
-    const src = await open(file), moments = pickMoments(excitement(await loudness(src)), src.duration, count, length);
+    $('state').scrollIntoView({ block: 'center' });
+    const source = await (link ? fromLink(link, count, length) : fromFile(file, count, length)), { moments } = source;
     if (!moments.length) throw new Error('No stand-out moments were found. The sound may be very even or silent.');
-    for (const [i, [a, b]] of moments.entries()) {
-      const label = `Clip ${i + 1} of ${moments.length}`, s0 = Math.max(0, a - PAD), s1 = Math.min(src.duration, b + PAD);
+    for (const [i, moment] of moments.entries()) {
+      const label = `Clip ${i + 1} of ${moments.length}`;
+      const { part: src, from } = await source.section(Math.max(0, moment[0] - PAD), Math.min(source.duration, moment[1] + PAD), label);
+      // From here on, times are within this part, which for a file is the whole video.
+      const b = Math.min(src.duration, moment[1] - from), a = Math.max(0, Math.min(moment[0] - from, b - 5));
+      const s0 = Math.max(0, a - PAD), s1 = Math.min(src.duration, b + PAD);
       let phrases = [], face = null, start = a, end = b;
       if (captions) {
         say(`${label}: writing captions`);
@@ -241,7 +300,7 @@ $('form').onsubmit = async e => {
       say(`${label}: looking for the webcam`);
       try { face = await findFace(src, start, end); } catch (err) { console.error(err); detector = null; warn.add('The webcam could not be located, so pick the framing yourself.'); }
       const words = phrases.flat().map(w => ({ text: w.text, start: Math.max(0, w.start + s0 - start), end: Math.min(end, w.end + s0) - start })).filter(w => w.end > 0.05 && w.start < end - start);
-      const clip = { start, end, words, headline, face, mode: 'auto' };
+      const clip = { from, start, end, words, headline, face, mode: 'auto' };
       clip.blob = await render(src, clip, label); card(src, clip, i + 1);
     }
     say(moments.length === 1 ? 'Your clip is ready' : `Your ${moments.length} clips are ready`, [moments.length < count ? 'No other moments stood out.' : '', ...warn].join(' ').trim());

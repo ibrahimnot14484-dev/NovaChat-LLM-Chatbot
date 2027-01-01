@@ -5,8 +5,9 @@ const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 
-/** 0..1 curve of sudden loudness above what is normal for that part of the stream. */
-export function excitement(levels) {
+/** 0..1 curve of sudden loudness above what is normal for that part of the stream,
+ *  blended with YouTube's "most replayed" graph when there is one. */
+export function excitement(levels, heatmap) {
   const n = levels.length, half = 60 / HOP, step = 5 / HOP, base = [];
   for (let c = 0; c < n; c += step) base.push(median(levels.slice(Math.max(0, c - half), c + half)));
   const jump = levels.map((v, i) => {
@@ -15,7 +16,35 @@ export function excitement(levels) {
   });
   const smooth = jump.map((_, i) => { let s = 0; for (let j = i - 3; j < i + 3; j++) s += jump[j] ?? 0; return s / 6; });
   const top = [...smooth].sort((a, b) => a - b)[Math.floor((n - 1) * 0.995)] + 1e-6;
-  return smooth.map(v => Math.min(1, v / top));
+  const loud = smooth.map(v => Math.min(1, v / top));
+  if (!heatmap?.length) return loud;
+  // The opening is always "replayed" because everyone starts there.
+  const skip = Math.min(30, n * HOP * 0.05), mid = heatmap.map(h => (h.start_time + h.end_time) / 2);
+  let k = 0;
+  const heat = loud.map((_, i) => {
+    const t = i * HOP; if (t < skip) return 0;
+    while (k < mid.length - 1 && mid[k + 1] < t) k++;
+    if (t <= mid[0] || k === mid.length - 1) return heatmap[t <= mid[0] ? 0 : k].value;
+    const f = (t - mid[k]) / (mid[k + 1] - mid[k]); return heatmap[k].value * (1 - f) + heatmap[k + 1].value * f;
+  });
+  const max = heat.reduce((a, b) => Math.max(a, b), 1e-6);
+  return loud.map((v, i) => 0.45 * v + 0.55 * heat[i] / max);
+}
+
+/** Downloads can only start on a key frame, so a section may begin a few seconds
+ *  early. Find where it really begins by matching its loudness with the whole. */
+export function locate(whole, part, guess, reach = 12) {
+  let best = guess, bestScore = -Infinity;
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const g = Math.round(guess / HOP), r = reach / HOP, p = part.slice(0, -1);
+  for (let at = Math.max(0, g - r); at <= g + r && at + p.length <= whole.length; at++) {
+    const w = whole.slice(at, at + p.length), mw = mean(w), mp = mean(p);
+    let xy = 0, xx = 1e-9, yy = 1e-9;
+    for (let i = 0; i < p.length; i++) { const x = w[i] - mw, y = p[i] - mp; xy += x * y; xx += x * x; yy += y * y; }
+    const score = xy / Math.sqrt(xx * yy) - Math.abs(at - g) * 1e-4;
+    if (score > bestScore) { bestScore = score; best = at * HOP; }
+  }
+  return bestScore > 0.6 ? best : guess;
 }
 
 /** Best non-overlapping windows, with the peak late so the build-up is included. */

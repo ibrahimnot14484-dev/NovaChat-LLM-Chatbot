@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.keystore
+keystore.properties
+app/src/main/res/raw/ytdlp
