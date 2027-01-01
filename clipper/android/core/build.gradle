@@ -1,0 +1,15 @@
+// Everything that needs no phone: picking moments, captions, names, camera moves. Tested on a computer.
+plugins { id 'org.jetbrains.kotlin.jvm' }
+
+kotlin { jvmToolchain(21); compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+
+dependencies {
+    compileOnly 'com.microsoft.onnxruntime:onnxruntime:1.23.2'        // the app brings the Android build of the same library
+    testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.23.2'
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit:2.2.21'
+}
+
+// gradle :core:preview --args="video words.tsv out models-folder"
+tasks.register('preview', JavaExec) { classpath = sourceSets.test.runtimeClasspath; mainClass = 'app.streamclipper.core.Preview' }
+tasks.register('testPath') { dependsOn 'testClasses'; doLast { println 'CP=' + sourceSets.test.runtimeClasspath.asPath } }

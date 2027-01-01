@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stream Clipper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.ttf)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8f5,#1a100e);--card:light-dark(#fff,#281a17);--ink:light-dark(#21110e,#fff3ee);--dim:light-dark(#6d5650,#c9aaa1);--line:light-dark(#ecd9d2,#48322c);--hot:#ff5a3c;--deep:#21110e;--sun:#ffe14a;--bad:light-dark(#b32418,#ff9b8a)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--hot);color:var(--deep);padding:22px 16px 26px;border-radius:0 0 26px 26px}
+main{padding:22px 16px 60px;display:grid;gap:18px}header,main{max-width:640px;margin:auto}
+h1{font:400 38px/1.05 Anton,sans-serif;margin:0 0 16px;text-wrap:balance}h2{font-size:19px;line-height:1.25;margin:0}p{margin:0;text-wrap:pretty}
+form,.stack{display:grid;gap:14px}label,.label{font-weight:650;font-size:15px;display:grid;gap:6px}
+input,textarea,select,button{font:inherit;color:inherit;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:10px 14px;width:100%}
+header input{background:#fff;color:var(--deep);border-color:transparent;color-scheme:light}textarea{min-height:130px;line-height:1.6;resize:vertical}
+input,textarea,select{font-weight:400}button{font-weight:700;cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--deep);color:#fff;border:0;min-height:58px;font-size:18px}.hot{background:var(--hot);color:var(--deep);border:0}.ghost{background:none;border-color:currentColor}
+.plain{background:none;border:0;min-height:44px;padding:4px 0;width:auto;text-decoration:underline;text-underline-offset:3px;font-weight:600;justify-self:start;text-align:start}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding:6px 2px;min-height:48px;background:#ffffff59;border:0;font-weight:650}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}main .seg button{background:color-mix(in srgb,var(--ink) 9%,transparent)}main .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.look{font:400 19px/1 Anton,sans-serif;text-transform:uppercase}.look b{font-weight:400;color:#c9a800}[aria-pressed=true] .look b{color:#ffe600}.look.bx{font:900 14px/1 system-ui}.look.bx b{background:#7a3cff;color:#fff!important;border-radius:5px;padding:2px 4px;font-weight:900}.look.cl{font:800 15px/1 system-ui;text-transform:none}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px}.tick input{width:24px;height:24px;min-height:0;accent-color:var(--deep);flex:none}main .tick input{accent-color:var(--hot)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;gap:8px}summary::before{content:"+";font:400 24px/1 system-ui;width:18px}details[open] summary::before{content:"–"}details>div{padding-top:6px}
+.small{font-size:14.5px;font-weight:400}.dim{color:var(--dim)}.bad{color:var(--bad)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px}
+progress{width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:var(--line);accent-color:var(--hot)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--hot);border-radius:9px}
+.clip{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:start}.clip.open{grid-template-columns:1fr}.clip.open .screen{max-width:340px;width:100%;margin:auto}
+.screen{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000 center/cover;padding:0;border:0;min-height:0;display:block}.screen video{width:100%;height:100%;display:block}
+.screen i{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#000a;display:grid;place-items:center}.screen i::after{content:"";border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff;margin-left:5px}
+.wait{display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-align:center;padding:12px;font-size:14.5px;background:linear-gradient(160deg,#3a1c15,#120a08);height:100%}.wait b{font:400 34px/1 Anton,sans-serif}
+.acts{display:grid;gap:9px}.edit{grid-column:1/-1;border-top:1.5px solid var(--line);padding-top:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;min-height:44px;padding:8px 13px;font-weight:600;font-size:14.5px;text-align:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#toast{position:fixed;inset:auto 16px 22px;max-width:520px;margin:auto;background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;border:1px solid #fff3;z-index:9}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card,.go{transition:transform .12s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Turn a stream into clips</h1>
+  <form id="form">
+    <label id="linkbox">Link to a video<input id="link" type="url" inputmode="url" autocomplete="off" enterkeyhint="go" placeholder="YouTube, Twitch or Kick"></label>
+    <p id="chosen" hidden><b id="name"></b> <button class="plain" type="button" id="unpick">Use a link instead</button></p>
+    <button class="ghost" type="button" id="pick">Choose a video on this phone</button>
+    <div class="label">Number of clips<div class="seg" id="count"></div></div>
+    <div class="label">Length of each<div class="seg" id="length"></div></div>
+    <div class="label">Captions<div class="seg" id="style"></div></div>
+    <details><summary>More options</summary><div class="stack">
+      <label>Headline on every clip<input id="headline" maxlength="90" autocomplete="off" placeholder="Leave empty for none"></label>
+      <label class="tick"><input id="tighten" type="checkbox" checked>Cut out silent gaps</label>
+      <div class="label" id="readers">Caption accuracy<div class="seg" id="reader"></div></div>
+      <p class="small" id="account" hidden>Signed in to YouTube. <button class="plain" type="button" id="signout">Sign out</button></p>
+    </div></details>
+    <p class="small" id="first" hidden></p>
+    <button class="go" id="make">Make clips</button>
+  </form>
+</header>
+<main>
+  <section class="card stack" id="work" hidden aria-live="polite"><h2 id="step"></h2><progress id="bar" max="1"></progress><p class="small dim" id="extra"></p><p class="small dim">You can use other apps while this runs.</p><button id="cancel">Stop</button></section>
+  <section class="card stack" id="trouble" hidden><h2 id="what"></h2><p id="why"></p><button class="hot" id="signin" hidden>Sign in to YouTube</button><button id="ok">OK</button></section>
+  <section class="stack" id="clips"></section>
+  <p class="dim" id="empty">Your clips will show up here. A video of 10 to 20 minutes is a good first try.</p>
+  <details id="times" hidden class="small dim"><summary>How long each part took</summary><div id="details" style="white-space:pre-line"></div></details>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

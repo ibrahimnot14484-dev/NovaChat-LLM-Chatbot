@@ -1,12 +1,22 @@
-plugins { id 'com.android.application' }
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
 
-// The app's screen is the website in ../../web. Run `node build-lib.mjs` there first.
-def web = rootProject.file('../web')
-def copyWeb = tasks.register('copyWeb', Sync) {
-    from(web) { include 'index.html', 'app.js', 'logic.js', 'speech.js', 'lib/**' }
-    into layout.buildDirectory.dir('web/site')
-    doFirst { if (!new File(web, 'lib/speech.json').exists()) throw new GradleException('Run "node build-lib.mjs" in clipper/web first.') }
+// Two parts that are too big for the repository. They are fetched once and checked.
+def parts = [
+    'libs/sherpa-onnx.aar'  : ['https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-static-link-onnxruntime-2.0.4.aar', '0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087'],
+    'src/main/res/raw/ytdlp': ['https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp', '64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf'],
+]
+def getParts = tasks.register('getParts') {
+    def files = parts.collectEntries { path, v -> [file(path), v] }
+    outputs.files(files.keySet())
+    doLast {
+        files.each { f, v ->
+            if (!f.exists()) { f.parentFile.mkdirs(); new URL(v[0]).withInputStream { i -> f.withOutputStream { it << i } } }
+            def sum = java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString()
+            if (sum != v[1]) { f.delete(); throw new GradleException("$f.name is not the file that was expected") }
+        }
+    }
 }
+def assets = tasks.register('copyAssets', Sync) { from(rootProject.file('../fonts')) { include '*.ttf' }; into layout.buildDirectory.dir('fonts/fonts') }
 
 def keys = new Properties()
 def keyFile = rootProject.file('keystore.properties')
@@ -19,8 +29,8 @@ android {
         applicationId 'app.streamclipper'
         minSdk 29
         targetSdk 35
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '2.0'
     }
     signingConfigs {
         release {
@@ -31,15 +41,23 @@ android {
         }
     }
     buildTypes { release { signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug } }
-    splits { abi { enable true; reset(); include 'arm64-v8a', 'armeabi-v7a', 'x86_64'; universalApk false } }
-    packaging { jniLibs { useLegacyPackaging true } }      // the downloader runs programs from this folder
+    splits { abi { enable true; reset(); include(*(findProperty('abi') ?: 'arm64-v8a,armeabi-v7a,x86_64').split(',')); universalApk false } }
+    packaging {
+        jniLibs { useLegacyPackaging true; excludes += ['lib/x86/**'] }      // the downloader runs programs from this folder
+        resources { excludes += ['META-INF/**'] }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('web'))
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('fonts'))
     lint { checkReleaseBuilds false }
 }
-tasks.named('preBuild') { dependsOn copyWeb }
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+tasks.named('preBuild') { dependsOn getParts, assets }
 
 dependencies {
+    implementation project(':core')
+    implementation files('libs/sherpa-onnx.aar')
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2'
+    implementation 'org.apache.commons:commons-compress:1.28.0'
     implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
     implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
 }

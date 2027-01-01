@@ -1,0 +1,24 @@
+package app.streamclipper
+
+import android.app.Activity
+import android.os.Bundle
+import android.util.Log
+import app.streamclipper.core.Style
+import java.io.File
+import kotlin.concurrent.thread
+import org.json.JSONObject
+
+/** For trying the engine from a computer, without the page. Not part of the released app. */
+class TryActivity : Activity() {
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state); Engine.open(this); val x = intent; fun s(k: String, d: String) = x.getStringExtra(k) ?: d
+        var last = ""; Engine.changed = { WorkService.refresh(true); val t = Engine.summary().let { "${it.first} ${it.second / 10}" }; if (t != last) { last = t; Log.i("TRY", t) } }
+        thread {
+            if (x.hasExtra("edit")) Log.i("TRY", "edit ${Engine.edit(s("edit", ""), JSONObject(s("json", "{}")))}")
+            else Engine.start(Request(x.getStringExtra("link"), x.getStringExtra("file")?.let { android.net.Uri.fromFile(File(it)) }, s("count", "1").toInt(), s("length", "20").toDouble(), s("headline", ""), s("captions", "1") == "1", Style.valueOf(s("style", "POP")), true, Speech.Reader.valueOf(s("reader", "SMALL"))))
+            WorkService.start(this); while (Engine.working) Thread.sleep(300)
+            val j = Engine.state(); Log.i("TRY", "FINISHED error=${j.getString("error")} signIn=${j.getBoolean("signIn")}"); j.getString("details").lines().forEach { Log.i("TRY", it) }
+            j.getJSONArray("clips").let { a -> for (i in 0 until a.length()) a.getJSONObject(i).let { Log.i("TRY", "CLIP ${it.getString("id")} ${it.getDouble("seconds")}s ${it.getString("note")} ${it.getString("failed")} | ${it.getString("text").replace('\n', '/')} | ${it.getJSONArray("quotes")}") } }
+        }
+    }
+}

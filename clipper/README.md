@@ -9,18 +9,55 @@ There are four versions:
   `node build-lib.mjs` in that folder fetches its libraries and models into `web/lib/`;
   the folder can then be served by any static host. Tests: `node --test`.
 - **Android app** (`android/`): takes a link or a video on the phone, and does everything
-  on the phone. Android 10 or newer. To build: `node build-lib.mjs` in `web/`, put the
-  [yt-dlp](https://github.com/yt-dlp/yt-dlp/releases) file at
-  `android/app/src/main/res/raw/ytdlp`, then `gradle assembleRelease` in `android/`.
-  It includes [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) (GPL-3.0),
-  so anyone you give the app to must be able to get its source code under that licence.
+  on the phone. Android 10 or newer. See [Android app](#android-app).
 - **Link version** (`clipper.ipynb`): nothing to install, runs on Google Colab, takes a link.
   It is pinned to one commit in its `VERSION` line, so update that after changing the code.
-- **Local app** (this folder): takes a link. The rest of this page is about it.
+- **Local app** (this folder): takes a link. See [Install](#install) and below.
+
+## Android app
+
+To build it, run `gradle assembleRelease` in `android/` with JDK 21 and the Android SDK. The
+build downloads the two parts that are too big for this repository and checks them.
+`gradle :core:test` runs the tests. Some need `ffmpeg` on the computer and are skipped without it.
+
+- `core/` decides everything and has no Android in it: which moments to use, where the cuts
+  go, how the camera moves, what the captions say and when.
+- `app/` does the work on the phone. The phone's video chip decodes, a small OpenGL program
+  draws, and the chip encodes. If that fails, it tries a smaller picture, then ffmpeg.
+
+It makes a clip like this:
+
+1. Reads the video's details and its "most replayed" graph. Where the graph is too coarse it
+   listens to those parts, and without a graph it listens to the whole video.
+2. Downloads only the seconds it needs.
+3. Writes the captions with a speech model that runs on the phone, then corrects names with
+   the help of the video's title, tags and description.
+4. Cuts silent gaps, and starts and ends between sentences.
+5. Looks for faces and people five times a second and follows them. A webcam in a corner goes
+   on top with the game below.
+6. Draws the clip, evens out the volume and keeps what is needed for later changes.
+
+The captions are English only. Nothing is sent anywhere except to the site the video comes
+from, GitHub (the speech model and updates of the downloader) and Google, if you sign in.
+
+Parts by others, with their licences:
+
+| Part | Used for | Licence |
+|---|---|---|
+| [youtubedl-android](https://github.com/JunkFood02/youtubedl-android), with yt-dlp and ffmpeg | downloading and cutting | GPL-3.0 |
+| [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | running the speech model | Apache-2.0 |
+| [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) by NVIDIA | speech to text | CC-BY-4.0 |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | running the two models below | MIT |
+| [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) | finding faces | MIT |
+| [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) nano | finding people | Apache-2.0 |
+
+Because of the GPL-3.0 part, anyone you give the app to must be able to get its source code
+under that licence. ONNX Runtime stays at 1.23.2 on purpose: 1.32.0 for
+Android contains a part that reports usage to Microsoft, and 1.23.2 does not.
 
 ## Install
 
-You need Python 3.10+ and [ffmpeg](https://ffmpeg.org/download.html).
+This is for the local app. You need Python 3.10+ and [ffmpeg](https://ffmpeg.org/download.html).
 
 ```bash
 cd clipper
