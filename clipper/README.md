@@ -31,10 +31,11 @@ It makes a clip like this:
    listens to those parts, and without a graph it listens to the whole video.
 2. Downloads only the seconds it needs.
 3. Writes the captions with a speech model that runs on the phone, then corrects names with
-   the help of the video's title, tags and description.
+   the help of the video's title, tags and description. The model skips sentences in long
+   sound, so it gets short pieces and a second try where words seem to be missing.
 4. Cuts silent gaps, and starts and ends between sentences.
 5. Looks for faces and people five times a second and follows them. A webcam in a corner goes
-   on top with the game below.
+   on top with the game below. The captions go where they do not hide the face.
 6. Draws the clip, evens out the volume and keeps what is needed for later changes.
 
 The captions are English only. Nothing is sent anywhere except to the site the video comes

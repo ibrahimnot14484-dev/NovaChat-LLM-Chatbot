@@ -28,7 +28,7 @@ object Pieces {
     }
 
     /** Reads everything. [read] gets sound and hands back words timed from its start. */
-    fun read(x: FloatArray, rate: Int, read: (FloatArray) -> List<Word>): List<Word> {
+    fun read(x: FloatArray, rate: Int, tick: (Double) -> Unit = {}, read: (FloatArray) -> List<Word>): List<Word> {
         val total = x.size.toDouble() / rate; if (total < 0.3) return emptyList()
         fun part(from: Double, to: Double): List<Word> {
             val a = (max(0.0, from) * rate).toInt(); val b = (min(total, to) * rate).toInt(); var top = 0f; for (i in a until b) top = max(top, abs(x[i])); if (top < 1e-4f) return emptyList()
@@ -36,10 +36,13 @@ object Pieces {
             return read(FloatArray(b - a) { x[a + it] * gain }).map { it.copy(start = it.start + at, end = it.end + at) }
         }
         val edges = listOf(0.0) + cuts(x, rate) + total; val out = ArrayList<Word>()
-        for (k in 1 until edges.size) for (w in part(edges[k - 1] - OVERLAP, edges[k] + OVERLAP)) {
-            if ((k > 1 && w.start < edges[k - 1]) || (k < edges.size - 1 && w.start >= edges[k])) continue
-            // A word right on the cut may be heard in both pieces, a touch earlier in one than in the other.
-            val before = out.lastOrNull(); if (before == null || Names.letters(before.text) != Names.letters(w.text) || abs(before.start - w.start) > 0.2) out += w
+        for (k in 1 until edges.size) {
+            for (w in part(edges[k - 1] - OVERLAP, edges[k] + OVERLAP)) {
+                if ((k > 1 && w.start < edges[k - 1]) || (k < edges.size - 1 && w.start >= edges[k])) continue
+                // A word right on the cut may be heard in both pieces, a touch earlier in one than in the other.
+                val before = out.lastOrNull(); if (before == null || Names.letters(before.text) != Names.letters(w.text) || abs(before.start - w.start) > 0.2) out += w
+            }
+            tick(k / (edges.size - 1.0))
         }
         if (out.isEmpty()) return out
         // A skipped sentence leaves a hole in which it is as loud as speech.

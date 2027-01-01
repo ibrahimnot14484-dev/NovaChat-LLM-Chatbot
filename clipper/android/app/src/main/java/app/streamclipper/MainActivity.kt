@@ -40,7 +40,7 @@ import org.json.JSONObject
 class MainActivity : Activity() {
     private val worker = Executors.newSingleThreadExecutor(); private val main = Handler(Looper.getMainLooper())
     private lateinit var root: FrameLayout; private lateinit var web: WebView; private var signIn: LinearLayout? = null; private var signInWeb: WebView? = null
-    private var shared: String? = null; private var picked: Uri? = null; private var visible = false; private var lost = false; private var falls = 0; @Volatile private var queued = false
+    private var shared: String? = null; private var picked: Uri? = null; @Volatile private var visible = false; private var lost = false; private var falls = 0; @Volatile private var queued = false
 
     private val news = { WorkService.refresh(visible); push() }
 
