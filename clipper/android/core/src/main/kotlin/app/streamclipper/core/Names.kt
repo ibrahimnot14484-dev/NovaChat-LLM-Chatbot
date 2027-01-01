@@ -9,8 +9,11 @@ import kotlin.math.min
  * title, tags and description first and then a list of famous names.
  */
 class Names private constructor(private val entries: List<Entry>) {
-    /** @param part just a piece of a longer name that is known too, like the Khalifa of Burj Khalifa */
-    private class Entry(val words: List<String>, val own: Boolean, val part: Boolean = false) {
+    /**
+     * @param part just a piece of a longer name that is known too, like the Khalifa of Burj Khalifa
+     * @param tied the place of a word that nobody says without the rest (Burj KHALIFA, but not Lionel MESSI), or -1
+     */
+    private class Entry(val words: List<String>, val own: Boolean, val part: Boolean = false, val tied: Int = -1) {
         val plain = words.map(::letters); val whole = plain.joinToString("")
         val sounds = words.map(::sound); val all = sounds.joinToString("")
         /** Parts that are telling enough to recognise a name by. */
@@ -20,57 +23,83 @@ class Names private constructor(private val entries: List<Entry>) {
     /** What was heard, worked out once per word. */
     private class Heard(val words: List<Word>) {
         val plain = words.map { letters(it.text) }; val sounds = words.map { sound(it.text) }; val common = BooleanArray(words.size) { plain[it] in COMMON }
+        val first = BooleanArray(words.size) { it == 0 || words[it - 1].text.last() in ".!?" }
+        /** Written like a name: with a capital, and not because a sentence starts there. */
+        val named = BooleanArray(words.size) { !first[it] && words[it].text[0].isUpperCase() && plain[it].length > 1 }
         /** A name is said in one go: no sentence end or long pause inside it. */
         val ends = BooleanArray(words.size) { it == words.lastIndex || words[it].text.last() in ".!?" || words[it + 1].start - words[it].end > 0.6 }
     }
 
+    private class Hit(val from: Int, val to: Int, val entry: Entry, val score: Double)
+
     fun fix(words: List<Word>): List<Word> {
         if (words.isEmpty() || entries.isEmpty()) return words
-        val h = Heard(words)
-        class Hit(val from: Int, val to: Int, val entry: Entry, val score: Double)
-        val hits = ArrayList<Hit>()
-        for (e in entries) {
-            val n = e.words.size
-            for (size in max(1, n - 1)..n + 2) for (a in 0..words.size - size) {
-                val b = a + size; var i = a; while (i < b - 1 && !h.ends[i]) i++
-                if (i < b - 1) continue
-                val score = score(e, h, a, b)
-                if (score > 0) hits += Hit(a, b, e, score + (if (e.own) 0.05 else 0.0) + 0.3 * (n - 1) + 0.001 * size)      // longer names are safer
-            }
-        }
-        hits.sortByDescending { it.score }
-        val taken = BooleanArray(words.size); val chosen = HashMap<Int, Hit>()
-        for (h in hits) if ((h.from until h.to).none { taken[it] }) { for (i in h.from until h.to) taken[i] = true; chosen[h.from] = h }
+        val h = Heard(words); val own = entries.filter { it.own && it.tied >= 0 }.toSet(); var chosen = choose(h, own)
+        // A name that was said once in this clip is the best guess for everything else that sounds a bit like it.
+        val said = chosen.values.map { it.entry }.filter { it.tied >= 0 && it !in own }.toSet(); if (said.isNotEmpty()) chosen = choose(h, own + said)
         val out = ArrayList<Word>(); var i = 0
         while (i < words.size) {
-            val h = chosen[i]
-            if (h == null) { out += words[i++]; continue }
-            out += write(words.subList(h.from, h.to), h.entry); i = h.to
+            val hit = chosen[i]
+            if (hit == null) { out += words[i++]; continue }
+            if (hit.entry.plain[0] == "burj" && i > 1 && h.plain[i - 2] == "on" && h.plain[i - 1] !in TINY && !h.ends[i - 1] && !h.ends[i - 2] && out.last() === words[i - 1] && like(h.sounds[i - 1], "borda") >= 0.5) {
+                // "On Buddha Burj Khalifa" was "on board the Burj Khalifa".
+                val w = out.removeAt(out.lastIndex); val mid = w.start + (w.end - w.start) * 0.65; out += w.copy(text = "board", end = mid); out += w.copy(text = "the", start = mid)
+            }
+            out += write(words.subList(hit.from, hit.to), hit.entry); i = hit.to
         }
         return out
     }
 
+    private fun choose(h: Heard, likely: Set<Entry>): Map<Int, Hit> {
+        val hits = ArrayList<Hit>()
+        for (e in entries) {
+            val n = e.words.size; val near = e in likely
+            for (size in max(1, n - 1)..n + 2) for (a in 0..h.words.size - size) {
+                val b = a + size; var i = a; while (i < b - 1 && !h.ends[i]) i++
+                if (i < b - 1) continue
+                val score = score(e, h, a, b, near)
+                if (score > 0) hits += Hit(a, b, e, score + (if (e.own) 0.05 else 0.0) + 0.3 * (n - 1) + 0.001 * size)      // longer names are safer
+            }
+        }
+        hits.sortByDescending { it.score }
+        val taken = BooleanArray(h.words.size); val chosen = HashMap<Int, Hit>()
+        for (x in hits) if ((x.from until x.to).none { taken[it] }) { for (i in x.from until x.to) taken[i] = true; chosen[x.from] = x }
+        return chosen
+    }
+
     /** 0 when this stretch is not the name; otherwise how sure. Names already right score highest, which protects them. */
-    private fun score(e: Entry, h: Heard, a: Int, b: Int): Double {
+    private fun score(e: Entry, h: Heard, a: Int, b: Int, near: Boolean): Double {
         val size = b - a; val n = e.words.size
-        if (same(h, a, b, e.whole)) return if (e.part) 1.0 else 2.0           // "Barooz Khalifa" has a right piece, but is not right yet
+        if (same(h, a, b, e.whole)) return if (e.part) 0.8 else 2.0           // "Barooz Khalifa" has a right piece, but is not right yet
         if (n >= 2 && size == n) {
-            // One part is clearly right ("Khalifa"), so the other only has to sound roughly alike.
-            val sure = BooleanArray(n) { e.telling[it] && !h.common[a + it] && like(h.sounds[a + it], e.sounds[it], 0.88) >= 0.88 }
+            // One part is clearly right ("Khalifa"), so the other only has to sound roughly alike. But "I love Messi" is fine as it is.
+            val sure = BooleanArray(n) { val need = if (near && it == e.tied) 0.8 else 0.88; e.telling[it] && !h.common[a + it] && (it != e.tied || h.sounds[a + it].count { c -> c in VOWELS } > 1) && like(h.sounds[a + it], e.sounds[it], need) >= need }
             if (sure.any { it }) {
+                val each = DoubleArray(n) { like(h.sounds[a + it], e.sounds[it]) }; val tied = e.tied >= 0 && sure[e.tied]; val rest = (0 until n).filter { !sure[it] }
+                if (rest.any { h.plain[a + it].length < 2 || h.plain[a + it] in TINY }) return 0.0
+                if (rest.all { sameStart(h.sounds[a + it], e.sounds[it]) && each[it] >= (if (tied) { if (h.common[a + it]) 0.45 else 0.3 } else strict(h, a + it)) }) return 0.6 + 0.4 * each.average()
+                if (tied && near && rest.all { each[it] >= loose(h, a) }) return 0.4 + 0.4 * each.average()
+            } else if (near && (a until b).all { h.named[it] && h.plain[it] !in TINY }) {
+                // "on the Bruce College", when the Burj Khalifa came up before
                 val each = DoubleArray(n) { like(h.sounds[a + it], e.sounds[it]) }
-                if ((0 until n).all { sure[it] || (sameStart(h.sounds[a + it], e.sounds[it]) && each[it] >= 0.3 && h.plain[a + it].length > 1 && h.plain[a + it] !in TINY) }) return 0.6 + 0.4 * each.average()
+                if ((0 until n).all { each[it] >= 0.45 && sameStart(h.sounds[a + it], e.sounds[it]) } && each.average() >= 0.5) return 0.3 + 0.4 * each.average()
             }
         }
         if (n >= 2 && size == n + 1) for (k in 0 until n) {            // "Bar rules Khalifa", "Burj Kali fa"
             fun part(j: Int) = when { j < k -> h.sounds[a + j]; j == k -> h.sounds[a + k] + h.sounds[a + k + 1]; else -> h.sounds[a + j + 1] }
-            val sure = BooleanArray(n) { it != k && e.telling[it] && e.plain[it].length >= 5 && like(part(it), e.sounds[it], 0.95) >= 0.95 }
+            val sure = BooleanArray(n) { val need = if (near && it == e.tied) 0.8 else 0.95; it != k && e.telling[it] && e.plain[it].length >= 5 && like(part(it), e.sounds[it], need) >= need }
             if (sure.none { it } || h.plain[a + k] in TINY) continue
-            val each = DoubleArray(n) { like(part(it), e.sounds[it]) }
-            if (each[k] >= 0.5 && (0 until n).all { sure[it] || (sameStart(part(it), e.sounds[it]) && each[it] >= 0.3) }) return 0.55 + 0.4 * each.average()
+            val each = DoubleArray(n) { like(part(it), e.sounds[it]) }; val tied = e.tied >= 0 && sure[e.tied]
+            if (each[k] >= (if (!tied) max(0.7, strict(h, a + k)) else if (near) 0.4 else 0.5) && (0 until n).all { sure[it] || (sameStart(part(it), e.sounds[it]) && each[it] >= 0.3) }) return 0.55 + 0.4 * each.average()
+            // "Baroole of Khalifa": a little word slipped in
+            if (!tied || k == e.tied || h.plain[a + k + 1] !in SLIPPED) continue
+            each[k] = like(h.sounds[a + k], e.sounds[k])
+            if ((0 until n).any { it != k && !sure[it] && !(sameStart(part(it), e.sounds[it]) && each[it] >= 0.3) }) continue
+            if (each[k] >= 0.5 && sameStart(h.sounds[a + k], e.sounds[k])) return 0.5 + 0.4 * each.average()
+            if (near && each[k] >= loose(h, a)) return 0.35 + 0.4 * each.average()
         }
         // No part is certain: the whole thing has to sound right, and must not already be ordinary words.
-        if (e.all.length < 5) return 0.0
+        if (e.all.length < 5 || n >= 2 && size == n && (a until b).any { h.plain[it] in TINY && h.plain[it] !in e.plain }) return 0.0
         var first = a; while (first < b - 1 && h.sounds[first].isEmpty()) first++
         if (!sameStart(h.sounds[first], e.all)) return 0.0
         val ordinary = (a until b).any { h.common[it] && h.plain[it] !in e.plain }
@@ -78,6 +107,12 @@ class Names private constructor(private val entries: List<Entry>) {
         val s = like(if (size == 1) h.sounds[a] else buildString { for (i in a until b) append(h.sounds[i]) }, e.all, need)
         return if (s >= need) s else 0.0
     }
+
+    /** How alike a word has to be to half of a name whose other half is also said alone. What was written as an everyday word is one: "Harry can" is not Harry Kane. */
+    private fun strict(h: Heard, i: Int) = when { h.named[i] -> if (h.common[i]) 0.75 else 0.5; h.first[i] && !h.common[i] -> 0.6; else -> 2.0 }
+
+    /** How alike is enough for a name that came up already. "The" says that a thing follows, not a person. */
+    private fun loose(h: Heard, a: Int) = if (a > 0 && h.plain[a - 1] == "the") 0.2 else 0.3
 
     private fun same(h: Heard, a: Int, b: Int, whole: String): Boolean {
         var at = 0; for (i in a until b) { if (!whole.startsWith(h.plain[i], at)) return false; at += h.plain[i].length }; return at == whole.length
@@ -110,10 +145,11 @@ class Names private constructor(private val entries: List<Entry>) {
                     else { if (run.isNotEmpty()) { if (run.size in 2..3) add(run.joinToString(" ")); if (run.size != 2 || run.any { letters(it).length > 6 }) run.forEach { if (letters(it).length >= 5) add(it) } }; run = ArrayList() }
                 }
             }
-            val known = own.map { w -> w.joinToString("") { letters(it) } }.toSet(); val others = if (famous) FAMOUS.filter { w -> w.joinToString("") { letters(it) } !in known } else emptyList()
-            val inside = (own + others).filter { it.size > 1 }.flatten().map(::letters).toSet()
-            val all = own.take(120).map { Entry(it, true, it.size == 1 && letters(it[0]) in inside) } + others.map { Entry(it, false, it.size == 1 && letters(it[0]) in inside) }
-            return Names(all)
+            fun key(w: List<String>) = w.joinToString("") { letters(it) }
+            val known = own.map(::key).toSet(); val others = if (famous) FAMOUS.keys.filter { key(it) !in known } else emptyList()
+            val inside = (own + others).filter { it.size > 1 }.flatten().map(::letters).toSet(); val tied = FAMOUS.entries.filter { it.value >= 0 }.associate { key(it.key) to it.value }
+            fun entry(w: List<String>, own: Boolean) = Entry(w, own, w.size == 1 && letters(w[0]) in inside, if (w.size == 1) -1 else tied[key(w)] ?: -1)
+            return Names(own.take(120).map { entry(it, true) } + others.map { entry(it, false) })
         }
 
         private fun split(s: String) = s.replace(Regex("(?<=[a-z])(?=[A-Z][a-z])"), if (s.startsWith("I") && s.startsWith("ISh")) "" else " ")
@@ -121,8 +157,13 @@ class Names private constructor(private val entries: List<Entry>) {
 
         private fun lines(name: String) = Names::class.java.getResourceAsStream("/$name")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         private val COMMON: Set<String> by lazy { lines("common.txt").flatMap { it.split(' ') }.toSet() }
-        private val FAMOUS: List<List<String>> by lazy { lines("famous.txt").flatMap { it.split(',') }.map { it.trim().split(' ') }.filter { w -> w[0].isNotEmpty() && w.any { letters(it) !in COMMON } } }
-        private val TINY = setOf("a", "an", "the", "i", "is", "it", "to", "of", "in", "on", "at", "and", "or", "my", "we", "he", "she", "you", "so", "no", "yo", "oh", "not", "was", "are", "am", "be", "by", "for", "with", "this", "that", "but", "just", "like", "like", "if", "do", "me", "us", "its", "his", "her")
+        /** Each name with the place of its tied word, which has a star in the list. */
+        private val FAMOUS: Map<List<String>, Int> by lazy {
+            lines("famous.txt").flatMap { it.split(',') }.map { it.trim().split(' ') }.filter { w -> w[0].isNotEmpty() && w.any { letters(it) !in COMMON } }.associate { w -> w.map { it.removePrefix("*") } to w.indexOfFirst { it.startsWith("*") } }
+        }
+        private val SLIPPED = setOf("of", "a", "the", "with", "or", "is", "al", "el", "uh", "and")
+        private val TINY = setOf("a", "an", "the", "i", "is", "it", "to", "of", "in", "on", "at", "and", "or", "my", "we", "he", "she", "you", "so", "no", "yo", "oh", "not", "was", "are", "am", "be", "by", "for", "with", "this", "that", "but", "just", "like", "if", "do", "me", "us", "its", "his", "her",
+            "can", "they", "then", "than", "there", "when", "who", "will", "have", "has", "had", "were", "been", "from", "him", "them", "our", "your", "because", "before", "both", "first", "part", "person", "four", "far", "per")
 
         private val OWNER = Regex("['’]s\\b")
         fun letters(s: String): String {
