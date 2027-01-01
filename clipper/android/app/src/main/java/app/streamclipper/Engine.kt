@@ -185,7 +185,7 @@ object Engine {
         val k = i.clip; i.say("Listening", 0.26); val h = hear(k)
         if (r.captions) try {
             i.say(if (reader.isDone) "Writing captions" else "Waiting for the speech reader", 0.3); reader.get(); i.say("Writing captions", 0.32)
-            k.words = Energy.mark(src.names.fix(speech.listen(r.reader, h.mono) { i.say("Writing captions", 0.32 + it * 0.1) }).map { it.copy(start = it.start + k.from, end = it.end + k.from) }, h.level, k.from)
+            k.words = Energy.mark(src.names.fix(speech.listen(r.reader, h.mono, { stop }) { i.say("Writing captions", 0.32 + it * 0.1) }).map { it.copy(start = it.start + k.from, end = it.end + k.from) }, h.level, k.from)
         } catch (e: Exception) { if (stop) throw Stopped(); Log.w(TAG, "captions", e); k.note = "No captions: " + Tools.explain((e as? ExecutionException)?.cause ?: e) }
         // The exact loudest moment near the peak, then cuts between sentences.
         val near = h.level.indices.filter { abs(k.from + it * 0.1 - m.peak) < 4 }.maxByOrNull { h.level[it] }; if (near != null) k.peak = k.from + near * 0.1

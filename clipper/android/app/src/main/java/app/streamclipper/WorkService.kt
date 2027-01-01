@@ -34,12 +34,12 @@ class WorkService : Service() {
         fun start(c: Context) { try { c.startForegroundService(Intent(c, WorkService::class.java)) } catch (e: Exception) { Log.w(TAG, "service", e) } }
 
         /** Called whenever the engine has news. */
-        fun refresh(visible: Boolean) {
+        fun refresh(visible: Boolean, atOnce: Boolean = false) {
             val s = running ?: return; val now = System.currentTimeMillis(); val m = s.getSystemService(NotificationManager::class.java)
             if (!Engine.working) {
                 s.finish(); val n = Engine.state().getJSONArray("clips").let { a -> (0 until a.length()).count { a.getJSONObject(it).let { k -> k.getBoolean("ready") && !k.getBoolean("saved") } } }
                 if (!visible && n > 0) runCatching { m.notify(2, note(s, "done", "Your clips are ready", "Tap to watch and save them.", 100)) }
-            } else if (now - last > 900) { last = now; val (text, part) = Engine.summary(); runCatching { m.notify(1, note(s, "work", "Making your clips", text, part)) } }
+            } else if (atOnce || now - last > 900) { last = now; val (text, part) = Engine.summary(); runCatching { m.notify(1, note(s, "work", "Making your clips", text, part)) } }
         }
 
         private fun note(c: Context, channel: String, title: String, text: String, part: Int): Notification {

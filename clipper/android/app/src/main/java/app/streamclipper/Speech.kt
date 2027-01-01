@@ -46,7 +46,7 @@ class Speech(private val c: Context) {
     }
 
     /** @param sound 16 kHz, one channel, -1 to 1. Word times count from its start. */
-    @Synchronized fun listen(r: Reader, sound: FloatArray, tick: (Double) -> Unit): List<Word> {
+    @Synchronized fun listen(r: Reader, sound: FloatArray, stopped: () -> Boolean, tick: (Double) -> Unit): List<Word> {
         // If the phone kills the app in here, the next start knows why.
         prefs.edit().putString("risky", r.name).commit()
         try {
@@ -59,7 +59,7 @@ class Speech(private val c: Context) {
                     tokens = "$d/tokens.txt", numThreads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4), modelType = "nemo_transducer", provider = "cpu:${settings.path}"))).also { open = r to it }
             }
             return Pieces.read(sound, 16000, tick) { part ->
-                val s = ear.createStream(); try { s.acceptWaveform(part, 16000); ear.decode(s); val x = ear.getResult(s); Words.fromTokens(x.tokens, x.timestamps, part.size / 16000.0) } finally { s.release() }
+                if (stopped()) throw IOException("stopped"); val s = ear.createStream(); try { s.acceptWaveform(part, 16000); ear.decode(s); val x = ear.getResult(s); Words.fromTokens(x.tokens, x.timestamps, part.size / 16000.0) } finally { s.release() }
             }
         } finally { prefs.edit().remove("risky").commit() }
     }

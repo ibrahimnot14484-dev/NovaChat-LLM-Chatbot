@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const ask = (what, data = {}) => window.ClipperApp?.call(what, JSON.stringify(data));
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const keep = { get: (k, d) => localStorage.getItem(k) ?? d, set: (k, v) => localStorage.setItem(k, v) };
-let state = { clips: [], readers: {} }, file = false, resume = false;
+let state = { clips: [], readers: {} }, file = false, resume = false, jump = false;
 
 // ------------------------------------------------------------ choices
 
@@ -39,8 +39,10 @@ $('form').onsubmit = e => {
   e.preventDefault(); document.activeElement?.blur(); const link = file ? '' : $('link').value.trim();
   if (!file && !/^https?:\/\/\S+$/i.test(link)) { toast('Paste a full link starting with https://, or choose a video.'); return; }
   resume = false; ask('make', { link, count: +$('count').dataset.value, length: +$('length').dataset.value, style: $('style').dataset.value, headline: $('headline').value, tighten: $('tighten').checked, reader: $('reader').dataset.value });
-  setTimeout(() => $('work').scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
+  jump = true;                                    // to the progress, as soon as there is some
 };
+// Back in the app, or back on a fresh page, while clips are being made: show how far they are, not the form.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.busy && scrollY < 80) jump = true; });
 $('cancel').onclick = () => ask('cancel');
 $('ok').onclick = () => ask('forget');
 $('signin').onclick = () => { resume = true; ask('signIn'); };
@@ -109,6 +111,7 @@ window.show = s => {
   if (fresh) { if (s.readers.tooBig) keep.set('reader', 'SMALL'); readerSet = choice($('reader'), 'reader', [['BEST', 'Best'], ['SMALL', 'Quick']], keep.get('reader', s.readers.suggested), first); }
   first(); $('make').disabled = s.busy; $('make').textContent = s.busy ? 'Making clips…' : 'Make clips'; $('account').hidden = !s.signedIn;
   const mine = s.clips.filter(k => k.busy); $('work').hidden = !s.busy; $('step').textContent = s.step;
+  if (jump && s.busy) { jump = false; requestAnimationFrame(() => $('work').scrollIntoView({ behavior: 'smooth', block: 'start' })); }
   if (mine.length) { const job = mine[0].id.split('-')[0], all = s.clips.filter(k => k.id.startsWith(job)); $('bar').value = all.reduce((a, k) => a + (k.busy ? k.share : 1), 0) / all.length; } else if (s.share >= 0) $('bar').value = s.share; else $('bar').removeAttribute('value');
   $('extra').textContent = s.reading >= 0 ? `Downloading the speech reader, first time only: ${Math.round(s.reading * 100)}%` : ''; $('extra').hidden = s.reading < 0;
   $('trouble').hidden = !s.error && !s.signIn; $('signin').hidden = !s.signIn;

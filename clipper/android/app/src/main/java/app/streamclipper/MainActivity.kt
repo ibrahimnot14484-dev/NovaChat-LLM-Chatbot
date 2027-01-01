@@ -135,6 +135,9 @@ class MainActivity : Activity() {
         WorkService.start(this)
     }
 
+    /** A notification from before the person said yes was never shown. */
+    override fun onRequestPermissionsResult(request: Int, names: Array<out String>, answers: IntArray) = WorkService.refresh(visible, atOnce = true)
+
     /** Copies a clip to the phone's gallery, unless it is there already. */
     private fun gallery(k: Clip): Uri {
         if (k.saved && k.place.isNotEmpty()) runCatching { Uri.parse(k.place).also { contentResolver.openFileDescriptor(it, "r")!!.close() } }.onSuccess { return it }
