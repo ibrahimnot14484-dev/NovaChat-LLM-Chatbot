@@ -44,3 +44,11 @@ def test_browser_login_is_opt_in(monkeypatch):
     assert "cookiesfrombrowser" not in c.LinkSource._opts()
     monkeypatch.setenv("CLIPPER_BROWSER", "firefox")
     assert c.LinkSource._opts()["cookiesfrombrowser"] == ("firefox",)
+
+
+def test_colab_explains_a_blocked_site():
+    import pytest
+    pytest.importorskip("IPython")
+    import colab
+    assert "website" in colab.explain(RuntimeError("Sign in to confirm you're not a bot"))
+    assert colab.explain(RuntimeError("other")) == "other"

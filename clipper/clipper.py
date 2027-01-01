@@ -200,7 +200,13 @@ def transcribe(path, model_name):
     from faster_whisper import WhisperModel
     if model_name not in _models:
         _models[model_name] = WhisperModel(model_name, device="auto", compute_type="int8")
-    segments, _ = _models[model_name].transcribe(str(path), word_timestamps=True, vad_filter=True)
+    # Decode with ffmpeg: faster-whisper's own decoder breaks with newer PyAV releases.
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", "16000",
+                        "-f", "s16le", "-"], capture_output=True)
+    if p.returncode:
+        raise RuntimeError("Could not read the audio for captions.")
+    audio = np.frombuffer(p.stdout, np.int16).astype(np.float32) / 32768
+    segments, _ = _models[model_name].transcribe(audio, word_timestamps=True, vad_filter=True)
     phrases = []
     for s in segments:
         words = [Word(w.start, w.end, w.word.strip()) for w in s.words or [] if w.word.strip()]
