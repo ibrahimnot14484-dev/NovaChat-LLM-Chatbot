@@ -97,7 +97,7 @@ object Tools {
         prepare(c)
         val packages = File(home(c), "packages"); val bin = c.applicationInfo.nativeLibraryDir
         val p = ProcessBuilder(listOf("$bin/libffmpeg.so", "-hide_banner", "-nostdin", "-loglevel", "error") + args)
-            .apply { environment()["LD_LIBRARY_PATH"] = listOf("ffmpeg", "python").joinToString(":") { "$packages/$it/usr/lib" }; environment()["TMPDIR"] = c.cacheDir.path }.start()
+            .apply { environment()["LD_LIBRARY_PATH"] = listOf("ffmpeg", "python").joinToString(":") { "$packages/$it/usr/lib" }; environment()["TMPDIR"] = c.noBackupFilesDir.path }.start()
         val errors = StringBuilder(); val listen = thread { p.errorStream.bufferedReader().forEachLine { if (errors.length < 4000) errors.appendLine(it) } }
         val watch = thread { try { while (p.isAlive) { if (stopped()) p.destroyForcibly(); Thread.sleep(100) } } catch (_: InterruptedException) { } }
         try {

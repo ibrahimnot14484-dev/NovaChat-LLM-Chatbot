@@ -45,9 +45,12 @@ object Engine {
     /** Called often, from any thread, whenever something on the page should change. */
     @Volatile var changed: () -> Unit = {}
 
+    /** Not in the cache folder: when the phone is nearly full, Android empties that one, even while the app works. */
+    private val work get() = File(c.noBackupFilesDir, "work")
+
     @Synchronized fun open(context: Context) {
         if (::c.isInitialized) return
-        c = context.applicationContext; root = File(c.filesDir, "clips").apply { mkdirs() }; speech = Speech(c)
+        c = context.applicationContext; root = File(c.filesDir, "clips").apply { mkdirs() }; speech = Speech(c); work.deleteRecursively()
         if (Speech.crashedLastTime(c)) error = "The phone closed the app while it was writing captions, most likely for lack of memory. Quick captions are chosen now. Please try again."
         root.listFiles()?.sortedByDescending { it.name.substringBefore('-') + (999 - (it.name.substringAfter('-').toIntOrNull() ?: 0)) }?.forEach { d -> val k = Clip.load(d); if (k != null && k.ready) items += Item(k, "", 1.0, busy = false) else d.deleteRecursively() }
         trim()
@@ -97,7 +100,7 @@ object Engine {
                 Log.w(TAG, "job", e); synchronized(this) { if (!stop) error = Tools.explain(e) }
                 // The site may have changed. A newer downloader often fixes it next time.
                 if (!stop && Tools.refusals.any { it.isInstance(e) } && error != "SIGN_IN") thread { Tools.update(c, now = true) }
-            } finally { synchronized(this) { items.filter { it.busy && it.clip.version == 0 }.forEach { it.clip.dir.deleteRecursively(); items -= it }; items.forEach { it.busy = false }; busy = false; reading = -1.0; trim() }; File(c.cacheDir, "work").deleteRecursively(); changed() }
+            } finally { synchronized(this) { items.filter { it.busy && it.clip.version == 0 }.forEach { it.clip.dir.deleteRecursively(); items -= it }; items.forEach { it.busy = false }; busy = false; reading = -1.0; trim() }; work.deleteRecursively(); changed() }
         }
         return true
     }
@@ -108,7 +111,7 @@ object Engine {
     @Synchronized private fun log(text: String) { details += (if (details.isEmpty()) "" else "\n") + text; Log.i(TAG, text) }
 
     private fun make(r: Request, began: Long) {
-        val work = File(c.cacheDir, "work").apply { deleteRecursively(); mkdirs() }; val halt = { stop }
+        val work = work.apply { deleteRecursively(); mkdirs() }; val halt = { stop }
         // The speech reader downloads alongside everything else.
         val side = Executors.newSingleThreadExecutor(); val reader = side.submit { if (r.captions && !speech.has(r.reader)) { val t = SystemClock.elapsedRealtime(); speech.install(r.reader, halt) { p -> synchronized(this) { reading = p }; changed() }; synchronized(this) { reading = -1.0 }; log("Speech reader downloaded in ${clock(t)}") } }
         val lanes = List(4) { Executors.newSingleThreadExecutor() }
