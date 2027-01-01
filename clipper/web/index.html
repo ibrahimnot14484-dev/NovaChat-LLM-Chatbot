@@ -30,7 +30,7 @@ button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default
 #drop small{display:block;font-weight:400;font-size:14px}#file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;min-height:0;accent-color:var(--deep)}
 .phone{width:100%;display:block;border-radius:18px;box-shadow:0 0 0 7px var(--deep)}
-#state{display:grid;gap:10px}progress{width:100%;height:12px;accent-color:var(--hot)}.bad{color:var(--bad)}
+#state{display:grid;gap:10px}#sign{display:grid;gap:10px;margin-top:12px;max-width:420px}progress{width:100%;height:12px;accent-color:var(--hot)}.bad{color:var(--bad)}
 .clips{display:grid;gap:36px;margin-top:28px}
 .clip{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start}
 .clip video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
@@ -71,7 +71,8 @@ button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default
   </svg>
 </div></header>
 <main class="band"><div class="in">
-  <div id="state" role="status"><h2 id="step">Ready for a video</h2><p id="detail" class="note">Longer videos take longer. Keep this tab open while it works.</p><progress id="bar" max="1" value="0" hidden></progress></div>
+  <div id="state" role="status"><h2 id="step">Ready for a video</h2><p id="detail" class="note">Longer videos take longer. Keep this tab open while it works.</p><progress id="bar" max="1" value="0" hidden></progress>
+    <div id="sign" hidden><p id="signtext"></p><button id="signbtn" type="button"></button></div></div>
   <div class="clips" id="clips"></div>
   <p class="note" style="margin-top:32px">It picks moments by sound, so make a few extra and keep the best. Only post clips you have permission to use.</p>
 </div></main>

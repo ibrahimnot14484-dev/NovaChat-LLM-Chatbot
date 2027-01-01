@@ -265,6 +265,20 @@ if (phone) {
   $('link').oninput = () => { if (!busy) { file = null; $('file').value = ''; $('name').textContent = 'Choose a video'; lock(false); } };
   self.clipperLink = link => { if (!busy) { $('link').value = link; $('link').oninput(); } };   // shared from another app
   phone('ready').then(link => link && self.clipperLink(link));
+  phone('signedIn').then(signState);
+}
+/** YouTube sometimes only answers people who are signed in. The sign-in page is Google's own. */
+function signState(on, asked) {
+  $('sign').hidden = !on && !asked;
+  $('signtext').textContent = on ? 'You are signed in to YouTube in this app.'
+    : 'You type your password on Google\'s own page, and the sign-in stays on this phone. YouTube can limit accounts that download a lot, so a spare account is safer than your main one.';
+  $('signbtn').textContent = on ? 'Sign out of YouTube' : 'Sign in to YouTube'; $('signbtn').className = on ? '' : 'go';
+  $('signbtn').onclick = async () => {
+    if (busy) return;
+    if (on) { await phone('signOut'); signState(false); return; }
+    const done = await phone('signIn'); signState(done, true);
+    if (done) $('form').requestSubmit(); else say('Not signed in yet', 'YouTube needs you to sign in before it will send this video.');
+  };
 }
 $('file').onchange = e => choose(e.target.files[0]);
 for (const ev of ['dragenter', 'dragover', 'dragleave', 'drop']) $('drop').addEventListener(ev, e => {
@@ -304,6 +318,9 @@ $('form').onsubmit = async e => {
       clip.blob = await render(src, clip, label); card(src, clip, i + 1);
     }
     say(moments.length === 1 ? 'Your clip is ready' : `Your ${moments.length} clips are ready`, [moments.length < count ? 'No other moments stood out.' : '', ...warn].join(' ').trim());
-  } catch (err) { fail(err); }
+  } catch (err) {
+    if (err.message === 'SIGN_IN') { say('YouTube wants you to sign in', 'It does this to check that you are a real person. Sign in once and the clips will start by themselves.'); signState(false, true); $('sign').scrollIntoView({ block: 'center' }); }
+    else fail(err);
+  }
   lock(false);
 };
