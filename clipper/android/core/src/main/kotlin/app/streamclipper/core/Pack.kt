@@ -9,6 +9,8 @@ import java.nio.file.Files
 import java.nio.file.Paths
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import java.util.zip.ZipInputStream
 import kotlin.concurrent.thread
@@ -30,16 +32,18 @@ object Pack {
 
     /**
      * Downloads a .tar.bz2 and unpacks it while it is still arriving.
-     * @param part where the download is kept. If it stops half way, the next call carries on from there
+     * @param part where the download is kept until it is unpacked. If it stops half way, the next call carries on from there.
+     *   Null saves that space: what arrives is unpacked at once and not kept, so after a stop it starts over
      * @param want picks files by name, without folders, and says what to call them in [dir]. Null leaves one out
      */
-    fun get(url: String, bytes: Long, sha: String, part: File, dir: File, want: (String) -> String?, stopped: () -> Boolean, progress: (Double) -> Unit) {
-        dir.deleteRecursively(); dir.mkdirs(); part.createNewFile(); if (part.length() > bytes) RandomAccessFile(part, "rw").use { it.setLength(0) }
-        val have = AtomicLong(part.length()); var trouble: Throwable? = null; var unpacked = 0.0; val sum = MessageDigest.getInstance("SHA-256")
+    fun get(url: String, bytes: Long, sha: String, part: File?, dir: File, want: (String) -> String?, stopped: () -> Boolean, progress: (Double) -> Unit) {
+        dir.deleteRecursively(); dir.mkdirs(); part?.createNewFile(); if (part != null && part.length() > bytes) RandomAccessFile(part, "rw").use { it.setLength(0) }
+        val have = AtomicLong(part?.length() ?: 0); var trouble: Throwable? = null; var unpacked = 0.0; val sum = MessageDigest.getInstance("SHA-256")
         val halt = { stopped() || trouble != null }; val say = { progress(have.get().toDouble() / bytes * 0.8 + unpacked * 0.2) }
+        val pipe = Pipe(bytes, halt) { unpacked = it }
         val unpack = thread {
             try {
-                val raw = DigestInputStream(Growing(part, bytes, have, halt) { unpacked = it }, sum)
+                val raw = DigestInputStream(if (part == null) pipe else Growing(part, bytes, have, halt) { unpacked = it }, sum)
                 Bunzip(raw, (Runtime.getRuntime().availableProcessors() - 1).coerceIn(2, 6)).use { z -> val t = TarArchiveInputStream(z)
                     while (true) { val e = t.nextEntry ?: break; val name = if (e.isDirectory) null else want(e.name.substringAfterLast('/')); if (name != null) File(dir, name).outputStream().use { t.copyTo(it, 1 shl 16) } }
                     val rest = ByteArray(65536); while (z.read(rest) >= 0) { /* the checksum covers the last bytes too */ }
@@ -47,13 +51,25 @@ object Pack {
             } catch (e: Throwable) { if (trouble == null) trouble = e }
         }
         try {
-            RandomAccessFile(part, "rw").use { f -> f.seek(have.get()); Fetch(stopped = halt).stream(url, have.get(), bytes) { b -> f.write(b); have.addAndGet(b.size.toLong()); say() } }
+            part?.let { RandomAccessFile(it, "rw") }.use { f -> f?.seek(have.get()); Fetch(stopped = halt).stream(url, have.get(), bytes) { b -> if (f != null) f.write(b) else pipe.give(b); have.addAndGet(b.size.toLong()); say() } }
         } catch (e: Throwable) { if (trouble == null) trouble = e }
         while (unpack.isAlive) { unpack.join(300); say() }
         if (stopped()) throw InterruptedIOException("Stopped")
         val whole = have.get() >= bytes; val right = whole && trouble == null && sum.digest().joinToString("") { "%02x".format(it) } == sha
-        if (whole) part.delete()                       // used up, or no good
+        if (whole) part?.delete()                       // used up, or no good
         if (!right) { dir.deleteRecursively(); throw trouble?.takeIf { !whole } ?: IOException("The download was damaged. Try again.", trouble) }
+    }
+
+    /** Hands over what arrives. Whoever is faster waits for the other. */
+    private class Pipe(private val total: Long, private val halt: () -> Boolean, private val at: (Double) -> Unit) : InputStream() {
+        private val line = ArrayBlockingQueue<ByteArray>(4); private var now = ByteArray(0); private var used = 0; private var pos = 0L
+        fun give(b: ByteArray) { while (!line.offer(b, 100, TimeUnit.MILLISECONDS)) if (halt()) throw InterruptedIOException("Stopped") }
+        override fun read(): Int { val b = ByteArray(1); return if (read(b, 0, 1) < 0) -1 else b[0].toInt() and 255 }
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (pos >= total) return -1
+            while (used == now.size) { val next = line.poll(100, TimeUnit.MILLISECONDS); if (next != null) { now = next; used = 0 } else if (halt()) throw InterruptedIOException("Stopped") }
+            val n = minOf(len, now.size - used); System.arraycopy(now, used, b, off, n); used += n; pos += n; at(pos.toDouble() / total); return n
+        }
     }
 
     /** Reads a file while it is still being written. */

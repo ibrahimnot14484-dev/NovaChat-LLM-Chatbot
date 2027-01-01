@@ -37,10 +37,12 @@ class Speech(private val c: Context) {
     /** Fetches a reader if it is not here yet. Carries on where it stopped last time. */
     @Synchronized fun install(r: Reader, stopped: () -> Boolean, progress: (Double) -> Unit) {
         if (has(r)) return
-        root.mkdirs(); val part = File(root, "${r.file}.part"); val dir = File(root, "${r.file}.new"); dir.deleteRecursively(); val need = r.bytes * 2.5 - part.length()
-        if (c.filesDir.usableSpace < need) throw IOException("The speech reader needs ${(need / 1e9).let { "%.1f".format(it) }} GB of free storage for a moment. Free some space, or pick Quick captions.")
+        root.mkdirs(); val part = File(root, "${r.file}.part"); val dir = File(root, "${r.file}.new"); dir.deleteRecursively()
+        // With plenty of room the download is kept until it is unpacked, so that it can carry on after a stop. Otherwise it is unpacked as it arrives.
+        val free = c.filesDir.usableSpace + part.length(); val need = r.bytes * 1.5; val roomy = free > r.bytes * 2.5; if (!roomy) part.delete()
+        if (free < need) throw IOException("The speech reader needs ${"%.1f".format(need / 1e9)} GB of free storage. Free some space${if (r == Reader.BEST) ", or pick Quick captions" else ""}.")
         // tokens.txt gets its name last, because it is what tells a finished reader.
-        Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part, dir, { n -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }, stopped, progress)
+        Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part.takeIf { roomy }, dir, { n -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }, stopped, progress)
         val done = File(root, r.file); done.deleteRecursively(); if (!dir.renameTo(done) || !File(done, "tokens.part").renameTo(File(done, "tokens.txt"))) throw IOException("The speech reader could not be saved.")
         Reader.entries.filter { it != r }.forEach { File(root, "${it.file}.part").delete() }
     }
