@@ -46,7 +46,7 @@ abstract class Source(protected val c: Context, protected val stopped: () -> Boo
     /** Adds a stretch of sound to [into], starting at [from] seconds. */
     protected fun listen(args: List<String>, from: Double, into: FloatArray, most: Int = Int.MAX_VALUE, tick: (Int) -> Unit = {}) {
         val n = (RATE * Moments.HOP).toInt(); val buf = ByteArray(n * 2); var at = (from / Moments.HOP).toInt(); var made = 0
-        Tools.ffmpeg(c, args + listOf("-vn", "-ac", "1", "-ar", "$RATE", "-f", "s16le", "-"), stopped) { i ->
+        try { Tools.ffmpeg(c, args + listOf("-vn", "-ac", "1", "-ar", "$RATE", "-f", "s16le", "-"), stopped) { i ->
             while (made < most && at < into.size) {
                 var got = 0; while (got < buf.size) { val r = i.read(buf, got, buf.size - got); if (r < 0) break; got += r }
                 if (got < buf.size / 2) break
@@ -54,7 +54,7 @@ abstract class Source(protected val c: Context, protected val stopped: () -> Boo
                 into[at++] = (10 * log10(s / (got / 2) + 1e-9)).toFloat(); if (++made % 20 == 0) tick(made)
             }
             i.copyTo(java.io.OutputStream.nullOutputStream())
-        }
+        } } catch (_: NoTrack) { }          // a silent video is equally quiet everywhere
     }
     /** Parts nobody listened to get the usual loudness, so they never look like a reaction. */
     protected fun filled(a: FloatArray): FloatArray { val s = a.filter { !it.isNaN() }.sorted(); val mid = if (s.isEmpty()) -60f else s[s.size / 2]; for (i in a.indices) if (a[i].isNaN()) a[i] = mid; return a }
@@ -106,7 +106,7 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
     private fun index(t: Track) = indexes.getOrPut(t.url) { Fetch(t.headers, stopped).let { if (t.list) it.hls(t.url) else it.dash(t.url) } }
 
     override fun loudness(spans: List<Pair<Double, Double>>?, tick: (Double) -> Unit): FloatArray {
-        val t = small ?: throw IOException("This video has no sound to search."); val out = FloatArray((duration / Moments.HOP).toInt() + 1) { Float.NaN }
+        val out = FloatArray((duration / Moments.HOP).toInt() + 1) { Float.NaN }; val t = small ?: return filled(out)
         try {
             if (!t.indexed && !t.list) throw IOException("no index")
             val ix = index(t); val groups = ArrayList<List<Fetch.Part>>()

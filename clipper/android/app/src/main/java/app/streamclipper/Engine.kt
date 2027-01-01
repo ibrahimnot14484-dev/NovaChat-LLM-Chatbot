@@ -163,8 +163,11 @@ object Engine {
     private fun hear(k: Clip): Heard {
         val a = File(k.dir, "a48"); val b = File(k.dir, "a16"); val filter = "atrim=start=${k.from},asetpts=PTS-${k.from}/TB,aresample=async=1:first_pts=0"
         try {
-            try { Tools.ffmpeg(c, listOf("-copyts", "-i", k.source.path, "-map", "0:a:0", "-af", filter, "-ac", "2", "-ar", "48000", "-f", "s16le", "-y", a.path, "-map", "0:a:0", "-af", filter, "-ac", "1", "-ar", "16000", "-f", "s16le", "-y", b.path), { stop }) }
-            catch (e: IOException) { if (stop) throw e; Log.w(TAG, "no sound", e); a.writeBytes(ByteArray(((k.to - k.from) * 48000).toInt() * 4)); b.writeBytes(ByteArray(((k.to - k.from) * 16000).toInt() * 2)) }
+            for (again in listOf(true, false)) try {
+                Tools.ffmpeg(c, listOf("-copyts", "-i", k.source.path, "-map", "0:a:0", "-af", filter, "-ac", "2", "-ar", "48000", "-f", "s16le", "-y", a.path, "-map", "0:a:0", "-af", filter, "-ac", "1", "-ar", "16000", "-f", "s16le", "-y", b.path), { stop }); break
+            } catch (e: NoTrack) { a.writeBytes(ByteArray(((k.to - k.from) * 48000).toInt() * 4)); b.writeBytes(ByteArray(((k.to - k.from) * 16000).toInt() * 2)); break }
+            // Anything else is a fault, and a clip that lost its sound is worse than being told.
+            catch (e: IOException) { if (stop || !again) throw e; Log.w(TAG, "sound", e); Thread.sleep(1500) }
             fun shorts(f: File): ShortArray { val s = ByteBuffer.wrap(f.readBytes()).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer(); return ShortArray(s.remaining()).also { s.get(it) } }
             val full = shorts(a); val mono = shorts(b); return Heard(full, FloatArray(mono.size) { mono[it] / 32768f }, Moments.levels(full, 48000, 0.1, 2))
         } finally { a.delete(); b.delete() }

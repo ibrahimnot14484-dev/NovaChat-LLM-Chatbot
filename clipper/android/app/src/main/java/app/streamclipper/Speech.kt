@@ -40,7 +40,7 @@ class Speech(private val c: Context) {
         root.mkdirs(); val part = File(root, "${r.file}.part"); val dir = File(root, "${r.file}.new"); dir.deleteRecursively(); val need = r.bytes * 2.5 - part.length()
         if (c.filesDir.usableSpace < need) throw IOException("The speech reader needs ${(need / 1e9).let { "%.1f".format(it) }} GB of free storage for a moment. Free some space, or pick Quick captions.")
         // tokens.txt gets its name last, because it is what tells a finished reader.
-        Pack.get("https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/${r.file}.tar.bz2", r.bytes, r.sha, part, dir, { n -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }, stopped, progress)
+        Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part, dir, { n -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }, stopped, progress)
         val done = File(root, r.file); done.deleteRecursively(); if (!dir.renameTo(done) || !File(done, "tokens.part").renameTo(File(done, "tokens.txt"))) throw IOException("The speech reader could not be saved.")
         Reader.entries.filter { it != r }.forEach { File(root, "${it.file}.part").delete() }
     }
@@ -66,6 +66,9 @@ class Speech(private val c: Context) {
     @Synchronized fun close() { open?.second?.release(); open = null }
 
     companion object {
+        /** Where the readers are published. Tests use another place. */
+        internal var shelf = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models"
+
         /** Call once when the app starts: true if the last run died while reading speech with the big reader. */
         fun crashedLastTime(c: Context): Boolean {
             val p = c.getSharedPreferences("app", 0); val what = p.getString("risky", null) ?: return false

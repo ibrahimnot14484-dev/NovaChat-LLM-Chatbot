@@ -21,6 +21,8 @@ class Type(c: Context, private val stage: Stage, private val plan: Plan) {
     private class Look(val t: Texture, val w: Int, val h: Int)
     /** One word and its middle on the 1080 by 1920 picture. */
     private class Spot(val calm: Look, val hot: Look, val x: Float, val y: Float, val start: Double)
+    /** Space between words, in letter heights. A box needs room, or it covers its neighbours. */
+    private val gap = if (plan.style == Style.BOX) 0.44f else 0.24f
     private var shown: Burst? = null; private var spots = emptyList<Spot>(); private var size = 0f
     private val headline: Look? = if (plan.headline.isBlank()) null else box(plan.headline)
 
@@ -33,7 +35,7 @@ class Type(c: Context, private val stage: Stage, private val plan: Plan) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = if (plan.style == Style.POP) anton else heavy; textSize = size; textAlign = Paint.Align.CENTER }
         val pad = size * 0.32f; val w = p.measureText(text) + pad * 2; val m = p.fontMetrics; val h = m.descent - m.ascent + pad * 0.6f; val base = pad * 0.3f - m.ascent
         return look(w, h) { c ->
-            if (behind != null) { p.color = behind; val b = android.graphics.Rect(); p.getTextBounds("H", 0, 1, b); val e = size * 0.2f; c.drawRoundRect(pad - e, base - b.height() - e, w - pad + e, base + e, size * 0.16f, size * 0.16f, p) }
+            if (behind != null) { p.color = behind; val b = android.graphics.Rect(); p.getTextBounds("H", 0, 1, b); val e = size * 0.16f; c.drawRoundRect(pad - e, base - b.height() - e, w - pad + e, base + e, size * 0.16f, size * 0.16f, p) }
             p.style = Paint.Style.STROKE; p.strokeJoin = Paint.Join.ROUND; p.strokeWidth = if (clean) size * 0.05f else size * 0.17f; p.color = if (clean) 0x99000000.toInt() else Color.BLACK
             if (behind == null) { p.setShadowLayer(size * 0.07f, 0f, size * 0.05f, 0xB0000000.toInt()); c.drawText(text, w / 2, base, p); p.clearShadowLayer() }
             p.style = Paint.Style.FILL; p.color = color; c.drawText(text, w / 2, base, p)
@@ -56,7 +58,7 @@ class Type(c: Context, private val stage: Stage, private val plan: Plan) {
         drop(); shown = b; val upper = plan.style != Style.CLEAN; val texts = b.words.map { Words.shown(it.text).let { t -> if (upper) t.uppercase() else t } }
         size = when (plan.style) { Style.POP -> 142f; Style.BOX -> 104f; Style.CLEAN -> 88f }
         val p = Paint().apply { typeface = if (plan.style == Style.POP) anton else heavy; textSize = size }
-        fun width(l: List<Int>) = l.sumOf { p.measureText(texts[it]).toDouble() }.toFloat() + (l.size - 1) * p.textSize * 0.24f
+        fun width(l: List<Int>) = l.sumOf { p.measureText(texts[it]).toDouble() }.toFloat() + (l.size - 1) * p.textSize * gap
         // One line if it fits, otherwise two that are as even as possible.
         val all = texts.indices.toList(); var lines = listOf(all)
         if (width(all) > ROOM) lines = (1 until texts.size).map { listOf(all.take(it), all.drop(it)) }.minByOrNull { l -> l.maxOf { width(it) } } ?: lines
@@ -67,7 +69,7 @@ class Type(c: Context, private val stage: Stage, private val plan: Plan) {
             for (i in l) { val own = p.measureText(texts[i]); val loud = b.words[i].loud
                 val calm = word(texts[i], size, Color.WHITE)
                 val hot = when (plan.style) { Style.CLEAN -> calm; Style.BOX -> word(texts[i], size, Color.WHITE, if (loud) 0xFFE5243B.toInt() else 0xFF7A3CFF.toInt()); Style.POP -> word(texts[i], size, if (loud) 0xFFFF4B33.toInt() else 0xFFFFE600.toInt()) }
-                made += Spot(calm, hot, x + own / 2, y, b.words[i].start); x += own + size * 0.24f }
+                made += Spot(calm, hot, x + own / 2, y, b.words[i].start); x += own + size * gap }
         }
         spots = made
     }
@@ -86,8 +88,8 @@ class Type(c: Context, private val stage: Stage, private val plan: Plan) {
         val now = spots.indexOfLast { t >= it.start - 0.01 }.coerceAtLeast(0)
         // The spoken word goes last, so it lies on top of its neighbours.
         for (i in spots.indices.sortedBy { if (it == now) 1 else 0 }) { val s = spots[i]; val on = i == now
-            val since = (t - s.start).toFloat().coerceAtLeast(0f); val top = if (b.words[i].loud) 1.22f else 1.1f
-            val pop = if (!on || plan.style == Style.CLEAN) 1f else when { since < 0.07f -> 1f + since / 0.07f * (top - 1); since < 0.16f -> top - (since - 0.07f) / 0.09f * (top - 1) * 0.5f; else -> 1f + (top - 1) * 0.5f }
+            val since = (t - s.start).toFloat().coerceAtLeast(0f); val boxed = plan.style == Style.BOX; val top = if (b.words[i].loud && !boxed) 1.22f else 1.1f; val rest = if (boxed) 0f else 0.5f
+            val pop = if (!on || plan.style == Style.CLEAN) 1f else when { since < 0.07f -> 1f + since / 0.07f * (top - 1); since < 0.16f -> top - (since - 0.07f) / 0.09f * (top - 1) * (1 - rest); else -> 1f + (top - 1) * rest }
             put(if (on) s.hot else s.calm, 540 + (s.x - 540) * whole, plan.captionY.toFloat() + (s.y - plan.captionY.toFloat()) * whole, whole * pop, if (plan.style == Style.CLEAN && !on) 0.72f else 1f) }
     }
     private fun drop() { spots.forEach { stage.drop(it.calm.t); if (it.hot !== it.calm) stage.drop(it.hot.t) }; spots = emptyList() }

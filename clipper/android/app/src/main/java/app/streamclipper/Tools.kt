@@ -19,6 +19,8 @@ const val TAG = "StreamClipper"
 const val YOUTUBE = "https://www.youtube.com"
 
 class Stopped : InterruptedIOException("Stopped")
+/** ffmpeg looked for a picture or for sound, and the file has none. */
+class NoTrack : IOException("That video has no picture or no sound.")
 
 /** Runs the two programs the app carries: yt-dlp finds the video behind a link, ffmpeg cuts and joins. */
 object Tools {
@@ -72,6 +74,7 @@ object Tools {
         try {
             p.outputStream.close(); read(p.inputStream); val code = p.waitFor(); listen.join(2000)
             if (stopped()) throw Stopped()
+            if (code != 0 && (errors.contains("matches no streams") || errors.contains("does not contain any stream"))) throw NoTrack()
             if (code != 0) throw IOException("ffmpeg: ${errors.trim().lines().takeLast(4).joinToString(" ").ifEmpty { "stopped with code $code" }}")
             if (errors.isNotEmpty()) Log.w(TAG, "ffmpeg: ${errors.take(500)}")
         } finally { p.destroyForcibly(); watch.interrupt() }
