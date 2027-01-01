@@ -7,10 +7,18 @@ class WordsTest {
     private fun say(s: String, from: Double = 0.0, each: Double = 0.25) = s.split(' ').mapIndexed { i, t -> Word(t, from + i * each, from + i * each + each) }
     private fun List<Word>.text() = joinToString(" ") { it.text }
     private val plain = Names.of(title = "irl new years stream in dubai")
+    private val spoken = listOf("Baruch Khalifa.", "Barooza Khalifa.", "Bruce Khalifa.", "Baroon's Khalifa.", "Berulus Khalifa?", "barrows Khalifa.", "Baroque Khalifa!", "Baroo, Khalifa.", "Beroz Khalifa.", "Barulah Khalifa.", "burqa Khalifa", "Blues Khalifa", "Barooz Khalifa", "Baroz Khalifa.")
 
     @Test fun `the name from the first real clip is put right however it was heard`() {
-        for (heard in listOf("Baruch Khalifa.", "Barooza Khalifa.", "Bruce Khalifa.", "Baroon's Khalifa.", "Berulus Khalifa?", "barrows Khalifa.", "Baroque Khalifa!", "Baroo, Khalifa.", "Beroz Khalifa.", "Barulah Khalifa.", "burqa Khalifa", "Blues Khalifa"))
+        for (heard in spoken)
             assertEquals("I just hopped on the Burj Khalifa" + heard.takeLastWhile { it in ".!?" }, plain.fix(say("I just hopped on the $heard")).text(), heard)
+    }
+    @Test fun `it is put right when the title has the name too`() {
+        // The title teaches "Khalifa" by itself as well. That must not pass for the whole name.
+        for (n in listOf(Names.of(title = "IShowSpeed New Year's at the Burj Khalifa"), Names.of(title = "I CLIMBED THE BURJ KHALIFA!!"), Names.of(title = "burj khalifa vlog"), Names.of(title = "Khalifa tower at night"), Names.of(title = "dubai", tags = listOf("khalifa", "burj khalifa")), Names.of(title = "Speed", description = "We went to the Burj Khalifa.")))
+            for (heard in spoken) assertEquals("i just hopped on the burj khalifa", n.fix(say("I just hopped on the $heard")).text().trimEnd('.', '!', '?').lowercase(), heard)
+        val wiz = Names.of(title = "Wiz Khalifa live in Dubai"); for (s in listOf("Wiz Khalifa is here", "Khalifa is here", "I was on the Burj Khalifa", "Mia Khalifa is here")) assertEquals(s, wiz.fix(say(s)).text())
+        val messi = Names.of(title = "Lionel Messi meets Speed"); for (s in listOf("Messi is here", "Lionel Messi is here", "the speed of it")) assertEquals(s, messi.fix(say(s)).text(), s)
     }
     @Test fun `correct names and everyday words are left alone`() {
         for (s in listOf("Wiz Khalifa is here", "Mia Khalifa is here", "I was on the Burj Khalifa", "Kai sent it to me", "he said no way bro", "what is that sound", "this is my brand new car", "Happy New Year's guys", "that's my balloon",

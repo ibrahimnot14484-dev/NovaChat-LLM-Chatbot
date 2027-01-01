@@ -18,6 +18,9 @@ def getParts = tasks.register('getParts') {
 }
 def assets = tasks.register('copyAssets', Sync) { from(rootProject.file('../fonts')) { include '*.ttf' }; into layout.buildDirectory.dir('fonts/fonts') }
 
+// -Preader=<file> puts the speech reader that tools/small_reader.py made into the app. Without it the app downloads the published one when it is first needed.
+def readers = tasks.register('copyReader', Sync) { if (findProperty('reader')) from(file(findProperty('reader'))) { rename { 'reader.scr' } }; into layout.buildDirectory.dir('reader') }
+
 // The downloader, ffmpeg and Python as published take 50 MB. tools/slim.py leaves out what this app never uses and packs the rest tightly.
 configurations { carried { transitive = false } }
 def abis = (findProperty('abi') ?: 'arm64-v8a,x86_64').split(',')
@@ -51,8 +54,8 @@ android {
         applicationId 'app.streamclipper'
         minSdk 29
         targetSdk 35
-        versionCode 5
-        versionName '2.1'
+        versionCode 6
+        versionName '2.2'
     }
     signingConfigs {
         release {
@@ -75,12 +78,13 @@ android {
         resources { excludes += ['META-INF/**'] }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('fonts'))
+    sourceSets.main.assets.srcDirs(layout.buildDirectory.dir('fonts'), layout.buildDirectory.dir('reader'))
+    androidResources { noCompress 'scr' }
     sourceSets.main.jniLibs.srcDir(slimmed.map { it.dir('libs') })
     lint { checkReleaseBuilds false }
 }
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
-tasks.named('preBuild') { dependsOn getParts, assets, slims, ortClasses }
+tasks.named('preBuild') { dependsOn getParts, assets, readers, slims, ortClasses }
 
 dependencies {
     implementation project(':core')

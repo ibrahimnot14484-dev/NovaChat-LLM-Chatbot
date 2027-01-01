@@ -1,6 +1,7 @@
 package app.streamclipper.core
 
 import java.io.File
+import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.InterruptedIOException
@@ -58,6 +59,15 @@ object Pack {
         val whole = have.get() >= bytes; val right = whole && trouble == null && sum.digest().joinToString("") { "%02x".format(it) } == sha
         if (whole) part?.delete()                       // used up, or no good
         if (!right) { dir.deleteRecursively(); throw trouble?.takeIf { !whole } ?: IOException("The download was damaged. Try again.", trouble) }
+    }
+
+    /** Unpacks a speech reader that came with the app. */
+    fun bring(input: InputStream, bytes: Long, dir: File, want: (String) -> String?, stopped: () -> Boolean, progress: (Double) -> Unit) {
+        dir.deleteRecursively(); dir.mkdirs(); var pos = 0L
+        val told = object : FilterInputStream(input) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int { if (stopped()) throw InterruptedIOException("Stopped"); return super.read(b, off, len).also { if (it > 0) { pos += it; progress(pos.toDouble() / bytes) } } }
+        }
+        try { Shrunk.open(told.buffered(1 shl 18), dir, Runtime.getRuntime().availableProcessors().coerceIn(2, 6), want) } catch (e: Throwable) { dir.deleteRecursively(); throw e }
     }
 
     /** Hands over what arrives. Whoever is faster waits for the other. */

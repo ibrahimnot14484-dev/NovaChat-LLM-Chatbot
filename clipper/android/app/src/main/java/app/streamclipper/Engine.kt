@@ -67,7 +67,7 @@ object Engine {
                 .put("style", k.style.name).put("framing", k.framing.name).put("tighten", k.tighten).put("split", k.split).put("saved", k.saved).put("editable", k.editable).put("note", k.note).put("took", k.took)
                 .put("text", if (k.ready) k.text() else "").put("quotes", JSONArray(k.quotes)).put("start", k.start).put("end", k.end).put("from", k.from).put("to", k.to)) }
         return JSONObject().put("busy", busy).put("step", step).put("share", share).put("error", if (error == "SIGN_IN") "" else error).put("signIn", error == "SIGN_IN").put("signedIn", Tools.signedIn()).put("details", details).put("reading", reading).put("clips", a)
-            .put("readers", JSONObject().put("best", speech.has(Speech.Reader.BEST)).put("small", speech.has(Speech.Reader.SMALL)).put("suggested", speech.suggested().name).put("tooBig", speech.tooBig))
+            .put("readers", JSONObject().put("best", speech.has(Speech.Reader.BEST)).put("small", speech.has(Speech.Reader.SMALL)).put("suggested", speech.suggested().name).put("tooBig", speech.tooBig).put("inside", speech.inside))
     }
     /** One line for the notification, and how far along it all is, 0 to 100. */
     @Synchronized fun summary(): Pair<String, Int> {
@@ -112,8 +112,8 @@ object Engine {
 
     private fun make(r: Request, began: Long) {
         val work = work.apply { deleteRecursively(); mkdirs() }; val halt = { stop }
-        // The speech reader downloads alongside everything else.
-        val side = Executors.newSingleThreadExecutor(); val reader = side.submit { if (r.captions && !speech.has(r.reader)) { val t = SystemClock.elapsedRealtime(); speech.install(r.reader, halt) { p -> synchronized(this) { reading = p }; changed() }; synchronized(this) { reading = -1.0 }; log("Speech reader downloaded in ${clock(t)}") } }
+        // The speech reader gets ready alongside everything else.
+        val side = Executors.newSingleThreadExecutor(); val reader = side.submit { if (r.captions && !speech.has(r.reader)) { val t = SystemClock.elapsedRealtime(); speech.install(r.reader, halt) { p -> synchronized(this) { reading = p }; changed() }; synchronized(this) { reading = -1.0 }; log("Speech reader ready in ${clock(t)}") } }
         val lanes = List(4) { Executors.newSingleThreadExecutor() }
         try {
             var t = SystemClock.elapsedRealtime(); say(if (r.link != null) "Looking up the video" else "Opening the video")

@@ -9,7 +9,8 @@ import kotlin.math.min
  * title, tags and description first and then a list of famous names.
  */
 class Names private constructor(private val entries: List<Entry>) {
-    private class Entry(val words: List<String>, val own: Boolean) {
+    /** @param part just a piece of a longer name that is known too, like the Khalifa of Burj Khalifa */
+    private class Entry(val words: List<String>, val own: Boolean, val part: Boolean = false) {
         val plain = words.map(::letters); val whole = plain.joinToString("")
         val sounds = words.map(::sound); val all = sounds.joinToString("")
         /** Parts that are telling enough to recognise a name by. */
@@ -52,7 +53,7 @@ class Names private constructor(private val entries: List<Entry>) {
     /** 0 when this stretch is not the name; otherwise how sure. Names already right score highest, which protects them. */
     private fun score(e: Entry, h: Heard, a: Int, b: Int): Double {
         val size = b - a; val n = e.words.size
-        if (same(h, a, b, e.whole)) return 2.0
+        if (same(h, a, b, e.whole)) return if (e.part) 1.0 else 2.0           // "Barooz Khalifa" has a right piece, but is not right yet
         if (n >= 2 && size == n) {
             // One part is clearly right ("Khalifa"), so the other only has to sound roughly alike.
             val sure = BooleanArray(n) { e.telling[it] && !h.common[a + it] && like(h.sounds[a + it], e.sounds[it], 0.88) >= 0.88 }
@@ -109,8 +110,9 @@ class Names private constructor(private val entries: List<Entry>) {
                     else { if (run.isNotEmpty()) { if (run.size in 2..3) add(run.joinToString(" ")); if (run.size != 2 || run.any { letters(it).length > 6 }) run.forEach { if (letters(it).length >= 5) add(it) } }; run = ArrayList() }
                 }
             }
-            val known = own.map { w -> w.joinToString("") { letters(it) } }.toSet()
-            val all = own.take(120).map { Entry(it, true) } + (if (famous) FAMOUS else emptyList()).filter { w -> w.joinToString("") { letters(it) } !in known }.map { Entry(it, false) }
+            val known = own.map { w -> w.joinToString("") { letters(it) } }.toSet(); val others = if (famous) FAMOUS.filter { w -> w.joinToString("") { letters(it) } !in known } else emptyList()
+            val inside = (own + others).filter { it.size > 1 }.flatten().map(::letters).toSet()
+            val all = own.take(120).map { Entry(it, true, it.size == 1 && letters(it[0]) in inside) } + others.map { Entry(it, false, it.size == 1 && letters(it[0]) in inside) }
             return Names(all)
         }
 

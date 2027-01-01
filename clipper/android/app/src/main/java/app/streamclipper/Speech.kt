@@ -34,16 +34,22 @@ class Speech(private val c: Context) {
         return if (m.totalMem > 3_400_000_000 && !tooBig) Reader.BEST else Reader.SMALL
     }
 
-    /** Fetches a reader if it is not here yet. Carries on where it stopped last time. */
+    /** The better reader comes with the app if it was built with one: tools/small_reader.py makes it 2.5 times smaller than the published one. */
+    private fun carried(r: Reader) = if (r != Reader.BEST) null else try { c.assets.openFd("reader.scr") } catch (e: IOException) { null }
+    val inside by lazy { carried(Reader.BEST)?.use { true } ?: false }
+
+    /** Unpacks or fetches a reader if it is not ready yet. A download carries on where it stopped last time. */
     @Synchronized fun install(r: Reader, stopped: () -> Boolean, progress: (Double) -> Unit) {
         if (has(r)) return
         root.mkdirs(); val part = File(root, "${r.file}.part"); val dir = File(root, "${r.file}.new"); dir.deleteRecursively()
+        val want = { n: String -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }; val own = carried(r)
         // With plenty of room the download is kept until it is unpacked, so that it can carry on after a stop. Otherwise it is unpacked as it arrives.
         // Making the clips takes up to 250 MB more.
         val free = c.filesDir.usableSpace + part.length(); val need = r.bytes * 1.4 + 250e6; val roomy = free > need + r.bytes; if (!roomy) part.delete()
-        if (free < need) throw IOException("The speech reader needs ${"%.1f".format(need / 1e9)} GB of free storage. Free some space${if (r == Reader.BEST) ", or pick Quick captions" else ""}.")
+        if (free < need) throw IOException("The speech reader needs ${"%.1f".format(need / 1e9)} GB of free storage. Free some space${if (r == Reader.BEST && own == null) ", or pick Quick captions" else ""}.")
         // tokens.txt gets its name last, because it is what tells a finished reader.
-        Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part.takeIf { roomy }, dir, { n -> if (n == "tokens.txt") "tokens.part" else n.takeIf { Regex("(encoder|decoder|joiner).*").matches(it) } }, stopped, progress)
+        if (own != null) { part.delete(); own.use { Pack.bring(it.createInputStream(), it.length, dir, want, stopped, progress) } }
+        else Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part.takeIf { roomy }, dir, want, stopped, progress)
         val done = File(root, r.file); done.deleteRecursively(); if (!dir.renameTo(done) || !File(done, "tokens.part").renameTo(File(done, "tokens.txt"))) throw IOException("The speech reader could not be saved.")
         Reader.entries.filter { it != r }.forEach { File(root, "${it.file}.part").delete() }
     }

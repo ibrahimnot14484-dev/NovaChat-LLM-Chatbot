@@ -63,6 +63,12 @@ ffmpeg, Python and yt-dlp, replaces the codecs that the app never uses with empt
 packs the rest into two archives that the app unpacks the first time it starts. Everything that
 is kept is unchanged. `tools/small_model.py` halved the size of the YOLOX model.
 
+The speech model is NVIDIA's with its numbers rounded. `tools/small_reader.py` does that: it keeps
+only the digits that matter for reading speech, which makes it 191 MB to download instead of 482,
+and the app turns it back into the form the speech engine knows. Build with
+`-Preader=<the file it wrote>` to put the model into the app. Without that, the app downloads the
+482 MB one the first time it writes captions.
+
 ## Install
 
 This is for the local app. You need Python 3.10+ and [ffmpeg](https://ffmpeg.org/download.html).

@@ -21,10 +21,11 @@ choice($('style'), 'style', styles(), keep.get('style', 'POP'), first);
 let readerSet;
 
 function first() {
-  const r = $('reader').dataset.value, need = $('style').dataset.value !== 'NONE' && state.readers.suggested && !state.readers[r === 'BEST' ? 'best' : 'small'];
+  // The accurate reader may have come with the app: then there is nothing to download or to decide.
+  const r = $('reader').dataset.value, inside = state.readers.inside, need = $('style').dataset.value !== 'NONE' && state.readers.suggested && !state.readers[r === 'BEST' ? 'best' : 'small'] && !(r === 'BEST' && inside);
   $('first').hidden = !need; if (!need) return;
   $('first').replaceChildren(r === 'BEST' ? 'The first time, the app downloads a 480 MB speech reader, so use Wi-Fi. ' : 'The first time, the app downloads a 108 MB speech reader. ');
-  const b = make('button', { type: 'button', className: 'plain' }, r === 'BEST' ? 'Use a 108 MB one that makes more mistakes' : 'Use the more accurate 480 MB one');
+  const b = make('button', { type: 'button', className: 'plain' }, r === 'BEST' ? 'Use a 108 MB one that makes more mistakes' : inside ? 'Use the more accurate one, without a download' : 'Use the more accurate 480 MB one');
   b.onclick = () => { const v = r === 'BEST' ? 'SMALL' : 'BEST'; keep.set('reader', v); readerSet(v); first(); }; $('first').append(b);
 }
 
@@ -113,7 +114,7 @@ window.show = s => {
   const mine = s.clips.filter(k => k.busy); $('work').hidden = !s.busy; $('step').textContent = s.step;
   if (jump && s.busy) { jump = false; requestAnimationFrame(() => $('work').scrollIntoView({ behavior: 'smooth', block: 'start' })); }
   if (mine.length) { const job = mine[0].id.split('-')[0], all = s.clips.filter(k => k.id.startsWith(job)); $('bar').value = all.reduce((a, k) => a + (k.busy ? k.share : 1), 0) / all.length; } else if (s.share >= 0) $('bar').value = s.share; else $('bar').removeAttribute('value');
-  $('extra').textContent = s.reading >= 0 ? `Downloading the speech reader, first time only: ${Math.round(s.reading * 100)}%` : ''; $('extra').hidden = s.reading < 0;
+  $('extra').textContent = s.reading >= 0 ? `${s.readers.inside && $('reader').dataset.value === 'BEST' ? 'Unpacking' : 'Downloading'} the speech reader, first time only: ${Math.round(s.reading * 100)}%` : ''; $('extra').hidden = s.reading < 0;
   $('trouble').hidden = !s.error && !s.signIn; $('signin').hidden = !s.signIn;
   $('what').textContent = s.signIn ? 'YouTube wants proof that you are a person' : 'That did not work';
   $('why').textContent = s.signIn ? 'Sign in to YouTube and the clips start by themselves. Use a spare Google account: YouTube does not allow this kind of download and can limit accounts that do it. Your password goes only to Google.' : s.error;
