@@ -1,0 +1,54 @@
+# Stream Clipper
+
+Paste a link to a stream, VOD or video and get vertical (1080x1920) clips with
+word-by-word captions, ready for Shorts, TikTok or Reels.
+
+## Install
+
+You need Python 3.10+, [ffmpeg](https://ffmpeg.org/download.html), and
+[Node.js 22+](https://nodejs.org) or Deno (yt-dlp uses it for YouTube).
+
+```bash
+cd clipper
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Use
+
+Web page: `python app.py`, then open http://127.0.0.1:5050
+
+Command line:
+
+```bash
+python clipper.py "https://www.youtube.com/watch?v=..." --clips 5 --length 30 --headline "He really said this live"
+```
+
+Clips are saved in `output/`. The first run downloads the Whisper speech model (about 500 MB).
+
+## How it works
+
+1. Downloads only the audio, so long VODs stay quick.
+2. Looks for sudden loud reactions compared with that part of the stream, plus
+   YouTube's "most replayed" graph when the video has one.
+3. Downloads just those moments in HD and moves the cuts to sentence boundaries.
+4. Finds the streamer's face. Small webcam: webcam on top, gameplay below.
+   Large face: crop around it. No face: full frame on a blurred background.
+5. Adds captions and the headline, and evens out the volume.
+
+It picks moments by sound and replays, not by understanding the joke, so make more
+clips than you need and keep the best. If the framing is wrong, use
+`--layout split|face|fit`.
+
+If YouTube stops working, run `pip install -U "yt-dlp[default,curl-cffi]"`.
+
+If YouTube says "confirm you're not a bot", sign in to YouTube in your browser and
+set `CLIPPER_BROWSER` to `chrome`, `firefox`, `edge` or `safari` before starting
+(`export CLIPPER_BROWSER=chrome`, or `set CLIPPER_BROWSER=chrome` on Windows). The
+downloader then uses that login, so leave it unset unless you need it.
+
+Only post clips of streams you own or have permission to use. Many streamers
+allow clipping, but rules differ and copyright claims are common.
+
+`fonts/Anton-Regular.ttf` is under the SIL Open Font License (`fonts/OFL.txt`).
