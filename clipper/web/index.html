@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stream clipper</title>
-<meta name="claude:search" content="A video clipping tool that turns a long stream recording into short vertical clips with captions. A person drops in a video file, and the page finds the loudest reactions, puts the webcam above the gameplay, writes word-by-word captions and offers each clip to download. Coral header with a phone-shaped sample clip. Also known as a shorts maker, highlight finder or auto clipper.">
+<meta name="claude:search" content="A video clipping tool that turns a long stream recording into short vertical clips with captions. A person drops in a video file, and the page finds the loudest reactions, puts the webcam above the gameplay, writes word-by-word captions and offers each clip to download. A link opens a companion notebook that starts from a video link. Coral header with a phone-shaped sample clip. Also known as a shorts maker, highlight finder or auto clipper.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -17,7 +17,7 @@ header .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,24vw,250
 h1{font:400 clamp(36px,6vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 10px}
 h2{font-size:22px;line-height:1.2;margin:0 0 6px}p{margin:0;max-width:66ch}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-label{display:grid;gap:5px;font-weight:600;font-size:15px}.wide{grid-column:1/-1}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}.link{margin-top:14px}.link a{color:inherit;font-weight:700;text-underline-offset:3px}.wide{grid-column:1/-1}
 input,select,textarea,button{font:inherit;font-weight:400;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%}
 header input,header select{background:#fff;color:var(--deep);border-color:transparent;color-scheme:light}
 button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default}
@@ -44,6 +44,7 @@ button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default
   <div>
     <h1>Turn a stream into clips</h1>
     <p>Choose a recording. The page finds the big reactions and makes vertical clips with captions. Your video stays on this device.</p>
+    <p class="link"><b>Have a link instead?</b> <a href="https://colab.research.google.com/github/ibrahimnot14484-dev/NovaChat-LLM-Chatbot/blob/30144a1b2300da458bd63b2e5459683c2227c4c1/clipper/clipper.ipynb" target="_blank" rel="noopener">Open the link version</a>. It runs free on Google Colab and needs a Google account.</p>
     <form id="form">
       <label id="drop" class="wide"><span id="name">Choose a video or drop it here</span><small>MP4, MOV, WebM, MKV or TS</small>
         <input id="file" type="file" accept="video/*,.mkv,.ts"></label>
