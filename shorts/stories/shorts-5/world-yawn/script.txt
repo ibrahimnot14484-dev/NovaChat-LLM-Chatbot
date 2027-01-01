@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if one yawn* / spread to everyone* / on Earth? ~0.3
+Yawns really are catching*. ~0.3
+So say every yawn / sets off one more*. ~0.2 / Two*. ~0.1 Four*. ~0.1 Eight*. ~0.3
+The whole planet* / would have yawned / in under four minutes*. ~0.35
+Pilots*. ~0.25
+Goalkeepers*. ~0.4
+Even dogs* / can catch one. ~0.35
+And just thinking* about it / can set you* off. ~0.4
+So be honest*. ~0.2 / Did you yawn*? ~1.5
