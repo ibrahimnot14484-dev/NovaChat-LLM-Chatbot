@@ -34,6 +34,8 @@ class Request(val link: String?, val file: Uri?, val count: Int, val length: Dou
 /** Makes clips, and remembers them. There is one, and it keeps going when the screen is closed. */
 object Engine {
     private const val PAD = 7.0
+    /** Sizes to draw at: the second one is for phones whose video chip refuses the first. */
+    internal var widths = listOf(1080, 720)
     private lateinit var c: Context; private lateinit var root: File; private lateinit var speech: Speech
     private class Item(val clip: Clip, var step: String = "Waiting", var share: Double = 0.0, var failed: String = "", var busy: Boolean = true)
     private val items = ArrayList<Item>()                     // newest job first, clips in order
@@ -75,7 +77,7 @@ object Engine {
     fun cancel() { stop = true; Tools.stopYtdlp(); say("Stopping") }
     @Synchronized fun remove(id: String) { val i = items.firstOrNull { it.clip.id == id && !it.busy } ?: return; items -= i; i.clip.dir.deleteRecursively(); changed() }
     @Synchronized fun find(id: String) = items.firstOrNull { it.clip.id == id }?.clip
-    @Synchronized fun saved(id: String) { find(id)?.let { it.saved = true; it.save() }; changed() }
+    @Synchronized fun saved(id: String, place: String) { find(id)?.let { it.saved = true; it.place = place; it.save() }; changed() }
     @Synchronized fun forget() { error = ""; changed() }
 
     @Synchronized fun start(r: Request): Boolean {
@@ -191,17 +193,17 @@ object Engine {
         val k = i.clip; val p = c.getSharedPreferences("app", 0); val plan = k.plan(scan, h.level); val sound = File(k.dir, "sound.wav"); val out = File(k.dir, "new.mp4"); val pic = File(k.dir, "pic.mp4"); val thumb = File(k.dir, "thumb.new")
         try {
             val pcm = Sound.build(h.full, k.from, plan.edit); wav(sound, pcm); var done = false; val trouble = p.getInt("drawing", 0)      // counts draws that never came back
-            for (small in listOf(false, true)) {
-                if (done || trouble >= 2 || (trouble == 1 && !small)) continue
+            for ((n, w) in widths.withIndex()) {
+                if (done || trouble >= 2 || (trouble == 1 && n == 0)) continue
                 p.edit().putInt("drawing", trouble + 1).commit()
-                try { Render.run(c, k.source, k.rotation, plan, pic, thumb, small, { stop }) { tick(it * 0.93) }; done = true } catch (e: Exception) { if (e is Stopped) throw e; Log.w(TAG, "draw small=$small", e); log("Drawing ${if (small) "small" else "full size"} failed: ${e.message}") } finally { p.edit().putInt("drawing", trouble).commit() }
+                try { Render.run(c, k.source, k.rotation, plan, pic, thumb, w, { stop }) { tick(it * 0.93) }; done = true } catch (e: Exception) { if (e is Stopped) throw e; Log.w(TAG, "draw $w", e); log("Drawing $w wide failed: ${e.message}") } finally { p.edit().putInt("drawing", trouble).commit() }
             }
             if (done) Tools.ffmpeg(c, listOf("-i", pic.path, "-i", sound.path, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-y", out.path), { stop })
             else {
                 val fonts = File(c.filesDir, "fonts").apply { mkdirs() }; File(fonts, "Anton-Regular.ttf").let { f -> if (!f.exists()) c.assets.open("fonts/Anton-Regular.ttf").use { a -> f.outputStream().use { a.copyTo(it) } } }
                 val ass = File(k.dir, "text.ass").apply { writeText(Soft.subtitles(plan)) }; val flip = k.rotation % 180 != 0
                 Tools.ffmpeg(c, Soft.command(k.source.path, sound.path, ass.path, fonts.path, out.path, plan, if (flip) scan.h else scan.w, if (flip) scan.w else scan.h, small = true, rotate = k.rotation).filter { it != "-hide_banner" }, { stop }); ass.delete()
-                Tools.ffmpeg(c, listOf("-ss", "1", "-i", out.path, "-frames:v", "1", "-vf", "scale=360:640", "-f", "mjpeg", "-y", thumb.path), { stop })
+                Tools.ffmpeg(c, listOf("-ss", "${exact(plan.cover)}", "-i", out.path, "-frames:v", "1", "-vf", "scale=360:640", "-f", "mjpeg", "-y", thumb.path), { stop })
             }
             synchronized(this) { if (!out.renameTo(k.video)) throw IOException("The clip could not be saved."); thumb.renameTo(k.thumb); k.version++; k.saved = false }; k.save()
         } finally { sound.delete(); pic.delete(); out.delete(); thumb.delete() }

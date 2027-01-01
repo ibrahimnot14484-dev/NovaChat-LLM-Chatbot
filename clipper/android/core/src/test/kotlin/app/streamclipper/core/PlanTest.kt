@@ -30,6 +30,16 @@ class PlanTest {
         }
     }
 
+    @Test fun `the cover shows the clearest face that is in the picture`() {
+        // Small at first, big and clear at 6 s, bigger still at 9 s but that part is cut out.
+        val s = (0..60).map { i -> val t = i / 5.0; val h = if (i == 30) 0.4 else if (i == 45) 0.6 else 0.15; Sample(t, listOf(Box(0.4, 0.3, h * 9 / 16, h, if (i == 30) 0.95 else 0.8)), emptyList()) }
+        val shot = Camera.plan(s, emptyList(), 0.0, 12.0, 16 / 9.0); val edit = Edit(listOf(0.0 to 2.0, 4.0 to 8.0, 10.0 to 12.0))
+        assertEquals(4.0, Camera.cover(s, shot, edit, 1.0)!!, 0.01); assertNull(Camera.cover(emptyList(), shot, edit, 1.0))
+        // A face that the camera does not show does not count.
+        val side = Camera.plan(s, emptyList(), 0.0, 12.0, 16 / 9.0, framing = Framing.CENTER); val off = s.map { Sample(it.t, listOf(Box(0.0, 0.3, 0.1, 0.2, 0.9)), emptyList()) }
+        assertNull(Camera.cover(off, side, edit, 1.0))
+    }
+
     private fun Shot.middle(t: Double) = at(t).layers[0].let { it.sx + it.sw / 2 }
 
     @Test fun `the face stays in the picture and the camera does not jitter`() {

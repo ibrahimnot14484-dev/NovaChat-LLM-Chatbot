@@ -121,8 +121,8 @@ class MainActivity : Activity() {
         "forget" -> Engine.forget()
         "remove" -> Engine.remove(j.getString("id"))
         "edit" -> if (Engine.edit(j.getString("id"), j)) working()
-        "save" -> { gallery(Engine.find(j.getString("id")) ?: return); Engine.saved(j.getString("id")); toast("Saved to your gallery, in Movies / Stream Clipper.") }
-        "share" -> { val k = Engine.find(j.getString("id")) ?: return; val u = gallery(k); Engine.saved(k.id)
+        "save" -> { val k = Engine.find(j.getString("id")) ?: return; Engine.saved(k.id, gallery(k).toString()); toast("Saved to your gallery, in Movies / Stream Clipper.") }
+        "share" -> { val k = Engine.find(j.getString("id")) ?: return; val u = gallery(k); Engine.saved(k.id, u.toString())
             runOnUiThread { open(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share clip")) } }
     } }
 
@@ -131,8 +131,9 @@ class MainActivity : Activity() {
         WorkService.start(this)
     }
 
-    /** Copies a clip to the phone's gallery. */
+    /** Copies a clip to the phone's gallery, unless it is there already. */
     private fun gallery(k: Clip): Uri {
+        if (k.saved && k.place.isNotEmpty()) runCatching { Uri.parse(k.place).also { contentResolver.openFileDescriptor(it, "r")!!.close() } }.onSuccess { return it }
         val name = (k.headline.ifEmpty { k.title }).replace(Regex("[^\\p{L}\\p{N} ]+"), "").trim().take(50).ifEmpty { "Clip" } + " ${k.id.substringAfter('-')}-${k.version}"
         val v = ContentValues().apply { put(MediaStore.Video.Media.DISPLAY_NAME, "$name.mp4"); put(MediaStore.Video.Media.MIME_TYPE, "video/mp4"); put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Stream Clipper"); put(MediaStore.Video.Media.IS_PENDING, 1) }
         val u = contentResolver.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v) ?: throw IOException("The gallery did not accept the clip.")

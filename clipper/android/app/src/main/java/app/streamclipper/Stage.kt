@@ -13,6 +13,7 @@ import android.opengl.GLES11Ext
 import android.opengl.GLES20.*
 import android.opengl.GLUtils
 import android.opengl.Matrix
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.SystemClock
@@ -160,6 +161,8 @@ class Film(file: File, private val stage: Stage, rotation: Int, private val unti
         val names = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { !it.isEncoder && !it.isAlias && it.supportedTypes.any { t -> t.equals(mime, true) } && !it.name.contains("secure") }.sortedBy { if (it.isHardwareAccelerated) 0 else 1 }.map { it.name }
         for (name in names) for (hurry in listOf(true, false)) {
             val g = MediaFormat(f); if (hurry) { g.setInteger(MediaFormat.KEY_PRIORITY, 1); g.setInteger(MediaFormat.KEY_OPERATING_RATE, 480) }
+            // HDR videos from a phone's own camera would look washed out.
+            if (Build.VERSION.SDK_INT >= 31 && f.containsKey(MediaFormat.KEY_COLOR_TRANSFER) && f.getInteger(MediaFormat.KEY_COLOR_TRANSFER) in listOf(MediaFormat.COLOR_TRANSFER_ST2084, MediaFormat.COLOR_TRANSFER_HLG)) g.setInteger(MediaFormat.KEY_COLOR_TRANSFER_REQUEST, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
             var c: MediaCodec? = null
             try { c = MediaCodec.createByCodecName(name); c.configure(g, surface, null, 0); c.start(); Log.i(TAG, "decoding $mime with $name"); return c } catch (e: Exception) { last = e; runCatching { c?.release() } }
         }
@@ -178,6 +181,7 @@ class Film(file: File, private val stage: Stage, rotation: Int, private val unti
             val o = codec.dequeueOutputBuffer(info, 10_000)
             if (o >= 0) {
                 if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) { over = true; if (info.size == 0) { codec.releaseOutputBuffer(o, false); return false } }
+                if (info.size == 0) { codec.releaseOutputBuffer(o, false); continue }
                 ready += Ready(o, info.presentationTimeUs / 1e6); return true
             }
             if (SystemClock.elapsedRealtime() - began > 12_000) throw IOException("The video decoder stopped responding")

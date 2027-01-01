@@ -94,6 +94,16 @@ object Camera {
         return Shot(false, from, frames.map { it ?: Frame(false, listOf(crop(0.5, 0.5, 1.0, aspect, 0.0, H))) }, 0.0, cuts)
     }
 
+    /** When the clip shows a face best, for its cover picture, in seconds into the clip. Null when no face is in view. */
+    fun cover(samples: List<Sample>, shot: Shot, edit: Edit, peak: Double): Double? = samples.mapNotNull { s ->
+        val at = edit.out(s.t) ?: return@mapNotNull null
+        val best = s.faces.maxOfOrNull { f -> shot.at(s.t).layers.maxOf { l ->
+            val whole = f.x >= l.sx && f.x + f.w <= l.sx + l.sw && f.y >= l.sy && f.y + f.h <= l.sy + l.sh
+            if (whole) f.score * f.score * min(0.4, f.h / l.sh * l.dh / H) else 0.0
+        } } ?: 0.0
+        if (best > 0) at to best * (if (abs(s.t - peak) < 3) 1.25 else 1.0) else null
+    }.maxByOrNull { it.second }?.first
+
     // ------------------------------------------------------------ following people
 
     private class Target(val t: Double, val x: Double, val y: Double, val size: Double)

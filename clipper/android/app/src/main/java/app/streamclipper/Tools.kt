@@ -11,6 +11,8 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.InterruptedIOException
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.thread
 
 const val TAG = "StreamClipper"
@@ -21,6 +23,8 @@ class Stopped : InterruptedIOException("Stopped")
 /** Runs the two programs the app carries: yt-dlp finds the video behind a link, ffmpeg cuts and joins. */
 object Tools {
     private var ready = false
+    /** Held while yt-dlp runs or is being replaced, because those two must not overlap. */
+    private val using = ReentrantLock()
 
     /** Unpacks them, which takes a few seconds after an install. */
     @Synchronized fun prepare(c: Context) {
@@ -29,19 +33,20 @@ object Tools {
     }
 
     /** Video sites change often, so an old downloader stops working. Looks once a day, or at once after trouble. */
-    @Synchronized fun update(c: Context, now: Boolean = false): Boolean {
+    fun update(c: Context, now: Boolean = false): Boolean {
         val p = c.getSharedPreferences("app", 0)
         if (!now && System.currentTimeMillis() - p.getLong("updated", 0) < 86_400_000) return false
+        if (!using.tryLock()) return false
         return try {
             prepare(c); val s = YoutubeDL.getInstance().updateYoutubeDL(c.applicationContext, YoutubeDL.UpdateChannel._STABLE)
             p.edit().putLong("updated", System.currentTimeMillis()).apply(); s == YoutubeDL.UpdateStatus.DONE
-        } catch (e: Exception) { Log.w(TAG, "update", e); false }
+        } catch (e: Exception) { Log.w(TAG, "update", e); false } finally { using.unlock() }
     }
 
     fun signedIn() = Cookies.signedIn(CookieManager.getInstance().getCookie(YOUTUBE))
 
     fun ytdlp(c: Context, link: String, options: YoutubeDLRequest.() -> Unit, progress: (Float) -> Unit = {}): String {
-        prepare(c)
+        prepare(c); val mine = using.tryLock(25, TimeUnit.SECONDS)            // an update that hangs must not hold everything up
         val r = YoutubeDLRequest(link).addOption("--no-playlist").addOption("--no-warnings").addOption("--no-mtime"); r.options()
         var cookies: File? = null
         try {
@@ -52,7 +57,7 @@ object Tools {
                 r.addOption("--cookies", cookies.path)
             }
             return YoutubeDL.getInstance().execute(r, "clipper", false) { percent, _, _ -> progress(percent) }.out
-        } catch (e: YoutubeDL.CanceledException) { throw Stopped() } finally { cookies?.delete() }
+        } catch (e: YoutubeDL.CanceledException) { throw Stopped() } finally { cookies?.delete(); if (mine) using.unlock() }
     }
     fun stopYtdlp() { YoutubeDL.getInstance().destroyProcessById("clipper") }
 

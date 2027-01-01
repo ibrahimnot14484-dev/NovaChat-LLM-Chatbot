@@ -84,7 +84,9 @@ class Scan(val w: Int, val h: Int, val samples: List<Sample>, val glances: List<
                             if (glances.size % 15 == 0) tick(((t - from) / (to - from)).coerceIn(0.0, 1.0))
                         }
                         stage.check(); if (glances.isEmpty()) throw IOException("That part of the video has no picture")
-                        val samples = seen.map { it.get() }; return Scan(film.w, film.h, samples, glances, Camera.webcam(samples, still, film.w.toDouble() / film.h))
+                        val samples = seen.map { it.get() }; val webcam = Camera.webcam(samples, still, film.w.toDouble() / film.h)
+                        Log.i(TAG, "watched ${film.w}x${film.h}: ${glances.size} pictures, ${samples.size} looks, ${samples.count { it.faces.isNotEmpty() }} with a face, ${samples.count { it.people.isNotEmpty() }} with a person, webcam $webcam")
+                        return Scan(film.w, film.h, samples, glances, webcam)
                     }
                 }
             } finally { eyes.shutdown(); eyes.awaitTermination(5, TimeUnit.SECONDS); detector.close() }
@@ -129,11 +131,11 @@ private class Recorder(out: File, val w: Int, val h: Int) : AutoCloseable {
 
 /** Draws a planned clip. The result has no sound yet. */
 object Render {
-    fun run(c: Context, source: File, rotation: Int, plan: Plan, out: File, thumb: File, small: Boolean, stopped: () -> Boolean, tick: (Double) -> Unit) {
-        val w = if (small) 720 else 1080; val h = if (small) 1280 else 1920; val frames = ceil(plan.edit.length * 30 - 0.01).toInt()
+    fun run(c: Context, source: File, rotation: Int, plan: Plan, out: File, thumb: File, w: Int, stopped: () -> Boolean, tick: (Double) -> Unit) {
+        val h = w * 16 / 9; val frames = ceil(plan.edit.length * 30 - 0.01).toInt()
         Recorder(out, w, h).use { rec -> Stage(rec.surface).use { stage -> Film(source, stage, rotation, plan.edit.end + 0.2).use { film ->
             val now = stage.Canvas(film.w, film.h); val type = Type(c, stage, plan); val a = stage.Canvas(144, 256); val b = stage.Canvas(144, 256)
-            val cover = min(frames - 1, (min(1.2, plan.edit.length / 3) * 30).toInt()); glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA)
+            val cover = (plan.cover * 30).roundToInt().coerceIn(0, frames - 1); glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA)
             for (n in 0 until frames) {
                 if (stopped()) throw Stopped()
                 val t = n / 30.0; val s = plan.edit.source(t + 0.001); val fresh = film.show(s); val f = plan.shot.at(s); glDisable(GL_BLEND)
@@ -150,7 +152,7 @@ object Render {
                 if (n == cover) picture(w, h, thumb)
                 stage.send(t); rec.drain(false); if (n % 10 == 0) { stage.check(); tick(n.toDouble() / frames) }
             }
-            rec.finish(frames)
+            rec.finish(frames); Log.i(TAG, "drew $frames pictures, $w wide")
         } } }
     }
 

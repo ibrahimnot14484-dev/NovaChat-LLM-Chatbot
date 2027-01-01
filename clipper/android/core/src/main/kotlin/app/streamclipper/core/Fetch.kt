@@ -13,6 +13,7 @@ import java.util.concurrent.Callable
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.Semaphore
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.max
 import kotlin.math.min
 
@@ -42,14 +43,28 @@ class Fetch(private val headers: Map<String, String> = emptyMap(), private val s
         throw last!!
     }
 
-    /** Bytes [from] to [to], both included; everything when [to] is negative. */
-    fun bytes(url: String, from: Long = 0, to: Long = -1): ByteArray = trying {
-        val c = URL(url).openConnection() as HttpURLConnection
+    private fun ask(url: String, from: Long, to: Long) = (URL(url).openConnection() as HttpURLConnection).also { c ->
         c.connectTimeout = 12000; c.readTimeout = 15000
         for ((k, v) in headers) if (!k.equals("Accept-Encoding", true)) c.setRequestProperty(k, v)
         c.setRequestProperty("Accept-Encoding", "identity")
         if (to >= 0) c.setRequestProperty("Range", "bytes=$from-$to")
-        val code = c.responseCode
+    }
+
+    /** Where a link leads in the end. */
+    private fun lead(url: String): String = trying {
+        var at = url
+        repeat(8) {
+            val c = ask(at, 0, 0); c.instanceFollowRedirects = false; val code = c.responseCode; val next = c.getHeaderField("Location"); c.disconnect()
+            if (code >= 400) throw Refused(code)
+            if (code < 300 || next == null) return@trying at
+            at = URL(URL(at), next).toString()
+        }
+        throw IOException("The link goes round in circles")
+    }
+
+    /** Bytes [from] to [to], both included; everything when [to] is negative. */
+    fun bytes(url: String, from: Long = 0, to: Long = -1): ByteArray = trying {
+        val c = ask(url, from, to); val code = c.responseCode
         if (code != 206 && !(code == 200 && from == 0L)) { c.disconnect(); throw Refused(code) }
         val want = if (to >= 0) to - from + 1 else Long.MAX_VALUE; val out = ByteArrayOutputStream(if (to >= 0) want.toInt() else max(65536, c.contentLength)); val buf = ByteArray(65536)
         c.inputStream.use { i -> while (out.size() < want) { if (stopped()) throw InterruptedIOException("Stopped"); val n = i.read(buf, 0, min(buf.size.toLong(), want - out.size()).toInt()); if (n < 0) break; out.write(buf, 0, n) } }
@@ -88,7 +103,13 @@ class Fetch(private val headers: Map<String, String> = emptyMap(), private val s
 
     /** One whole file, from byte [from] to its known [size], in order. */
     fun stream(url: String, from: Long, size: Long, take: (ByteArray) -> Unit) {
-        if (from < size) spread((from until size step PIECE).toList(), { a -> bytes(url, a, min(size, a + PIECE) - 1) }, take)
+        if (from >= size) return
+        // Asks for the way once instead of for every piece. Where it leads stops working after a while: then ask again.
+        val way = AtomicReference(lead(url))
+        spread((from until size step PIECE).toList(), { a ->
+            val b = min(size, a + PIECE) - 1; val now = way.get()
+            try { bytes(now, a, b) } catch (e: Refused) { synchronized(way) { if (way.get() === now) way.set(lead(url)) }; bytes(way.get(), a, b) }
+        }, take)
     }
 
     // ------------------------------------------------------------ one big MP4 with an index (YouTube)

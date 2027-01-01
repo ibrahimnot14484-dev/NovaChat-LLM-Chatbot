@@ -63,6 +63,15 @@ class FetchTest {
         val get = Fetch(); val ix = get.hls("$base/m.m3u8"); assertTrue(ix.head.isNotEmpty()); val want = ix.between(20.0, 31.0)
         get.save(ix.head, want, File(dir, "cut.mp4")); check("cut.mp4", 20.0, 31.0, null)
     }
+    @Test fun `a big download asks for the way once, and again when it stops working`() {
+        val all = kotlin.random.Random(3).nextBytes(23_456_789); File(dir, "big").writeBytes(all); var asked = 0; val used = AtomicInteger()
+        server.createContext("/go") { x -> asked++; x.responseHeaders.add("Location", "/way/$asked"); x.sendResponseHeaders(302, -1); x.close() }
+        server.createContext("/way") { x -> val old = x.requestURI.path.endsWith("/1") && used.incrementAndGet() > 5
+            val (a, b) = x.requestHeaders.getFirst("Range").removePrefix("bytes=").split('-').map { it.toInt() }
+            if (old) x.sendResponseHeaders(403, -1) else { x.responseHeaders.add("Content-Range", "bytes $a-$b/${all.size}"); x.sendResponseHeaders(206, b - a + 1L); x.responseBody.write(all, a, b - a + 1) }; x.close() }
+        val got = java.io.ByteArrayOutputStream(); Fetch().stream("$base/go", 1000, all.size.toLong()) { got.write(it) }
+        assertContentEquals(all.copyOfRange(1000, all.size), got.toByteArray()); assertEquals(2, asked)
+    }
     @Test fun `trouble is reported, not hidden`() {
         assertEquals(404, assertFailsWith<Fetch.Refused> { Fetch().bytes("$base/none") }.code)
         File(dir, "a.m3u8").writeText("#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"k\"\n#EXTINF:5,\na.ts\n"); assertFailsWith<IOException> { Fetch().hls("$base/a.m3u8") }
