@@ -95,19 +95,26 @@ async function even(buf) {
 
 // ------------------------------------------------------------ speech and faces
 
-let worker;
+let worker, stuck = false;
 function transcribe(samples, label) {
+  if (stuck) return Promise.reject(new Error('The speech reader stopped.'));
   worker ??= new Worker(new URL('speech.js', import.meta.url));
+  let timer;
   return new Promise((ok, no) => {
+    // It reports after every word, so a long silence means it will never finish.
+    const alive = () => { clearTimeout(timer); timer = setTimeout(() => { worker.terminate(); worker = null; stuck = true; no(new Error('The speech reader stopped.')); }, 120000); };
+    alive();
     worker.onmessage = ({ data: m }) => {
+      alive();
       if (m.phrases) ok(m.phrases);
       else if (m.error) no(new Error(m.error));
-      else if (m.total) say('Loading the speech reader', `${(m.loaded / 1e6).toFixed(0)} of ${(m.total / 1e6).toFixed(0)} MB, first time only`, Math.min(1, m.loaded / m.total));
-      else say(`${label}: writing captions`, '', m.progress);
+      else if (m.total) say('Loading the speech reader', `${(m.loaded / 1e6).toFixed(0)} of ${(m.total / 1e6).toFixed(0)} MB${phone ? '' : ', first time only'}`, Math.min(1, m.loaded / m.total));
+      else if (m.starting) say('Starting the speech reader', 'This can take a minute on a phone.');
+      else say(`${label}: writing captions`, `${Math.round(m.progress * 100)}% done. Untick captions next time to skip this.`, m.progress);
     };
     worker.onerror = e => no(new Error(e.message || 'The speech reader stopped.'));
     worker.postMessage(samples, [samples.buffer]);
-  });
+  }).finally(() => clearTimeout(timer));
 }
 
 let detector;

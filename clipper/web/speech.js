@@ -29,7 +29,8 @@ async function load() {
   const on = n => postMessage({ loaded: got += n, total: files.size });
   const [e, d, v, g] = await Promise.all([bytes(files.encoder, on), bytes(files.decoder, on),
     fetch(at('lib/vocab.json')).then(r => r.json()), fetch(at('lib/generation_config.json')).then(r => r.json())]);
-  enc = await ort.InferenceSession.create(e); dec = await ort.InferenceSession.create(d);
+  postMessage({ starting: true });
+  enc = await ort.InferenceSession.create(e); postMessage({ starting: true }); dec = await ort.InferenceSession.create(d);
   suppress = g.suppress_tokens || [];
   // GPT-2 stores bytes as printable characters; this is the way back.
   const back = {}; let extra = 256;
@@ -72,10 +73,11 @@ const mel = (() => {
 })();
 
 /** Greedy decoding of one 30 s window with Whisper's timestamp rules. */
-async function decode(audio) {
+async function decode(audio, tick) {
   const { last_hidden_state: hidden } = await enc.run({ input_features: new ort.Tensor('float32', mel(audio), [1, 80, FRAMES]) });
   const ids = [SOT]; let sumLog = 0, silent = 0;
   while (ids.length < 200) {
+    tick(Math.min(0.95, 0.1 + ids.length / 130));      // about 120 steps for 30 s of fast talking
     const out = await dec.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(ids, BigInt), [1, ids.length]), encoder_hidden_states: hidden });
     const V = out.logits.dims[2], l = out.logits.data.slice(-V);
     for (const t of Object.values(out)) t.dispose();
@@ -129,7 +131,7 @@ async function transcribe(audio) {
   const phrases = [], total = audio.length / RATE; let seek = 0;
   while (seek < total - 0.5) {
     const part = audio.subarray(Math.floor(seek * RATE), Math.floor((seek + 30) * RATE)), span = part.length / RATE;
-    const segs = await decode(part);
+    const segs = await decode(part, share => postMessage({ progress: Math.min(1, (seek + span * share) / total) }));
     const whole = span >= 29.9 && segs.length > 1 && segs.at(-1).end === null;   // last one was cut off: redo it
     if (whole) segs.pop();
     for (const s of segs) {
@@ -145,6 +147,6 @@ async function transcribe(audio) {
 }
 
 onmessage = async ({ data }) => {
-  try { await (ready ??= load()); postMessage({ phrases: await transcribe(data) }); }
+  try { await (ready ??= load()); postMessage({ progress: 0 }); postMessage({ phrases: await transcribe(data) }); }
   catch (e) { ready = null; postMessage({ error: String(e.message || e) }); }
 };
