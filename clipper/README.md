@@ -16,8 +16,9 @@ There are four versions:
 
 ## Android app
 
-To build it, run `gradle assembleRelease` in `android/` with JDK 21 and the Android SDK. The
-build downloads the two parts that are too big for this repository and checks them.
+To build it, run `gradle assembleRelease` in `android/` with JDK 21 and the Android SDK. It also
+needs Python 3, clang, lld, readelf and xz 5.4 or newer. The build downloads the two parts that
+are too big for this repository and checks them.
 `gradle :core:test` runs the tests. Some need `ffmpeg` on the computer and are skipped without it.
 
 - `core/` decides everything and has no Android in it: which moments to use, where the cuts
@@ -53,8 +54,14 @@ Parts by others, with their licences:
 | [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) nano | finding people | Apache-2.0 |
 
 Because of the GPL-3.0 part, anyone you give the app to must be able to get its source code
-under that licence. ONNX Runtime stays at 1.23.2 on purpose: 1.32.0 for
-Android contains a part that reports usage to Microsoft, and 1.23.2 does not.
+under that licence. The engine of ONNX Runtime is 1.28.2 as sherpa-onnx builds it, and the Java
+half is 1.23.2. That is on purpose: 1.32.0 from Microsoft contains a part for Android that
+reports usage to Microsoft, and these two do not.
+
+To keep the app small, `tools/slim.py` runs while the app is built. It takes the published
+ffmpeg, Python and yt-dlp, replaces the codecs that the app never uses with empty stand-ins, and
+packs the rest into two archives that the app unpacks the first time it starts. Everything that
+is kept is unchanged. `tools/small_model.py` halved the size of the YOLOX model.
 
 ## Install
 

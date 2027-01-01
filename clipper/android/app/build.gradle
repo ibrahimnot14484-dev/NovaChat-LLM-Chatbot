@@ -1,22 +1,44 @@
 plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
 
-// Two parts that are too big for the repository. They are fetched once and checked.
+// Parts that are too big for the repository. They are fetched once and checked.
 def parts = [
-    'libs/sherpa-onnx.aar'  : ['https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-static-link-onnxruntime-2.0.4.aar', '0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087'],
-    'src/main/res/raw/ytdlp': ['https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp', '64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf'],
+    'libs/sherpa-onnx.aar': ['https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar', '1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc'],
+    'libs/yt-dlp'         : ['https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp', '64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf'],
 ]
 def getParts = tasks.register('getParts') {
     def files = parts.collectEntries { path, v -> [file(path), v] }
     outputs.files(files.keySet())
     doLast {
         files.each { f, v ->
-            if (!f.exists()) { f.parentFile.mkdirs(); new URL(v[0]).withInputStream { i -> f.withOutputStream { it << i } } }
-            def sum = java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString()
-            if (sum != v[1]) { f.delete(); throw new GradleException("$f.name is not the file that was expected") }
+            def right = { f.exists() && java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() == v[1] }
+            if (!right()) { f.parentFile.mkdirs(); new URL(v[0]).withInputStream { i -> f.withOutputStream { it << i } } }
+            if (!right()) { f.delete(); throw new GradleException("$f.name is not the file that was expected") }
         }
     }
 }
 def assets = tasks.register('copyAssets', Sync) { from(rootProject.file('../fonts')) { include '*.ttf' }; into layout.buildDirectory.dir('fonts/fonts') }
+
+// The downloader, ffmpeg and Python as published take 50 MB. tools/slim.py leaves out what this app never uses and packs the rest tightly.
+configurations { carried { transitive = false } }
+def abis = (findProperty('abi') ?: 'arm64-v8a,x86_64').split(',')
+def slimmed = layout.buildDirectory.dir('slim')
+def slims = abis.collect { abi ->
+    def raw = layout.buildDirectory.dir("raw/$abi")
+    def open = tasks.register("open-$abi", Sync) {
+        from { configurations.carried.collect { zipTree(it) } }
+        include "jni/$abi/*.so"; eachFile { path = name }; includeEmptyDirs = false; into raw
+    }
+    tasks.register("slim-$abi", Exec) {
+        dependsOn open, getParts
+        inputs.files(rootProject.file('tools/slim.py'), file('libs/yt-dlp'), configurations.carried); outputs.dir(slimmed.map { it.dir("libs/$abi") })
+        commandLine 'python3', '-I', rootProject.file('tools/slim.py'), abi, raw.get().asFile, file('libs/yt-dlp'), slimmed.get().dir("libs/$abi").asFile
+    }
+}
+// Only the Java half of ONNX Runtime: the engine itself comes with the speech reader.
+def ortClasses = tasks.register('ortClasses', Copy) {
+    from { configurations.carried.filter { it.name.startsWith('onnxruntime') }.collect { zipTree(it) } }
+    include 'classes.jar'; rename { 'onnxruntime.jar' }; into slimmed
+}
 
 def keys = new Properties()
 def keyFile = rootProject.file('keystore.properties')
@@ -29,8 +51,8 @@ android {
         applicationId 'app.streamclipper'
         minSdk 29
         targetSdk 35
-        versionCode 4
-        versionName '2.0'
+        versionCode 5
+        versionName '2.1'
     }
     signingConfigs {
         release {
@@ -40,23 +62,31 @@ android {
             }
         }
     }
-    buildTypes { release { signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug } }
-    splits { abi { enable true; reset(); include(*(findProperty('abi') ?: 'arm64-v8a,armeabi-v7a,x86_64').split(',')); universalApk false } }
+    buildTypes {
+        // Leaves out code that nothing uses. Names stay as they are, so an error report can still be read.
+        configureEach { minifyEnabled true; shrinkResources true; proguardFiles 'keep.pro' }
+        release { signingConfig keyFile.exists() ? signingConfigs.release : signingConfigs.debug }
+    }
+    splits { abi { enable true; reset(); include(*abis); universalApk false } }
     packaging {
-        jniLibs { useLegacyPackaging true; excludes += ['lib/x86/**'] }      // the downloader runs programs from this folder
+        // The downloader runs programs from this folder, so they must lie there unpacked.
+        jniLibs { useLegacyPackaging true; excludes += ['**/libffmpeg.zip.so', '**/libpython.zip.so', '**/libsherpa-onnx-c-api.so', '**/libsherpa-onnx-cxx-api.so'] }
+        dex { useLegacyPackaging true }
         resources { excludes += ['META-INF/**'] }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('fonts'))
+    sourceSets.main.jniLibs.srcDir(slimmed.map { it.dir('libs') })
     lint { checkReleaseBuilds false }
 }
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
-tasks.named('preBuild') { dependsOn getParts, assets }
+tasks.named('preBuild') { dependsOn getParts, assets, slims, ortClasses }
 
 dependencies {
     implementation project(':core')
     implementation files('libs/sherpa-onnx.aar')
-    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2'
-    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
-    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+    implementation files(slimmed.map { it.file('onnxruntime.jar') }) { builtBy ortClasses }
+    def downloader = ['io.github.junkfood02.youtubedl-android:library:0.18.1', 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1']
+    downloader.each { implementation it; carried "$it@aar" }
+    carried 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2@aar'
 }

@@ -3,19 +3,43 @@ package app.streamclipper.core
 import com.sun.net.httpserver.HttpServer
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.InetSocketAddress
+import java.nio.file.Files
 import java.security.MessageDigest
 import java.util.concurrent.Executors
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 import kotlin.random.Random
 import kotlin.test.*
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
+import org.apache.commons.compress.archivers.tar.TarConstants
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorOutputStream
+import org.tukaani.xz.LZMA2Options
+import org.tukaani.xz.XZOutputStream
 
 class PackTest {
     private val dir = File.createTempFile("pack", "").also { it.delete(); it.mkdirs() }; private val part = File(dir, "p"); private val out = File(dir, "out")
     private val big = Random(1).nextBytes(5_300_000); private val words = "a b c\n".repeat(900).toByteArray()
+    @Test fun `the tools that came with the app are unpacked, links and all`() {
+        val dir = Files.createTempDirectory("pack").toFile(); val pack = File(dir, "libx.xz.so"); val code = Random(3).nextBytes(200_000); val out = File(dir, "out")
+        fun make(name: String) = TarArchiveOutputStream(XZOutputStream(pack.outputStream(), LZMA2Options())).use { t ->
+            t.setLongFileMode(TarArchiveOutputStream.LONGFILE_GNU); t.putArchiveEntry(TarArchiveEntry(name).apply { size = code.size.toLong() }); t.write(code); t.closeArchiveEntry()
+            t.putArchiveEntry(TarArchiveEntry("a/usr/lib/libz.so.1", TarConstants.LF_SYMLINK).apply { linkName = "libz.so.1.3" }); t.closeArchiveEntry()
+        }
+        make("a/usr/lib/libz.so.1.3"); Pack.open(pack, out); assertContentEquals(code, File(out, "a/usr/lib/libz.so.1").readBytes()); assertTrue(Files.isSymbolicLink(File(out, "a/usr/lib/libz.so.1").toPath()))
+        make("b/${"long/".repeat(30)}c.py"); Pack.open(pack, File(dir, "2")); assertContentEquals(code, File(dir, "2/b/${"long/".repeat(30)}c.py").readBytes())
+        make("../../evil"); assertFailsWith<IOException> { Pack.open(pack, File(dir, "3")) }; assertFalse(File(dir.parentFile, "evil").exists())
+        // yt-dlp is a zip file with a line of text in front.
+        val zip = File(dir, "yt"); zip.writeText("#!/usr/bin/env python3\n"); FileOutputStream(zip, true).use { o -> ZipOutputStream(o).use { z -> z.putNextEntry(ZipEntry("yt_dlp/a.py")); z.write(code) } }
+        Pack.unzip(zip, File(dir, "4")); assertContentEquals(code, File(dir, "4/yt_dlp/a.py").readBytes())
+        val real = File("../app/libs/yt-dlp"); if (real.exists()) { Pack.unzip(real, File(dir, "6")); var n = 0; ZipFile(real).use { z -> for (e in z.entries()) { n++; assertContentEquals(z.getInputStream(e).readBytes(), File(dir, "6/${e.name}").readBytes()) } }; assertTrue(n > 1000) }
+        zip.writeText("not a zip file"); assertFailsWith<IOException> { Pack.unzip(zip, File(dir, "5")) }; dir.deleteRecursively()
+    }
+
     private var file = ByteArrayOutputStream().also { b -> TarArchiveOutputStream(BZip2CompressorOutputStream(b)).use { t ->
         for ((n, d) in listOf("x/test/0.wav" to ByteArray(70000), "x/encoder.onnx" to big, "x/tokens.txt" to words)) { t.putArchiveEntry(TarArchiveEntry(n).apply { size = d.size.toLong() }); t.write(d); t.closeArchiveEntry() } } }.toByteArray()
     private val sha = MessageDigest.getInstance("SHA-256").digest(file).joinToString("") { "%02x".format(it) }

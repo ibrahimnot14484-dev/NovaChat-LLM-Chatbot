@@ -6,6 +6,7 @@ java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaV
 
 dependencies {
     implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.tukaani:xz:1.13'
     compileOnly 'com.microsoft.onnxruntime:onnxruntime:1.23.2'        // the app brings the Android build of the same library
     testImplementation 'com.microsoft.onnxruntime:onnxruntime:1.23.2'
     testImplementation 'org.jetbrains.kotlin:kotlin-test-junit:2.2.21'

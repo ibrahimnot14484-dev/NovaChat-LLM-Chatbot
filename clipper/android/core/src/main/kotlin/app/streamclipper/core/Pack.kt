@@ -5,15 +5,31 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.InterruptedIOException
 import java.io.RandomAccessFile
+import java.nio.file.Files
+import java.nio.file.Paths
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicLong
+import java.util.zip.ZipInputStream
 import kotlin.concurrent.thread
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
+import org.tukaani.xz.XZInputStream
 
-/** Downloads a .tar.bz2 and unpacks it while it is still arriving. */
+/** Unpacks what the app brings and what it downloads. */
 object Pack {
+    /** Unpacks a .tar.xz. */
+    fun open(file: File, dir: File) = TarArchiveInputStream(XZInputStream(file.inputStream().buffered(1 shl 16))).use { t ->
+        while (true) { val e = t.nextEntry ?: break; val f = place(dir, e.name); if (e.isSymbolicLink) Files.createSymbolicLink(f.toPath(), Paths.get(e.linkName)) else if (!e.isDirectory) f.outputStream().use { t.copyTo(it, 1 shl 16) } }
+    }
+    /** Unpacks a .zip, also one with a line of text in front, which Android's ZipFile refuses. */
+    fun unzip(file: File, dir: File) = file.inputStream().buffered(1 shl 16).use { f ->
+        f.mark(4096); val head = ByteArray(1024); f.read(head); val at = String(head, Charsets.ISO_8859_1).indexOf("PK\u0003\u0004"); if (at < 0) throw IOException("${file.name} is not a zip file"); f.reset(); f.skip(at.toLong())
+        val z = ZipInputStream(f); while (true) { val e = z.nextEntry ?: break; if (!e.isDirectory) place(dir, e.name).outputStream().use { z.copyTo(it, 1 shl 16) } }
+    }
+    private fun place(dir: File, name: String): File { if (name.startsWith("/") || ".." in name.split('/')) throw IOException("bad name in a pack: $name"); return File(dir, name).also { it.parentFile!!.mkdirs() } }
+
     /**
+     * Downloads a .tar.bz2 and unpacks it while it is still arriving.
      * @param part where the download is kept. If it stops half way, the next call carries on from there
      * @param want picks files by name, without folders, and says what to call them in [dir]. Null leaves one out
      */
