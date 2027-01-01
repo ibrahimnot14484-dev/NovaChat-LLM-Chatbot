@@ -48,6 +48,9 @@ class Scan(val w: Int, val h: Int, val samples: List<Sample>, val glances: List<
     }
 
     companion object {
+        /** Seconds between two looks for faces. */
+        internal var every = 0.2
+
         /** For a video that could not be watched: its size, and nothing in it. */
         fun blind(f: File, rotation: Int): Scan = MediaExtractor().run { try {
             setDataSource(f.path); val v = (0 until trackCount).map(::getTrackFormat).firstOrNull { it.getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true } ?: throw IOException("The video part is missing")
@@ -76,8 +79,8 @@ class Scan(val w: Int, val h: Int, val samples: List<Sample>, val glances: List<
                             big.use(); stage.draw("shrink", film.picture, Stage.ALL, Stage.ALL, big.w.toDouble(), big.h.toDouble(), film.matrix)
                             tiny.use(); stage.draw("average", big.picture, Stage.ALL, Stage.ALL, tiny.w.toDouble(), tiny.h.toDouble())
                             val t = film.time; val p = tiny.read(); glances += Glance(t, ByteArray(p.w * p.h * 3) { p.rgba[it / 3 * 4 + it % 3] })
-                            if (t - last >= 0.19) {
-                                last = t; val look = big.read(); val wide = t - people >= 0.39; if (wide) people = t
+                            if (t - last >= every - 0.01) {
+                                last = t; val look = big.read(); val wide = t - people >= every * 2 - 0.01; if (wide) people = t
                                 if (still.size < 24 && t - from >= still.size * (to - from) / 24) still += look
                                 seen += eyes.submit(Callable { val f = detector.faces(look); Sample(t, f, if (wide && f.none { it.h > 0.08 }) detector.people(look) else emptyList()) })
                             }
@@ -115,14 +118,15 @@ private class Recorder(out: File, val w: Int, val h: Int) : AutoCloseable {
 
     /** Writes what is finished. At the [end], waits for everything. */
     fun drain(end: Boolean) {
-        if (end) codec.signalEndOfInputStream(); val began = SystemClock.elapsedRealtime()
+        if (end) codec.signalEndOfInputStream(); var heard = SystemClock.elapsedRealtime()
         while (true) {
             val o = codec.dequeueOutputBuffer(info, if (end) 10_000 else 0)
             if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { track = muxer.addTrack(codec.outputFormat); muxer.start() }
             else if (o >= 0) {
+                heard = SystemClock.elapsedRealtime()
                 if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0 && info.size > 0) { if (track < 0) throw IOException("The video encoder gave no format"); muxer.writeSampleData(track, codec.getOutputBuffer(o)!!, info); written++ }
                 codec.releaseOutputBuffer(o, false); if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return
-            } else if (!end) return else if (SystemClock.elapsedRealtime() - began > 15_000) throw IOException("The video encoder stopped responding")
+            } else if (!end) return else if (SystemClock.elapsedRealtime() - heard > 15_000) throw IOException("The video encoder stopped responding")
         }
     }
     fun finish(frames: Int) { drain(true); if (written < frames * 0.95) throw IOException("The video encoder lost pictures ($written of $frames)"); muxer.stop() }

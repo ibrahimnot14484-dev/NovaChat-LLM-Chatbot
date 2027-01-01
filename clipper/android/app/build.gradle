@@ -57,7 +57,6 @@ dependencies {
     implementation project(':core')
     implementation files('libs/sherpa-onnx.aar')
     implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2'
-    implementation 'org.apache.commons:commons-compress:1.28.0'
     implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
     implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
 }

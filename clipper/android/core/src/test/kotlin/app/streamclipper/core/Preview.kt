@@ -26,8 +26,8 @@ object Preview {
         val cam = Camera.webcam(samples, pics.map { it.second }.filterIndexed { i, _ -> i % maxOf(1, pics.size / 24) == 0 }, aspect)
         val punches = Energy.punches(said, edit, level, 0.0)
         val shot = Camera.plan(samples, glances, 0.0, end, aspect, 0.3, framing, cam, punches); lap("plan")
-        System.err.println("faces ${samples.count { it.faces.isNotEmpty() }}/${samples.size} people ${samples.count { it.people.isNotEmpty() }} webcam $cam cuts ${shot.cuts.map { "%.2f".format(it) }} punches ${punches.map { "%.1f".format(it) }} keep ${edit.keep.map { "%.1f-%.1f".format(it.first, it.second) }}")
-        val plan = Plan(edit, shot, Words.bursts(edit.words(said)), headline, Style.POP)
+        System.err.println("faces ${samples.count { it.faces.isNotEmpty() }}/${samples.size} people ${samples.count { it.people.isNotEmpty() }} webcam $cam cuts ${shot.cuts.map { "%.2f".format(it) }} punches ${punches.map { "%.1f".format(it) }} keep ${edit.keep.map { "%.1f-%.1f".format(it.first, it.second) }} captions at ${Camera.captions(samples, shot, edit)}")
+        val plan = Plan(edit, shot, Words.bursts(edit.words(said)), headline, Style.POP, captionY = Camera.captions(samples, shot, edit))
         System.err.println(plan.bursts.joinToString(" | ") { b -> b.words.joinToString(" ") { Words.shown(it.text) + if (it.loud) "*" else "" } })
         File("$out.path.csv").writeText((0..(end * 10).toInt()).joinToString("\n") { i -> val f = shot.at(i / 10.0); "${i / 10.0},${f.blurred},${f.layers[0].let { "%.3f,%.3f,%.3f,%.3f".format(it.sx, it.sy, it.sw, it.sh) }}" })
         val sound = Sound.build(pcm, 0.0, edit); File("$out.pcm").outputStream().use { o -> val b = java.nio.ByteBuffer.allocate(sound.size * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN); b.asShortBuffer().put(sound); o.write(b.array()) }

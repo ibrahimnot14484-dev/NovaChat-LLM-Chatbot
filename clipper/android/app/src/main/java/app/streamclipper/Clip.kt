@@ -49,7 +49,7 @@ class Clip(val dir: File) {
         val sharp = (0.42 * scan.h.coerceAtMost(1440) / 1080).coerceIn(0.1, 0.42)           // a small picture cannot be enlarged as much
         val shot = Camera.plan(scan.samples, scan.glances, edit.start, edit.end, scan.aspect, sharp, framing, scan.webcam, Energy.punches(words, edit, level, from))
         split = shot.split; seconds = edit.length
-        return Plan(edit, shot, if (captions) Words.bursts(edit.words(words)) else emptyList(), headline, style, Camera.cover(scan.samples, shot, edit, peak) ?: min(1.2, edit.length / 3))
+        return Plan(edit, shot, if (captions) Words.bursts(edit.words(words)) else emptyList(), headline, style, Camera.cover(scan.samples, shot, edit, peak) ?: min(1.2, edit.length / 3), Camera.captions(scan.samples, shot, edit))
     }
 
     companion object {

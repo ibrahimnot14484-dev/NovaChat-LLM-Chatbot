@@ -8,10 +8,8 @@ import kotlin.math.min
 
 enum class Style { POP, BOX, CLEAN }
 
-/** One clip, ready to be drawn. Times of words, bursts and the [cover] picture are in the finished clip. */
-class Plan(val edit: Edit, val shot: Shot, val bursts: List<Burst>, val headline: String, val style: Style, val cover: Double = min(1.2, edit.length / 3)) {
-    /** Height of the middle of the captions. */
-    val captionY = if (shot.split) shot.seam else 1320.0
+/** One clip, ready to be drawn. Times of words, bursts and the [cover] picture are in the finished clip. [captionY] is the middle of the captions. */
+class Plan(val edit: Edit, val shot: Shot, val bursts: List<Burst>, val headline: String, val style: Style, val cover: Double = min(1.2, edit.length / 3), val captionY: Double = if (shot.split) shot.seam else 1320.0) {
     val headlineY = if (shot.split) shot.seam + 150 else 250.0
 }
 

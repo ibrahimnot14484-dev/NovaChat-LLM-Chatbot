@@ -37,7 +37,12 @@ class Stage(window: Surface?) : AutoCloseable {
     private val surface: android.opengl.EGLSurface
     private val context: android.opengl.EGLContext
     private val square = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer().put(floatArrayOf(0f, 0f, 1f, 0f, 0f, 1f, 1f, 1f)).also { it.rewind() }
-    private val programs = HashMap<String, Int>()
+    /** A way of drawing, and where its settings are. */
+    private class Look(val id: Int) {
+        private fun at(name: String) = glGetUniformLocation(id, name)
+        val t = at("t"); val src = at("src"); val dst = at("dst"); val m = at("m"); val dx = at("dx"); val dy = at("dy"); val size = at("size"); val alpha = at("alpha"); val rich = at("rich")
+    }
+    private val programs = HashMap<String, Look>()
 
     init {
         val v = IntArray(2); must(EGL14.eglInitialize(display, v, 0, v, 1), "start graphics")
@@ -54,11 +59,11 @@ class Stage(window: Surface?) : AutoCloseable {
 
     fun send(seconds: Double) { EGLExt.eglPresentationTimeANDROID(display, surface, (seconds * 1e9).toLong()); must(EGL14.eglSwapBuffers(display, surface), "hand over a frame") }
 
-    private fun program(name: String, outside: Boolean): Int = programs.getOrPut("$name$outside") {
+    private fun program(name: String, outside: Boolean): Look = programs.getOrPut("$name$outside") {
         fun compile(type: Int, text: String) = glCreateShader(type).also { s -> glShaderSource(s, text); glCompileShader(s); val ok = IntArray(1); glGetShaderiv(s, GL_COMPILE_STATUS, ok, 0); if (ok[0] == 0) throw IOException("Shader $name: ${glGetShaderInfoLog(s)}") }
         val head = (if (outside) "#extension GL_OES_EGL_image_external : require\n" else "") + "precision highp float;\nuniform ${if (outside) "samplerExternalOES" else "sampler2D"} t; varying vec2 v; uniform vec2 dx, dy, size; uniform float alpha, rich;\n"
-        glCreateProgram().also { p -> glAttachShader(p, compile(GL_VERTEX_SHADER, CORNERS)); glAttachShader(p, compile(GL_FRAGMENT_SHADER, head + LOOKS[name]!!)); glBindAttribLocation(p, 0, "a"); glLinkProgram(p)
-            val ok = IntArray(1); glGetProgramiv(p, GL_LINK_STATUS, ok, 0); if (ok[0] == 0) throw IOException("Shader $name: ${glGetProgramInfoLog(p)}") }
+        Look(glCreateProgram().also { p -> glAttachShader(p, compile(GL_VERTEX_SHADER, CORNERS)); glAttachShader(p, compile(GL_FRAGMENT_SHADER, head + LOOKS[name]!!)); glBindAttribLocation(p, 0, "a"); glLinkProgram(p)
+            val ok = IntArray(1); glGetProgramiv(p, GL_LINK_STATUS, ok, 0); if (ok[0] == 0) throw IOException("Shader $name: ${glGetProgramInfoLog(p)}") })
     }
 
     fun texture(w: Int, h: Int, pixels: Bitmap? = null): Texture {
@@ -85,15 +90,15 @@ class Stage(window: Surface?) : AutoCloseable {
      * @param up true for the window, whose first row is at the bottom
      */
     fun draw(look: String, t: Texture, from: DoubleArray, to: DoubleArray, outW: Double, outH: Double, matrix: FloatArray = SAME, up: Boolean = false, alpha: Float = 1f, rich: Float = 0f, step: Double = 1.0) {
-        val p = program(look, t.target == GLES11Ext.GL_TEXTURE_EXTERNAL_OES); glUseProgram(p)
-        glActiveTexture(GL_TEXTURE0); glBindTexture(if (t.target == 0) GL_TEXTURE_2D else t.target, t.id); glUniform1i(glGetUniformLocation(p, "t"), 0)
-        glUniform4f(glGetUniformLocation(p, "src"), from[0].toFloat(), from[1].toFloat(), from[2].toFloat(), from[3].toFloat())
-        val s = if (up) -1 else 1; glUniform4f(glGetUniformLocation(p, "dst"), (to[0] * 2 - 1).toFloat(), (s * (to[1] * 2 - 1)).toFloat(), (to[2] * 2).toFloat(), (s * to[3] * 2).toFloat())
-        glUniformMatrix4fv(glGetUniformLocation(p, "m"), 1, false, matrix, 0)
+        val p = program(look, t.target == GLES11Ext.GL_TEXTURE_EXTERNAL_OES); glUseProgram(p.id)
+        glActiveTexture(GL_TEXTURE0); glBindTexture(if (t.target == 0) GL_TEXTURE_2D else t.target, t.id); glUniform1i(p.t, 0)
+        glUniform4f(p.src, from[0].toFloat(), from[1].toFloat(), from[2].toFloat(), from[3].toFloat())
+        val s = if (up) -1 else 1; glUniform4f(p.dst, (to[0] * 2 - 1).toFloat(), (s * (to[1] * 2 - 1)).toFloat(), (to[2] * 2).toFloat(), (s * to[3] * 2).toFloat())
+        glUniformMatrix4fv(p.m, 1, false, matrix, 0)
         // How far apart neighbouring output pixels are on the picture.
         val x = (from[2] / (to[2] * outW) * step).toFloat(); val y = (from[3] / (to[3] * outH) * step).toFloat()
-        glUniform2f(glGetUniformLocation(p, "dx"), matrix[0] * x, matrix[1] * x); glUniform2f(glGetUniformLocation(p, "dy"), matrix[4] * y, matrix[5] * y)
-        glUniform2f(glGetUniformLocation(p, "size"), t.w.toFloat(), t.h.toFloat()); glUniform1f(glGetUniformLocation(p, "alpha"), alpha); glUniform1f(glGetUniformLocation(p, "rich"), rich)
+        glUniform2f(p.dx, matrix[0] * x, matrix[1] * x); glUniform2f(p.dy, matrix[4] * y, matrix[5] * y)
+        glUniform2f(p.size, t.w.toFloat(), t.h.toFloat()); glUniform1f(p.alpha, alpha); glUniform1f(p.rich, rich)
         glEnableVertexAttribArray(0); glBindBuffer(GL_ARRAY_BUFFER, 0); glVertexAttribPointer(0, 2, GL_FLOAT, false, 8, square); glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
     }
     fun check() { val e = glGetError(); if (e != GL_NO_ERROR) throw IOException("Graphics error $e") }

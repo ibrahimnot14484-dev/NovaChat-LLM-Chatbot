@@ -1,5 +1,6 @@
 package app.streamclipper.core
 
+import kotlin.math.abs
 import kotlin.test.*
 
 class WordsTest {
@@ -53,5 +54,29 @@ class WordsTest {
         val j = """{"events":[{"tStartMs":0,"dDurationMs":900,"id":1},{"tStartMs":1000,"dDurationMs":2000,"segs":[{"utf8":"happy"},{"utf8":" new","tOffsetMs":300},{"utf8":" year\u0027s","tOffsetMs":520}]},{"tStartMs":2500,"aAppend":1,"segs":[{"utf8":"\n"}]},{"tStartMs":2600,"segs":[{"utf8":"[Music]"},{"utf8":" yo","tOffsetMs":80}]}]}"""
         val w = YouTubeCaptions.parse(j)
         assertEquals("happy new year's yo", w.text()); assertEquals(1.3, w[1].start, 1e-6); assertEquals(1.3, w[0].end, 1e-6)
+    }
+
+    @Test fun `long speech is read in pieces that are cut where it is quiet`() {
+        // A "word" is a beep whose pitch is its number. One starts every 0.4 s, with a pause of 0.3 s after every ninth.
+        val rate = 1000; val starts = ArrayList<Double>(); var t = 0.3; while (t < 69.5) { starts += t; t += if (starts.size % 9 == 0) 0.7 else 0.4 }
+        val x = FloatArray(70 * rate) { 0.001f }; starts.forEachIndexed { n, s -> for (i in 0 until 300) x[(s * rate).toInt() + i] = 0.2f + n * 0.0001f }
+        val cuts = Pieces.cuts(x, rate); assertEquals(3, cuts.size); for (c in cuts) assertTrue(starts.none { c > it && c < it + 0.3 }, "cut at $c")
+        var longest = 0.0; var loudest = 0f
+        val got = Pieces.read(x, rate) { p -> longest = maxOf(longest, p.size / 1000.0); loudest = maxOf(loudest, p.max())
+            val out = ArrayList<Word>(); var i = 0; while (i < p.size) { if (p[i] > 0.1f) { val a = i; while (i < p.size && p[i] > 0.1f) i++; if (i - a > 250) out += Word("w", a / 1000.0, i / 1000.0) } else i++ }; out }
+        assertEquals(starts.size, got.size); got.zip(starts).forEach { (w, s) -> assertEquals(s, w.start, 0.02) }; assertTrue(longest < 25, "$longest"); assertEquals(0.9f, loudest, 0.001f)
+        // The same word heard on both sides of a cut counts once, even if the times differ a little.
+        var call = 0; val cut = cuts[0]; val twice = Pieces.read(x, rate) { call++; when (call) { 1 -> listOf(Word("Yo!", cut - 0.02, cut + 0.2)); 2 -> listOf(Word("yo", 1.2 + 0.05, 1.5)); else -> emptyList() } }
+        assertEquals(1, twice.size); assertTrue(Pieces.cuts(FloatArray(20 * rate), rate).isEmpty())
+    }
+    @Test fun `a skipped sentence is heard at the second try, and made up words are not added`() {
+        // Ten words from 2 s on, ten from 10 s on that are skipped the first time, and a buzz from 17 to 21 s.
+        val rate = 1000; val x = FloatArray(24 * rate) { i -> when (i / 1000) { in 2..5 -> 0.3f; in 10..13 -> -0.3f; in 17..20 -> if (i % 2 == 0) 0.3f else -0.3f; else -> 0.001f } }; var asked = 0
+        val got = Pieces.read(x, rate) { p ->
+            // Says one word for every 0.4 s of a kind of sound: both parts above zero, both below, or jumping between them.
+            asked++; fun say(name: String, kind: (Float, Float) -> Boolean): List<Word> { val at = (0 until p.size - 1).filter { abs(p[it]) > 0.1 && abs(p[it + 1]) > 0.1 && kind(p[it], p[it + 1]) }; return List(at.size / 390) { Word("$name$it", at[it * 390] / 1000.0, at[it * 390] / 1000.0 + 0.3) } }
+            say("a") { a, b -> a > 0 && b > 0 } + (if (p.size > 20 * rate) emptyList() else say("b") { a, b -> a < 0 && b < 0 } + say("have") { a, b -> a * b < 0 }.take(1))
+        }
+        assertEquals((0..9).map { "a$it" } + (0..9).map { "b$it" }, got.map { it.text }); assertEquals(10.0, got[10].start, 0.01); assertTrue(asked <= 4, "$asked")
     }
 }

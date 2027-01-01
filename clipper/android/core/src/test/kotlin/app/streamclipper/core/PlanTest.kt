@@ -40,6 +40,12 @@ class PlanTest {
         assertNull(Camera.cover(off, side, edit, 1.0))
     }
 
+    @Test fun `the captions stay off the face`() {
+        val edit = Edit(listOf(0.0 to 12.0)); fun high(y: Double, h: Double, every: Int = 1) = (0..60).map { Sample(it / 5.0, if (it % every == 0) listOf(Box(0.42, y, h * 9 / 16, h, 0.9)) else emptyList(), emptyList()) }.let { Camera.captions(it, Camera.plan(it, emptyList(), 0.0, 12.0, 16 / 9.0), edit) }
+        assertEquals(1320.0, high(0.15, 0.3)); assertEquals(600.0, high(0.48, 0.5)); assertEquals(1320.0, high(0.48, 0.5, every = 12))       // rarely in view: not worth moving for
+        assertEquals(1320.0, Camera.captions(emptyList(), Camera.plan(emptyList(), emptyList(), 0.0, 12.0, 16 / 9.0), edit))
+    }
+
     private fun Shot.middle(t: Double) = at(t).layers[0].let { it.sx + it.sw / 2 }
 
     @Test fun `the face stays in the picture and the camera does not jitter`() {

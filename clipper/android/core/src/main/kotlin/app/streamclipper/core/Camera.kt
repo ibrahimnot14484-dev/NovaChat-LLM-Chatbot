@@ -104,6 +104,18 @@ object Camera {
         if (best > 0) at to best * (if (abs(s.t - peak) < 3) 1.25 else 1.0) else null
     }.maxByOrNull { it.second }?.first
 
+    /** Heights for the middle of the captions, best liked first, and how much of the face each must save to be used instead of the first. */
+    private val PLACES = listOf(1320.0 to 0.0, 1410.0 to 0.04, 600.0 to 0.1, 960.0 to 0.14)
+
+    /** How high the captions go. Usually low, but never across someone's eyes for most of the clip if there is room elsewhere. */
+    fun captions(samples: List<Sample>, shot: Shot, edit: Edit): Double {
+        if (shot.split) return shot.seam
+        val inside = samples.filter { edit.out(it.t) != null }; if (inside.isEmpty()) return PLACES[0].first
+        // From the eyebrows to the mouth of the biggest face in view, on the finished picture.
+        val seen = inside.mapNotNull { s -> s.faces.flatMap { f -> shot.at(s.t).layers.filter { f.cx > it.sx && f.cx < it.sx + it.sw }.map { l -> l.dy + (f.y + f.h * 0.2 - l.sy) / l.sh * l.dh to l.dy + (f.y + f.h * 0.95 - l.sy) / l.sh * l.dh } }.maxByOrNull { it.second - it.first } }
+        return PLACES.minByOrNull { (y, price) -> price + seen.sumOf { (a, b) -> max(0.0, min(b, y + 150) - max(a, y - 150)) / (b - a) } / inside.size }!!.first
+    }
+
     // ------------------------------------------------------------ following people
 
     private class Target(val t: Double, val x: Double, val y: Double, val size: Double)
