@@ -1,0 +1,12 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if your toaster* / was ten times bigger*? ~0.3
+One slice of bread* / would weigh / forty kilos*. ~0.3
+It would need / a hundred times / the power*. ~0.25 / There go / the lights*. ~0.4
+And the bread / is ten times thicker*, / so the heat takes / a hundred times* longer / to reach the middle. ~0.3
+Breakfast / is in over / three hours*. ~0.35
+And then... ~0.6 pop*. ~0.45
+There goes / the roof*. ~0.45
+And now / the big question*. ~0.25 / Butter*, / or jam*? ~1.5

@@ -1,0 +1,12 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if your ears* / were on your knees*? ~0.3
+Put on trousers*, / and everything / goes muffled*. ~0.35
+Boring meeting*? ~0.15 / Just cross* / your legs. ~0.35
+Headphones* / get a bit / awkward*. ~0.3
+And to whisper* / a secret, / you'd have to get / down on one knee*. ~0.35
+Which could go / very wrong*. ~0.4
+But for a cricket*, / this is normal*. ~0.25 / Its ears are / on its front legs, / just below / the knee*. ~0.4
+So be honest*. ~0.2 / Would you / wear shorts*? ~1.5

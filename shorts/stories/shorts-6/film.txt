@@ -1,0 +1,28 @@
+# Three Shorts shaped by what gets big views: one everyday thing made absurd, each fix causing the next disaster, a question at the end.
+== giant-bath
+[title] What if your bath* / was ten times <big>bigger*? ~0.3
+[bus] It would be / longer than a <bus>bus*. ~0.3
+[fill] Ten times longer, / wider and deeper / is a <thou>thousand times* / the water. ~0.3
+[tap] So with a normal tap*, / it takes more than / <five>five days* to fill. ~0.35
+[cold] And by then, / it's <cold>freezing*. ~0.35
+[heavy] It weighs / <ton>eighty tonnes*, / so your floor* / says... ~0.15 <crash>goodbye*. ~0.5
+[gran] <hello>Hello* downstairs. ~0.4
+[duck] The good news? ~0.25 / Your rubber duck* / is now <duck>this big*. ~0.35 / Would you / get <in>in*? ~1.4
+== giant-toaster
+[title] What if your toaster* / was ten times <big>bigger*? ~0.3
+[slice] One slice of bread* / would weigh / forty <kilo>kilos*. ~0.3
+[power] It would need / a hundred times / the <power>power*. ~0.25 / There go / the <dark>lights*. ~0.4
+[thick] And the bread / is ten times <thick>thicker*, / so the heat takes / a <hund>hundred times* longer / to reach the middle. ~0.3
+[hours] Breakfast / is in over / <three>three hours*. ~0.35
+[pop] And then... ~0.6 <pop>pop*. ~0.45
+[roof] There goes / the <roof>roof*. ~0.45
+[duck] And now / the big question*. ~0.25 / <butter>Butter*, / or <jam>jam*? ~1.5
+== knee-ears
+[title] What if your ears* / were on your <knee>knees*? ~0.3
+[long] Put on trousers*, / and everything / goes <muf>muffled*. ~0.35
+[cross] Boring meeting*? ~0.15 / Just <cross>cross* / your legs. ~0.35
+[phones] <phones>Headphones* / get a bit / awkward*. ~0.3
+[secret] And to whisper* / a secret, / you'd have to get / down on one <one>knee*. ~0.35
+[yes] Which could go / very <wrong>wrong*. ~0.4
+[cricket] But for a cricket*, / this is <norm>normal*. ~0.25 / Its ears are / on its front legs, / just below / the <below>knee*. ~0.4
+[duck] So be honest*. ~0.2 / Would you / wear <shorts>shorts*? ~1.5
