@@ -33,13 +33,14 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
 import java.util.concurrent.Executors
+import kotlin.math.min
 import org.json.JSONObject
 
 /** Shows the app's page and passes its wishes on to the engine. */
 class MainActivity : Activity() {
     private val worker = Executors.newSingleThreadExecutor(); private val main = Handler(Looper.getMainLooper())
     private lateinit var root: FrameLayout; private lateinit var web: WebView; private var signIn: LinearLayout? = null; private var signInWeb: WebView? = null
-    private var shared: String? = null; private var picked: Uri? = null; private var visible = false; @Volatile private var queued = false
+    private var shared: String? = null; private var picked: Uri? = null; private var visible = false; private var lost = false; private var falls = 0; @Volatile private var queued = false
 
     private val news = { WorkService.refresh(visible); push() }
 
@@ -55,19 +56,21 @@ class MainActivity : Activity() {
         root.addView(web, 0)
     }
 
+    private fun revive() { if (lost && visible && !isDestroyed) { lost = false; show() } }
+
     private fun clear(v: View, w: WindowInsets): WindowInsets {
         if (Build.VERSION.SDK_INT >= 30) { val i = w.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()); v.setPadding(i.left, i.top, i.right, i.bottom); return WindowInsets.CONSUMED }
         @Suppress("DEPRECATION") run { v.setPadding(w.systemWindowInsetLeft, w.systemWindowInsetTop, w.systemWindowInsetRight, w.systemWindowInsetBottom); return w.consumeSystemWindowInsets() }
     }
 
     /** Sends the page the latest state, a few times a second at most. */
-    private fun push() { if (queued) return; queued = true; main.postDelayed({ queued = false; if (!isDestroyed) script("show(${Engine.state()})") }, 180) }
-    private fun script(js: String) = runOnUiThread { if (!isDestroyed) web.evaluateJavascript(js, null) }
+    private fun push() { if (queued) return; queued = true; main.postDelayed({ queued = false; if (visible) script("show(${Engine.state()})") }, 180) }
+    private fun script(js: String) = runOnUiThread { if (!isDestroyed && !lost) web.evaluateJavascript(js, null) }
 
-    override fun onStart() { super.onStart(); visible = true; push() }
+    override fun onStart() { super.onStart(); visible = true; revive(); push() }
     override fun onStop() { visible = false; super.onStop() }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); linkIn(i)?.let { script("link(${JSONObject.quote(it)})") } }
-    override fun onDestroy() { if (Engine.changed === news) Engine.changed = { WorkService.refresh(false) }; worker.shutdownNow(); web.destroy(); super.onDestroy() }
+    override fun onDestroy() { if (Engine.changed === news) Engine.changed = { WorkService.refresh(false) }; worker.shutdownNow(); if (!lost) web.destroy(); super.onDestroy() }
     private fun linkIn(i: Intent?) = if (i?.action != Intent.ACTION_SEND) null else Regex("https?://\\S+").find(i.getStringExtra(Intent.EXTRA_TEXT) ?: "")?.value
     private fun open(i: Intent) { try { startActivity(i) } catch (_: RuntimeException) { /* no app can open it */ } }
 
@@ -93,7 +96,8 @@ class MainActivity : Activity() {
             open(Intent(Intent.ACTION_VIEW, request.url)); return true            // never show other sites next to the bridge
         }
         override fun onPageFinished(view: WebView, url: String) { push(); shared?.let { script("link(${JSONObject.quote(it)})") }; shared = null }
-        override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { root.removeView(web); web.destroy(); show(); return true }      // the engine is not affected
+        /** Android may close the page to save memory, or it may crash. The engine carries on, and the page returns when someone looks. */
+        override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { if (!lost) { lost = true; root.removeView(web); web.destroy(); main.postDelayed(::revive, 500L * min(20, ++falls)) }; return true }
     }
 
     // ------------------------------------------------------------ what the page can ask for

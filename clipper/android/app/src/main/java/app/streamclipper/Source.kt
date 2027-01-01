@@ -161,9 +161,10 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
                 } catch (e: Throwable) { errors.putIfAbsent(0, e) }
             } }.forEach { it.join() }
             errors[0]?.let { throw it }
-            // Each file starts at the time its list says, whatever its own clock shows.
-            val inputs = tracks.indices.flatMap { listOf("-itsoffset", sec(at[it]), "-i", files[it].path) }
-            Tools.ffmpeg(c, inputs + maps(a != null) + listOf("-avoid_negative_ts", "disabled", "-y", "-f", "matroska", out.path), stopped)
+            // Each file starts at the time its list says, whatever its own clock shows. Most of that goes on the output: ffmpeg
+            // takes a big jump at the input for a fault in the stream (Twitch and Kick use that kind) and undoes it.
+            val inputs = tracks.indices.flatMap { listOf("-itsoffset", sec(at[it] - at[0]), "-i", files[it].path) }
+            Tools.ffmpeg(c, inputs + maps(a != null) + listOf("-output_ts_offset", sec(at[0]), "-avoid_negative_ts", "disabled", "-y", "-f", "matroska", out.path), stopped)
         } finally { files.forEach { it.delete() } }
     }
 

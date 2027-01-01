@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Anton;src:url(/fonts/Anton-Regular.ttf)}
-:root{color-scheme:light dark;--bg:light-dark(#fff8f5,#1a100e);--card:light-dark(#fff,#281a17);--ink:light-dark(#21110e,#fff3ee);--dim:light-dark(#6d5650,#c9aaa1);--line:light-dark(#ecd9d2,#48322c);--hot:#ff5a3c;--deep:#21110e;--sun:#ffe14a;--bad:light-dark(#b32418,#ff9b8a)}
+:root{--bg:#fff8f5;--card:#fff;--ink:#21110e;--dim:#6d5650;--line:#ecd9d2;--bad:#b32418;--hot:#ff5a3c;--deep:#21110e;--sun:#ffe14a}
+/* The browser part of an older phone may not know light-dark(). */
+@supports(color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff8f5,#1a100e);--card:light-dark(#fff,#281a17);--ink:light-dark(#21110e,#fff3ee);--dim:light-dark(#6d5650,#c9aaa1);--line:light-dark(#ecd9d2,#48322c);--bad:light-dark(#b32418,#ff9b8a)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 header{background:var(--hot);color:var(--deep);padding:22px 16px 26px;border-radius:0 0 26px 26px}
