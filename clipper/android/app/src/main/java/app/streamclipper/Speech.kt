@@ -46,7 +46,7 @@ class Speech(private val c: Context) {
         // With plenty of room the download is kept until it is unpacked, so that it can carry on after a stop. Otherwise it is unpacked as it arrives.
         // Making the clips takes up to 250 MB more.
         val free = c.filesDir.usableSpace + part.length(); val need = r.bytes * 1.4 + 250e6; val roomy = free > need + r.bytes; if (!roomy) part.delete()
-        if (free < need) throw IOException("The speech reader needs ${"%.1f".format(need / 1e9)} GB of free storage. Free some space${if (r == Reader.BEST && own == null) ", or pick Quick captions" else ""}.")
+        if (free < need) throw IOException("The speech reader needs ${"%.1f".format(need / 1e9)} GB of free storage. Free some space${if (r == Reader.BEST) ", or pick Quick captions" else ""}.")
         // tokens.txt gets its name last, because it is what tells a finished reader.
         if (own != null) { part.delete(); own.use { Pack.bring(it.createInputStream(), it.length, dir, want, stopped, progress) } }
         else Pack.get("$shelf/${r.file}.tar.bz2", r.bytes, r.sha, part.takeIf { roomy }, dir, want, stopped, progress)
