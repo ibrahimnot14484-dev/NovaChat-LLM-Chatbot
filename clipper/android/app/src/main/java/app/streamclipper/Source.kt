@@ -123,7 +123,7 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
                 before += long; tick(before / total)
             }
         } catch (e: IOException) {
-            if (stopped()) throw e
+            if (stopped() || e.message.orEmpty().contains("ENOSPC")) throw e
             Log.w(TAG, "sound in pieces", e); val f = File(work, "listen")          // the slow way, which works for more sites
             Tools.ytdlp(c, link, { addOption("-f", "bestaudio[abr<=70]/bestaudio/worst").addOption("-o", "$f.%(ext)s") }) { tick(it / 100.0) }
             val got = work.listFiles { _, n -> n.startsWith("listen.") && !n.endsWith(".part") }?.firstOrNull() ?: throw e

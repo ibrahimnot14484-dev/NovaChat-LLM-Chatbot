@@ -109,7 +109,7 @@ class MainActivity : Activity() {
                 "pick" -> runOnUiThread { try { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), 1) } catch (_: RuntimeException) { toast("This phone has no file picker.") } }
                 "signIn" -> runOnUiThread(::openSignIn)
                 "signOut" -> runOnUiThread { CookieManager.getInstance().removeAllCookies(null); CookieManager.getInstance().flush(); push() }
-                else -> worker.execute { try { act(what, j) } catch (e: Exception) { android.util.Log.w(TAG, what, e); toast(Tools.explain(e)) } }
+                else -> worker.execute { try { act(what, j) } catch (e: Exception) { android.util.Log.w(TAG, what, e); toast(Tools.explain(this@MainActivity, e)) } }
             }
         }
     }

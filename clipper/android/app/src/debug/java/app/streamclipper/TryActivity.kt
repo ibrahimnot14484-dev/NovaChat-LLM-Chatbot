@@ -16,6 +16,7 @@ class TryActivity : Activity() {
         // A computer that only pretends to be a phone is very slow, so tests there draw small and look for faces less often.
         x.getStringExtra("width")?.let { Engine.widths = it.split(',').map(String::toInt) }; x.getStringExtra("every")?.let { Scan.every = it.toDouble() }; x.getStringExtra("shelf")?.let { Speech.shelf = it }
         thread {
+            x.getStringExtra("channel")?.let { Tools.channel = com.yausername.youtubedl_android.YoutubeDL.UpdateChannel(it); Log.i("TRY", "update ${Tools.update(this, now = true)}"); Log.i("TRY", "version ${runCatching { Tools.ytdlp(this, "x", { addOption("--version") }) }}"); return@thread }
             if (x.hasExtra("edit")) Log.i("TRY", "edit ${Engine.edit(s("edit", ""), JSONObject(s("json", "{}")))}")
             else Engine.start(Request(x.getStringExtra("link"), x.getStringExtra("file")?.let { android.net.Uri.fromFile(File(it)) }, s("count", "1").toInt(), s("length", "20").toDouble(), s("headline", ""), s("captions", "1") == "1", Style.valueOf(s("style", "POP")), true, Speech.Reader.valueOf(s("reader", "SMALL"))))
             WorkService.start(this); while (Engine.working) Thread.sleep(300)

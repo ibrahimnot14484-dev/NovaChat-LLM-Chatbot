@@ -97,7 +97,7 @@ object Engine {
         thread(name = "job") {
             val began = SystemClock.elapsedRealtime()
             try { make(r, began) } catch (e: Throwable) {
-                Log.w(TAG, "job", e); synchronized(this) { if (!stop) error = Tools.explain(e) }
+                Log.w(TAG, "job", e); synchronized(this) { if (!stop) error = Tools.explain(c, e) }
                 // The site may have changed. A newer downloader often fixes it next time.
                 if (!stop && Tools.refusals.any { it.isInstance(e) } && error != "SIGN_IN") thread { Tools.update(c, now = true) }
             } finally { synchronized(this) { items.filter { it.busy && it.clip.version == 0 }.forEach { it.clip.dir.deleteRecursively(); items -= it }; items.forEach { it.busy = false }; busy = false; reading = -1.0; trim() }; work.deleteRecursively(); changed() }
@@ -135,7 +135,7 @@ object Engine {
                 }
                 for ((i, f) in last) try { f.get(); log("Clip ${mine.indexOf(i) + 1}: ${i.clip.took}"); synchronized(this) { i.busy = false; i.step = "" }; changed() } catch (e: ExecutionException) {
                     var x: Throwable = e; while (x is ExecutionException && x.cause != null) x = x.cause!!
-                    if (stop) throw Stopped(); Log.w(TAG, "clip", x); if (first == null) first = x; synchronized(this) { i.busy = false; i.failed = Tools.explain(x).let { if (it == "SIGN_IN") "YouTube refused this part." else it } }; changed()
+                    if (stop) throw Stopped(); Log.w(TAG, "clip", x); if (first == null) first = x; synchronized(this) { i.busy = false; i.failed = Tools.explain(c, x).let { if (it == "SIGN_IN") "YouTube refused this part." else it } }; changed()
                 }
                 if (mine.none { it.clip.ready }) { synchronized(this) { items -= mine.toSet() }; mine.forEach { it.clip.dir.deleteRecursively() }; throw first!! }
                 log("All done in ${clock(began)}")
@@ -147,7 +147,7 @@ object Engine {
         if (r.link == null) return FileSource(c, r.file!!, halt)
         try { return LinkSource(c, r.link, halt, work) } catch (e: YoutubeDLException) {
             // Video sites change, and a newer downloader often knows how to deal with it.
-            if (stop || Tools.explain(e) in listOf("SIGN_IN", Tools.OFFLINE)) throw e
+            if (stop || Tools.explain(c, e) in listOf("SIGN_IN", Tools.OFFLINE)) throw e
             say("Updating the downloader"); if (!Tools.update(c, now = true)) throw e
             say("Looking up the video again"); return LinkSource(c, r.link, halt, work)
         }
@@ -189,7 +189,7 @@ object Engine {
         if (r.captions) try {
             i.say(if (reader.isDone) "Writing captions" else "Waiting for the speech reader", 0.3); reader.get(); i.say("Writing captions", 0.32)
             k.words = Energy.mark(src.names.fix(speech.listen(r.reader, h.mono, { stop }) { i.say("Writing captions", 0.32 + it * 0.1) }).map { it.copy(start = it.start + k.from, end = it.end + k.from) }, h.level, k.from)
-        } catch (e: Exception) { if (stop) throw Stopped(); Log.w(TAG, "captions", e); k.note = "No captions: " + Tools.explain((e as? ExecutionException)?.cause ?: e) }
+        } catch (e: Exception) { if (stop) throw Stopped(); Log.w(TAG, "captions", e); k.note = "No captions: " + Tools.explain(c, (e as? ExecutionException)?.cause ?: e) }
         // The exact loudest moment near the peak, then cuts between sentences.
         val near = h.level.indices.filter { abs(k.from + it * 0.1 - m.peak) < 4 }.maxByOrNull { h.level[it] }; if (near != null) k.peak = k.from + near * 0.1
         val (s, e) = Moments.snap(Moment(m.start, m.end, k.peak, 1.0), Words.phrases(k.words), k.from, k.to); k.start = s; k.end = e
@@ -242,7 +242,7 @@ object Engine {
                 val h = hear(k); var scan = runCatching { Scan.load(k.scan) }.getOrNull()
                 if (scan == null || scan.glances.first().t > k.start + 0.1 || scan.glances.last().t < k.end - 0.1) scan = watch(i) { i.say("Following the action", it * 0.4) }
                 finish(i, h, scan) { i.say("Making the video", 0.4 + it * 0.6) }; k.took = "changed in ${clock(t)}"; k.save()
-            } catch (e: Throwable) { Log.w(TAG, "edit", e); synchronized(this) { i.failed = if (stop) "" else "The change did not work: " + Tools.explain(e); if (old != null) { val at = items.indexOf(i); if (at >= 0) items[at] = Item(old, "", 1.0, i.failed, false) } } }
+            } catch (e: Throwable) { Log.w(TAG, "edit", e); synchronized(this) { i.failed = if (stop) "" else "The change did not work: " + Tools.explain(c, e); if (old != null) { val at = items.indexOf(i); if (at >= 0) items[at] = Item(old, "", 1.0, i.failed, false) } } }
             finally { synchronized(this) { i.busy = false; i.step = "" }; changed() }
         }
         return true
