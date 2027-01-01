@@ -59,7 +59,7 @@ abstract class Source(protected val c: Context, protected val stopped: () -> Boo
     /** Parts nobody listened to get the usual loudness, so they never look like a reaction. */
     protected fun filled(a: FloatArray): FloatArray { val s = a.filter { !it.isNaN() }.sorted(); val mid = if (s.isEmpty()) -60f else s[s.size / 2]; for (i in a.indices) if (a[i].isNaN()) a[i] = mid; return a }
 
-    protected companion object { const val RATE = 8000 }
+    protected companion object { const val RATE = 8000; fun sec(t: Double): String = String.format(java.util.Locale.US, "%.4f", t) }
 }
 
 /** A link to YouTube, Twitch, Kick or any other site yt-dlp knows. */
@@ -67,7 +67,7 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
     private class Track(val j: JSONObject) {
         private fun text(k: String) = j.optString(k, "").takeIf { it != "null" } ?: ""
         val url = text("url"); val protocol = text("protocol"); val box = text("container")
-        val hasPicture = text("vcodec").let { it.isNotEmpty() && it != "none" }; val hasSound = text("acodec").let { it.isNotEmpty() && it != "none" }
+        val hasPicture = text("vcodec") != "none"; val hasSound = text("acodec") != "none"          // some sites do not say: then it may have both
         val avc = text("vcodec").startsWith("avc"); val hdr = text("dynamic_range").let { it.isNotEmpty() && it != "SDR" }
         val side = min(j.optInt("width", 0).let { if (it == 0) 9999 else it }, j.optInt("height", 0).let { if (it == 0) 9999 else it }).let { if (it == 9999) 0 else it }
         val rate = j.optDouble("tbr", 0.0).let { if (it.isNaN()) 0.0 else it }; val sound = j.optDouble("abr", 0.0).let { if (it.isNaN() || it == 0.0) rate else it }
@@ -87,7 +87,7 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
         if (info.optBoolean("is_live")) throw IOException("That stream is still live. Paste the link once it has ended.")
         val all = (info.optJSONArray("formats") ?: JSONArray()).let { a -> (0 until a.length()).map { Track(a.getJSONObject(it)) } }.filter { it.usable }
         // 1080p is all a clip can show. H.264 first, because every phone decodes it quickly.
-        picture = all.filter { it.hasPicture && it.side in 1..1088 }.maxByOrNull { (if (it.hdr) 0.0 else 1e6) + it.side * (if (it.avc) 1.35 else 1.0) * 100 + (if (it.indexed || it.list) 5000 else 0) + it.rate / 1000 }
+        picture = all.filter { it.hasPicture && it.side <= 1088 }.maxByOrNull { (if (it.hdr) 0.0 else 1e6) + it.side * (if (it.avc) 1.35 else 1.0) * 100 + (if (it.indexed || it.list) 5000 else 0) + it.rate / 1000 }
         val voices = all.filter { it.hasSound && !it.hasPicture && !it.squashed }.let { v -> val top = v.maxOfOrNull { it.language }; v.filter { it.language == top } }
         fun direct(t: Track) = if (t.indexed || t.list) 1000.0 else 0.0
         sound = if (picture?.hasSound == true) picture else voices.maxByOrNull { direct(it) + if (it.sound <= 170) it.sound else 0.0 }
@@ -141,13 +141,13 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
         Tools.ytdlp(c, link, { addOption("-f", "bv*[height<=1080][vcodec^=avc]+ba[ext=m4a]/b[height<=1080][vcodec^=avc]/bv*[height<=1080]+ba/b").addOption("--merge-output-format", "mkv")
             .addOption("--download-sections", String.format(java.util.Locale.US, "*%.1f-%.1f", start, end)).addOption("-o", "$part.%(ext)s") }) { tick(it / 100.0) }
         val got = work.listFiles { _, n -> n.startsWith(part.name) && !n.endsWith(".part") && !n.endsWith(".ytdl") }?.firstOrNull() ?: throw IOException("The download did not finish.")
-        try { Tools.ffmpeg(c, listOf("-i", got.path, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", "-output_ts_offset", "$start", "-y", "-f", "matroska", out.path), stopped) } finally { got.delete() }
+        try { Tools.ffmpeg(c, listOf("-i", got.path, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", "-output_ts_offset", sec(start), "-y", "-f", "matroska", out.path), stopped) } finally { got.delete() }
     }
 
     private fun maps(two: Boolean) = listOf("-map", "0:v:0", "-map", if (two) "1:a:0" else "0:a:0?", "-c", "copy")
     private fun byUrl(t: Track, start: Double, end: Double): List<String> {
         if (t.list) throw IOException("not for playlists")
-        return listOf("-headers", t.headers.entries.joinToString("") { "${it.key}: ${it.value}\r\n" }, "-ss", "$start", "-t", "${end - start}", "-i", t.url)
+        return listOf("-headers", t.headers.entries.joinToString("") { "${it.key}: ${it.value}\r\n" }, "-ss", sec(start), "-t", sec(end - start), "-i", t.url)
     }
 
     private fun direct(v: Track, a: Track?, start: Double, end: Double, out: File, tick: (Double) -> Unit) {
@@ -162,7 +162,7 @@ class LinkSource(c: Context, private val link: String, stopped: () -> Boolean, p
             } }.forEach { it.join() }
             errors[0]?.let { throw it }
             // Each file starts at the time its list says, whatever its own clock shows.
-            val inputs = tracks.indices.flatMap { listOf("-itsoffset", "${at[it]}", "-i", files[it].path) }
+            val inputs = tracks.indices.flatMap { listOf("-itsoffset", sec(at[it]), "-i", files[it].path) }
             Tools.ffmpeg(c, inputs + maps(a != null) + listOf("-avoid_negative_ts", "disabled", "-y", "-f", "matroska", out.path), stopped)
         } finally { files.forEach { it.delete() } }
     }
@@ -206,6 +206,6 @@ class FileSource(c: Context, uri: Uri, stopped: () -> Boolean) : Source(c, stopp
         val out = FloatArray((duration / Moments.HOP).toInt() + 1) { Float.NaN }; listen(listOf("-i", url), 0.0, out) { tick(it / out.size.toDouble()) }; return filled(out)
     }
     override fun section(start: Double, end: Double, out: File, tick: (Double) -> Unit) =
-        Tools.ffmpeg(c, listOf("-noautorotate", "-ss", "$start", "-t", "${end - start}", "-i", url, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", "-output_ts_offset", "$start", "-avoid_negative_ts", "disabled", "-y", "-f", "matroska", out.path), stopped)
+        Tools.ffmpeg(c, listOf("-noautorotate", "-ss", sec(start), "-t", sec(end - start), "-i", url, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy", "-output_ts_offset", sec(start), "-avoid_negative_ts", "disabled", "-y", "-f", "matroska", out.path), stopped)
     override fun close() { runCatching { server.close() }; runCatching { fd.close() } }
 }

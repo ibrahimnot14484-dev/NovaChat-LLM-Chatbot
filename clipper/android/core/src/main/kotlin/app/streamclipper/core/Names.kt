@@ -1,5 +1,6 @@
 package app.streamclipper.core
 
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -9,23 +10,30 @@ import kotlin.math.min
  */
 class Names private constructor(private val entries: List<Entry>) {
     private class Entry(val words: List<String>, val own: Boolean) {
-        val plain = words.map(::letters)
-        val sounds = words.map(::sound)
-        val all = sounds.flatten()
+        val plain = words.map(::letters); val whole = plain.joinToString("")
+        val sounds = words.map(::sound); val all = sounds.joinToString("")
+        /** Parts that are telling enough to recognise a name by. */
+        val telling = BooleanArray(words.size) { plain[it].length >= 4 && plain[it] !in COMMON }
+    }
+
+    /** What was heard, worked out once per word. */
+    private class Heard(val words: List<Word>) {
+        val plain = words.map { letters(it.text) }; val sounds = words.map { sound(it.text) }; val common = BooleanArray(words.size) { plain[it] in COMMON }
+        /** A name is said in one go: no sentence end or long pause inside it. */
+        val ends = BooleanArray(words.size) { it == words.lastIndex || words[it].text.last() in ".!?" || words[it + 1].start - words[it].end > 0.6 }
     }
 
     fun fix(words: List<Word>): List<Word> {
         if (words.isEmpty() || entries.isEmpty()) return words
-        val sounds = words.map { sound(it.text) }; val plain = words.map { letters(it.text) }
+        val h = Heard(words)
         class Hit(val from: Int, val to: Int, val entry: Entry, val score: Double)
         val hits = ArrayList<Hit>()
         for (e in entries) {
             val n = e.words.size
             for (size in max(1, n - 1)..n + 2) for (a in 0..words.size - size) {
-                val b = a + size
-                // A name is said in one go: no sentence end or long pause inside it.
-                if ((a until b - 1).any { words[it].text.last() in ".!?" || words[it + 1].start - words[it].end > 0.6 }) continue
-                val score = score(e, plain, sounds, a, b)
+                val b = a + size; var i = a; while (i < b - 1 && !h.ends[i]) i++
+                if (i < b - 1) continue
+                val score = score(e, h, a, b)
                 if (score > 0) hits += Hit(a, b, e, score + (if (e.own) 0.05 else 0.0) + 0.3 * (n - 1) + 0.001 * size)      // longer names are safer
             }
         }
@@ -42,34 +50,36 @@ class Names private constructor(private val entries: List<Entry>) {
     }
 
     /** 0 when this stretch is not the name; otherwise how sure. Names already right score highest, which protects them. */
-    private fun score(e: Entry, plain: List<String>, sounds: List<List<Char>>, a: Int, b: Int): Double {
+    private fun score(e: Entry, h: Heard, a: Int, b: Int): Double {
         val size = b - a; val n = e.words.size
-        if ((a until b).joinToString("") { plain[it] } == e.plain.joinToString("")) return 2.0
+        if (same(h, a, b, e.whole)) return 2.0
         if (n >= 2 && size == n) {
             // One part is clearly right ("Khalifa"), so the other only has to sound roughly alike.
-            val each = (0 until n).map { like(sounds[a + it], e.sounds[it]) }
-            val sure = (0 until n).filter { each[it] >= 0.88 && e.plain[it].length >= 4 && e.plain[it] !in COMMON && (plain[a + it] !in COMMON) }
-            if (sure.isNotEmpty() && (0 until n).all { it in sure || (sameStart(sounds[a + it], e.sounds[it]) && each[it] >= 0.3 && plain[a + it].length > 1 && plain[a + it] !in TINY) })
-                return 0.6 + 0.4 * each.average()
-        }
-        if (n >= 2 && size == n + 1) {            // "Bar rules Khalifa", "Burj Kali fa"
-            for (k in 0 until n) {
-                val joined = ArrayList<List<Char>>(); var at = a
-                for (j in 0 until n) { joined += if (j == k) sounds[at] + sounds[at + 1] else sounds[at]; at += if (j == k) 2 else 1 }
-                val each = (0 until n).map { like(joined[it], e.sounds[it]) }
-                val sure = (0 until n).filter { it != k && each[it] >= 0.95 && e.plain[it].length >= 5 && e.plain[it] !in COMMON }
-                val first = a + k
-                if (sure.isNotEmpty() && each[k] >= 0.5 && plain[first] !in TINY && (0 until n).all { it in sure || (sameStart(joined[it], e.sounds[it]) && each[it] >= 0.3) })
-                    return 0.55 + 0.4 * each.average()
+            val sure = BooleanArray(n) { e.telling[it] && !h.common[a + it] && like(h.sounds[a + it], e.sounds[it], 0.88) >= 0.88 }
+            if (sure.any { it }) {
+                val each = DoubleArray(n) { like(h.sounds[a + it], e.sounds[it]) }
+                if ((0 until n).all { sure[it] || (sameStart(h.sounds[a + it], e.sounds[it]) && each[it] >= 0.3 && h.plain[a + it].length > 1 && h.plain[a + it] !in TINY) }) return 0.6 + 0.4 * each.average()
             }
         }
+        if (n >= 2 && size == n + 1) for (k in 0 until n) {            // "Bar rules Khalifa", "Burj Kali fa"
+            fun part(j: Int) = when { j < k -> h.sounds[a + j]; j == k -> h.sounds[a + k] + h.sounds[a + k + 1]; else -> h.sounds[a + j + 1] }
+            val sure = BooleanArray(n) { it != k && e.telling[it] && e.plain[it].length >= 5 && like(part(it), e.sounds[it], 0.95) >= 0.95 }
+            if (sure.none { it } || h.plain[a + k] in TINY) continue
+            val each = DoubleArray(n) { like(part(it), e.sounds[it]) }
+            if (each[k] >= 0.5 && (0 until n).all { sure[it] || (sameStart(part(it), e.sounds[it]) && each[it] >= 0.3) }) return 0.55 + 0.4 * each.average()
+        }
         // No part is certain: the whole thing has to sound right, and must not already be ordinary words.
-        if (e.all.size < 5) return 0.0
-        val heard = (a until b).flatMap { sounds[it] }
-        val s = like(heard, e.all)
-        val ordinary = (a until b).count { plain[it] in COMMON && plain[it] !in e.plain }
-        val need = (if (e.own) 0.86 else if (n == 1) 0.96 else 0.93) + (if (ordinary > 0) 0.1 else 0.0) + (if (size != n) 0.02 else 0.0)
-        return if (s >= min(need, 0.985) && sameStart(heard, e.all)) s else 0.0
+        if (e.all.length < 5) return 0.0
+        var first = a; while (first < b - 1 && h.sounds[first].isEmpty()) first++
+        if (!sameStart(h.sounds[first], e.all)) return 0.0
+        val ordinary = (a until b).any { h.common[it] && h.plain[it] !in e.plain }
+        val need = min(0.985, (if (e.own) 0.86 else if (n == 1) 0.96 else 0.93) + (if (ordinary) 0.1 else 0.0) + (if (size != n) 0.02 else 0.0))
+        val s = like(if (size == 1) h.sounds[a] else buildString { for (i in a until b) append(h.sounds[i]) }, e.all, need)
+        return if (s >= need) s else 0.0
+    }
+
+    private fun same(h: Heard, a: Int, b: Int, whole: String): Boolean {
+        var at = 0; for (i in a until b) { if (!whole.startsWith(h.plain[i], at)) return false; at += h.plain[i].length }; return at == whole.length
     }
 
     private fun write(heard: List<Word>, e: Entry): List<Word> {
@@ -112,13 +122,17 @@ class Names private constructor(private val entries: List<Entry>) {
         private val FAMOUS: List<List<String>> by lazy { lines("famous.txt").flatMap { it.split(',') }.map { it.trim().split(' ') }.filter { w -> w[0].isNotEmpty() && w.any { letters(it) !in COMMON } } }
         private val TINY = setOf("a", "an", "the", "i", "is", "it", "to", "of", "in", "on", "at", "and", "or", "my", "we", "he", "she", "you", "so", "no", "yo", "oh", "not", "was", "are", "am", "be", "by", "for", "with", "this", "that", "but", "just", "like", "like", "if", "do", "me", "us", "its", "his", "her")
 
-        fun letters(s: String) = java.text.Normalizer.normalize(s.lowercase().replace(Regex("['’]s\\b"), ""), java.text.Normalizer.Form.NFD).filter { it in 'a'..'z' || it in '0'..'9' }
+        private val OWNER = Regex("['’]s\\b")
+        fun letters(s: String): String {
+            val low = s.lowercase().let { if ('\'' in it || '’' in it) it.replace(OWNER, "") else it }
+            return (if (low.all { it < '\u0080' }) low else java.text.Normalizer.normalize(low, java.text.Normalizer.Form.NFD)).filter { it in 'a'..'z' || it in '0'..'9' }
+        }
 
         private val PAIRS = listOf("tch" to "C", "sch" to "S", "sh" to "S", "ch" to "C", "th" to "T", "ph" to "f", "kh" to "k", "gh" to "g", "ck" to "k", "qu" to "kw", "wh" to "w", "zh" to "J", "dge" to "J", "dg" to "J", "x" to "ks")
 
         /** A rough spelling of how a word sounds. Lower-case vowels are vowels; everything else is a consonant. */
-        fun sound(word: String): List<Char> {
-            val s = letters(word); val out = ArrayList<Char>(); var i = 0
+        fun sound(word: String): String {
+            val s = letters(word); val out = StringBuilder(); var i = 0
             while (i < s.length) {
                 val pair = PAIRS.firstOrNull { s.startsWith(it.first, i) }
                 val add: String
@@ -136,9 +150,9 @@ class Names private constructor(private val entries: List<Entry>) {
                     }
                     i++
                 }
-                for (ch in add) if (out.lastOrNull() != ch && !(ch in VOWELS && out.lastOrNull()?.let { it in VOWELS } == true)) out += ch
+                for (ch in add) if (out.lastOrNull() != ch && !(ch in VOWELS && out.lastOrNull()?.let { it in VOWELS } == true)) out.append(ch)
             }
-            return out
+            return out.toString()
         }
 
         private const val VOWELS = "aeiou"
@@ -152,18 +166,27 @@ class Names private constructor(private val entries: List<Entry>) {
             else -> 1.0
         }
 
-        /** 1 for the same sound, 0 for nothing in common. */
-        fun like(a: List<Char>, b: List<Char>): Double {
+        private val SWAP by lazy { Array(128) { a -> DoubleArray(128) { b -> swap(a.toChar(), b.toChar()) } } }
+        private val WEIGHT = DoubleArray(128) { weight(it.toChar()) }
+        private fun heft(s: String): Double { var w = 0.0; for (c in s) w += WEIGHT[c.code]; return w }
+
+        /** 1 for the same sound, 0 for nothing in common. May stop early and say 0 when it cannot reach [least]. */
+        fun like(a: String, b: String, least: Double = 0.0): Double {
             if (a.isEmpty() || b.isEmpty()) return 0.0
-            val d = Array(a.size + 1) { DoubleArray(b.size + 1) }
-            for (i in 1..a.size) d[i][0] = d[i - 1][0] + weight(a[i - 1])
-            for (j in 1..b.size) d[0][j] = d[0][j - 1] + weight(b[j - 1])
-            for (i in 1..a.size) for (j in 1..b.size)
-                d[i][j] = min(d[i - 1][j - 1] + swap(a[i - 1], b[j - 1]), min(d[i - 1][j] + weight(a[i - 1]) * 0.85, d[i][j - 1] + weight(b[j - 1]) * 0.85))
-            return max(0.0, 1 - d[a.size][b.size] / max(a.sumOf(::weight), b.sumOf(::weight)))
+            val x = heft(a); val y = heft(b); val most = max(x, y); val room = (1 - least) * most + 1e-9
+            if (least > 0 && 0.85 * abs(x - y) > room) return 0.0
+            var up = DoubleArray(b.length + 1); var row = DoubleArray(b.length + 1)
+            for (j in 1..b.length) up[j] = up[j - 1] + WEIGHT[b[j - 1].code]
+            for (i in 1..a.length) {
+                val c = a[i - 1].code; val w = WEIGHT[c]; val costs = SWAP[c]; row[0] = up[0] + w; var low = row[0]
+                for (j in 1..b.length) { val d = b[j - 1].code; val v = min(up[j - 1] + costs[d], min(up[j] + w * 0.85, row[j - 1] + WEIGHT[d] * 0.85)); row[j] = v; if (v < low) low = v }
+                if (least > 0 && low > room) return 0.0
+                val t = up; up = row; row = t
+            }
+            return max(0.0, 1 - up[b.length] / most)
         }
 
-        private fun sameStart(a: List<Char>, b: List<Char>): Boolean {
+        private fun sameStart(a: String, b: String): Boolean {
             val x = a.firstOrNull() ?: return false; val y = b.firstOrNull() ?: return false
             return x == y || (x in VOWELS && y in VOWELS) || KIN.any { x in it && y in it && x !in "lrwvyJ" }
         }

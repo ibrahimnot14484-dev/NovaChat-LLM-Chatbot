@@ -92,6 +92,8 @@ object Engine {
         return true
     }
 
+    /** To the millisecond, so it is never written like 1.0E-4, which ffmpeg cannot read. */
+    private fun exact(t: Double) = Math.round(t * 1000) / 1000.0
     private fun clock(from: Long) = "%.0f s".format((SystemClock.elapsedRealtime() - from) / 1000.0)
     @Synchronized private fun log(text: String) { details += (if (details.isEmpty()) "" else "\n") + text; Log.i(TAG, text) }
 
@@ -106,7 +108,7 @@ object Engine {
                 log("Looked up in ${clock(t)}"); t = SystemClock.elapsedRealtime(); say("Finding the best moments"); val found = choose(src, r.count, r.length) { say("", it) }; log("Moments found in ${clock(t)}")
                 if (stop) throw Stopped()
                 val mine = found.mapIndexed { n, m -> Item(Clip(File(root, "$job-${n + 1}")).apply { title = src.title; headline = r.headline; captions = r.captions; style = r.style; tighten = r.tighten; rotation = src.rotation
-                    from = max(0.0, m.start - PAD); to = min(src.duration, m.end + PAD); start = m.start; end = m.end; peak = m.peak; dir.mkdirs() }) }
+                    from = exact(max(0.0, m.start - PAD)); to = exact(min(src.duration, m.end + PAD)); start = m.start; end = m.end; peak = m.peak; dir.mkdirs() }) }
                 synchronized(this) { items.addAll(0, mine); step = "Making clips"; share = -1.0 }; changed()
                 var first: Throwable? = null
                 // Four lanes: while one clip is drawn, the next is watched, the one after is listened to, and another downloads.

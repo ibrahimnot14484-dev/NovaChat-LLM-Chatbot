@@ -41,10 +41,12 @@ class MainActivity : Activity() {
     private lateinit var root: FrameLayout; private lateinit var web: WebView; private var signIn: LinearLayout? = null; private var signInWeb: WebView? = null
     private var shared: String? = null; private var picked: Uri? = null; private var visible = false; @Volatile private var queued = false
 
+    private val news = { WorkService.refresh(visible); push() }
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state); Engine.open(this); shared = linkIn(intent)
         root = FrameLayout(this).apply { setBackgroundColor(getColor(R.color.coral)); setOnApplyWindowInsetsListener(::clear) }; setContentView(root); show()
-        Engine.changed = { WorkService.refresh(visible); push() }
+        Engine.changed = news
     }
 
     @SuppressLint("SetJavaScriptEnabled") private fun show() {
@@ -65,7 +67,7 @@ class MainActivity : Activity() {
     override fun onStart() { super.onStart(); visible = true; push() }
     override fun onStop() { visible = false; super.onStop() }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); linkIn(i)?.let { script("link(${JSONObject.quote(it)})") } }
-    override fun onDestroy() { Engine.changed = { WorkService.refresh(false) }; worker.shutdownNow(); web.destroy(); super.onDestroy() }
+    override fun onDestroy() { if (Engine.changed === news) Engine.changed = { WorkService.refresh(false) }; worker.shutdownNow(); web.destroy(); super.onDestroy() }
     private fun linkIn(i: Intent?) = if (i?.action != Intent.ACTION_SEND) null else Regex("https?://\\S+").find(i.getStringExtra(Intent.EXTRA_TEXT) ?: "")?.value
     private fun open(i: Intent) { try { startActivity(i) } catch (_: RuntimeException) { /* no app can open it */ } }
 

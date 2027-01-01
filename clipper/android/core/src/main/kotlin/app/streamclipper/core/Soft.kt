@@ -72,10 +72,10 @@ object Soft {
         fun time(t: Double): String { val c = (max(0.0, t) * 100).roundToInt(); return String.format(Locale.US, "%d:%02d:%02d.%02d", c / 360000, c / 6000 % 60, c / 100 % 60, c % 100) }
         fun clean(s: String) = s.replace("\\", "").replace("{", "(").replace("}", ")")
         val s = StringBuilder("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
-        s.append("Style: Word,Anton,190,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1\nStyle: Head,Anton,96,&H00111111,&H00111111,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,14,0,5,60,60,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+        s.append("Style: Word,Anton,214,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1\nStyle: Head,Anton,96,&H00111111,&H00111111,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,14,0,5,60,60,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         for (b in p.bursts) for ((i, w) in b.words.withIndex()) {
             val to = b.words.getOrNull(i + 1)?.start ?: b.end; if (to <= w.start) continue
-            val chars = b.words.sumOf { Words.shown(it.text).length + 1 }; val scale = if (chars > 14) 14 * 100 / chars else 100
+            val chars = b.words.sumOf { Words.shown(it.text).length + 1 }; val scale = if (chars > 16) 16 * 100 / chars else 100
             val line = b.words.mapIndexed { j, x -> val word = clean(Words.shown(x.text).uppercase()); if (j == i && p.style != Style.CLEAN) "{\\c${if (x.loud) "&H3C5AFF&" else "&H00E6FF&"}}$word{\\c&HFFFFFF&}" else word }.joinToString(" ")
             val pop = if (i == 0) "\\fscx${scale * 82 / 100}\\fscy${scale * 82 / 100}\\t(0,90,\\fscx${scale * 106 / 100}\\fscy${scale * 106 / 100})\\t(90,150,\\fscx$scale\\fscy$scale)" else "\\fscx$scale\\fscy$scale"
             s.append("Dialogue: 1,${time(if (i == 0) b.start else w.start)},${time(to)},Word,,0,0,0,,{\\pos(540,${p.captionY.roundToInt()})$pop}$line\n")
