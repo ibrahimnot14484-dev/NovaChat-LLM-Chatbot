@@ -105,7 +105,8 @@ class LinkSource:
             y.extract_info(self.url)
 
     def audio(self, tmp):
-        self._download(format="bestaudio/worst", outtmpl=str(Path(tmp) / "audio.%(ext)s"))
+        # Only loudness is measured, so a small track will do (12 hours is about 250 MB).
+        self._download(format="bestaudio[abr<=70]/bestaudio/worst", outtmpl=str(Path(tmp) / "audio.%(ext)s"))
         path = next(Path(tmp).glob("audio.*"))
         self.duration = self.duration or probe(path)[0]     # some sites do not report it
         return path
