@@ -45,7 +45,8 @@ object Soft {
             g.append("[$last][o$name]overlay=x=${(first.dx * k).roundToInt()}:y=${(first.dy * k).roundToInt()}$on[m$name];"); last = "m$name"
         }
         g.append("[$last]eq=contrast=1.05:saturation=1.1,ass=filename='${esc(ass)}':fontsdir='${esc(fonts)}'[v]")
-        return listOf("-y", "-hide_banner", "-noautorotate", "-ss", f(max(0.0, p.edit.start - 3)), "-copyts", "-i", input, "-i", sound, "-filter_complex", g.toString(), "-map", "[v]", "-map", "1:a",
+        // No jump ahead with -ss: it counts from the start of the file, and the file is a piece whose clock started hours ago.
+        return listOf("-y", "-hide_banner", "-noautorotate", "-copyts", "-i", input, "-i", sound, "-filter_complex", g.toString(), "-map", "[v]", "-map", "1:a",
             "-t", f(p.edit.length), "-c:v", "libx264", "-preset", "superfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", output)
     }
 

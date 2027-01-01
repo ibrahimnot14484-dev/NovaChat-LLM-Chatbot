@@ -66,8 +66,16 @@ object Engine {
         return JSONObject().put("busy", busy).put("step", step).put("share", share).put("error", if (error == "SIGN_IN") "" else error).put("signIn", error == "SIGN_IN").put("signedIn", Tools.signedIn()).put("details", details).put("reading", reading).put("clips", a)
             .put("readers", JSONObject().put("best", speech.has(Speech.Reader.BEST)).put("small", speech.has(Speech.Reader.SMALL)).put("suggested", speech.suggested().name).put("tooBig", speech.tooBig))
     }
-    /** One line for the notification. */
-    @Synchronized fun summary(): Pair<String, Int> { val mine = items.filter { it.busy }; return if (!busy && mine.isEmpty()) "" to 100 else (if (items.any { it.busy && it.step != "Waiting" }) "${items.count { !it.busy && it.clip.ready && it.clip.id.startsWith(job) }} of ${items.count { it.clip.id.startsWith(job) }} clips ready" else step) to (total() * 100).toInt() }
+    /** One line for the notification, and how far along it all is, 0 to 100. */
+    @Synchronized fun summary(): Pair<String, Int> {
+        val now = items.filter { it.busy }; val mine = items.filter { it.clip.id.startsWith(job) }
+        return when {
+            busy && now.any { it.step != "Waiting" } -> "${mine.count { !it.busy && it.clip.ready }} of ${mine.size} clips ready" to (total() * 100).toInt()
+            busy -> step to (total() * 100).toInt()
+            now.isNotEmpty() -> "Making your changes" to (now.sumOf { it.share } / now.size * 100).toInt()
+            else -> "" to 100
+        }
+    }
     private var job = "-"
     private fun total(): Double { val n = items.filter { it.clip.id.startsWith(job) }; return if (n.isEmpty()) share * 0.2 else 0.2 + 0.8 * n.sumOf { if (it.busy) it.share else 1.0 } / n.size }
     private fun say(text: String, part: Double = -1.0) { synchronized(this) { if (text.isNotEmpty()) step = text; share = part }; changed() }
