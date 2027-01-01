@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stream clipper</title>
+<meta name="claude:search" content="A video clipping tool that turns a long stream recording into short vertical clips with captions. A person drops in a video file, and the page finds the loudest reactions, puts the webcam above the gameplay, writes word-by-word captions and offers each clip to download. Coral header with a phone-shaped sample clip. Also known as a shorts maker, highlight finder or auto clipper.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#21110e,#fff3ee);--dim:light-dark(#6d5650,#c9aaa1);--line:light-dark(#d9c6c0,#573d36);--field:light-dark(#fff,#2b1b18);--hot:#ff5a3c;--deep:#21110e;--sun:#ffe14a;--bad:light-dark(#b3200a,#ff9d8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+header{background:var(--hot);color:var(--deep)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,24vw,250px);gap:clamp(20px,5vw,72px);align-items:center}
+h1{font:400 clamp(36px,6vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 10px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}p{margin:0;max-width:66ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}.wide{grid-column:1/-1}
+input,select,textarea,button{font:inherit;font-weight:400;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%}
+header input,header select{background:#fff;color:var(--deep);border-color:transparent;color-scheme:light}
+button{font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+.main{background:var(--deep);color:#fff;border:0}.go{background:var(--hot);color:var(--deep);border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.clips :focus-visible,main :focus-visible{outline-color:var(--hot)}
+#drop{border:3px dashed var(--deep);border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+#drop.over{background:var(--sun)}#drop:focus-within{outline:3px solid var(--deep);outline-offset:3px}
+#drop small{display:block;font-weight:400;font-size:14px}#file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;min-height:0;accent-color:var(--deep)}
+.phone{width:100%;display:block;border-radius:18px;box-shadow:0 0 0 7px var(--deep)}
+#state{display:grid;gap:10px}progress{width:100%;height:12px;accent-color:var(--hot)}.bad{color:var(--bad)}
+.clips{display:grid;gap:36px;margin-top:28px}
+.clip{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start}
+.clip video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+.edit{display:grid;gap:14px}.edit p{color:var(--dim)}textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{color:var(--dim);font-size:15px}[hidden]{display:none!important}
+@media(max-width:600px){header .in{grid-template-columns:1fr}.phone{max-width:170px;margin:auto}.clip{grid-template-columns:1fr}.clip video{max-width:300px;margin:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div>
+    <h1>Turn a stream into clips</h1>
+    <p>Choose a recording. The page finds the big reactions and makes vertical clips with captions. Your video stays on this device.</p>
+    <form id="form">
+      <label id="drop" class="wide"><span id="name">Choose a video or drop it here</span><small>MP4, MOV, WebM, MKV or TS</small>
+        <input id="file" type="file" accept="video/*,.mkv,.ts"></label>
+      <label>Number of clips<input id="count" type="number" min="1" max="10" value="3"></label>
+      <label>Length<select id="length"><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label>
+      <label class="wide">Headline (optional)<input id="headline" maxlength="80" placeholder="He really said this live"></label>
+      <label class="check wide"><input id="captions" type="checkbox" checked>Add English captions</label>
+      <button class="main wide" id="make" disabled>Make clips</button>
+    </form>
+  </div>
+  <svg class="phone" viewBox="0 0 270 480" role="img" aria-label="Sample clip: streamer's webcam on top, gameplay below, caption between them">
+    <rect width="270" height="192" fill="#7fc8d8"/><rect width="270" height="192" x="176" fill="#5aaabd"/>
+    <path d="M52 192c4-46 36-62 83-62s79 16 83 62z" fill="#21110e"/><path d="M116 108h38v34c-10 12-28 12-38 0z" fill="#c98259"/>
+    <ellipse cx="135" cy="82" rx="39" ry="46" fill="#e8a479"/><path d="M95 82c-6-52 22-62 44-60 30 0 42 24 35 60-4-22-12-30-22-32-20 6-46 2-57 32z" fill="#4a241a"/>
+    <path d="M88 84a47 52 0 0 1 94 0" fill="none" stroke="#21110e" stroke-width="8"/><rect x="82" y="72" width="15" height="32" rx="7" fill="#21110e"/><rect x="173" y="72" width="15" height="32" rx="7" fill="#21110e"/>
+    <circle cx="121" cy="82" r="5" fill="#21110e"/><circle cx="150" cy="82" r="5" fill="#21110e"/><ellipse cx="136" cy="107" rx="12" ry="11" fill="#7a1f14"/>
+    <rect y="192" width="270" height="288" fill="#ffb35c"/><circle cx="196" cy="262" r="36" fill="#ffe14a"/>
+    <path d="M0 350l64-66 52 48 62-58 92 84v122H0z" fill="#d9653f"/><path d="M0 408l90-44 84 36 96-34v114H0z" fill="#8c2f27"/><path d="M0 440h270v40H0z" fill="#21110e"/>
+    <path d="M70 440l10-34h24l10 34z" fill="#7fc8d8"/><circle cx="92" cy="396" r="12" fill="#fff3ee"/><path d="M204 440v-46h30v46z" fill="#ffe14a"/>
+    <g font-family="Anton,Impact,sans-serif" font-size="32" text-anchor="middle" stroke="#000" stroke-width="7" stroke-linejoin="round" paint-order="stroke"><text x="135" y="204" fill="#fff"><tspan fill="#ffe14a">NO WAY</tspan> HE DID</text></g>
+  </svg>
+</div></header>
+<main class="band"><div class="in">
+  <div id="state" role="status"><h2 id="step">Ready for a video</h2><p id="detail" class="note">Longer videos take longer. Keep this tab open while it works.</p><progress id="bar" max="1" value="0" hidden></progress></div>
+  <div class="clips" id="clips"></div>
+  <p class="note" style="margin-top:32px">It picks moments by sound, so make a few extra and keep the best. Only post clips you have permission to use.</p>
+</div></main>
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
