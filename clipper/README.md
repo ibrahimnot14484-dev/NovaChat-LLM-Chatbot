@@ -3,17 +3,18 @@
 Paste a link to a stream, VOD or video and get vertical (1080x1920) clips with
 word-by-word captions, ready for Shorts, TikTok or Reels.
 
-There are two versions:
+There are three versions:
 
 - **Website** (`web/`): nothing to install, runs in the browser, takes a video file.
   `node build-lib.mjs` in that folder fetches its libraries and models into `web/lib/`;
   the folder can then be served by any static host. Tests: `node --test`.
+- **Link version** (`clipper.ipynb`): nothing to install, runs on Google Colab, takes a link.
+  It is pinned to one commit in its `VERSION` line, so update that after changing the code.
 - **Local app** (this folder): takes a link. The rest of this page is about it.
 
 ## Install
 
-You need Python 3.10+, [ffmpeg](https://ffmpeg.org/download.html), and
-[Node.js 22+](https://nodejs.org) or Deno (yt-dlp uses it for YouTube).
+You need Python 3.10+ and [ffmpeg](https://ffmpeg.org/download.html).
 
 ```bash
 cd clipper
