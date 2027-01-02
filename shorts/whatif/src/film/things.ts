@@ -3,8 +3,8 @@ import { ITEMS, label } from "../puppet/items";
 import { Pen, alpha, blob, circle, mix, oval, poly, rad, smooth } from "../puppet/pen";
 import type { P2 } from "../puppet/types";
 const rr = (x: number, y: number, w: number, h: number, r: number) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
-/** one body of one colour: light side, base, dark side, ink */
-export const ob = (P: Pen, p: Path2D, c: string, x0: number, x1: number, more?: () => void, w = 1) => { P.fill(p, P.lin([x0, 0], [x1, 0], [[0, mix(c, "#FFFFFF", 0.38)], [0.35, c], [0.68, c], [1, mix(c, P.ink, 0.36)]])); if (more) P.clip(p, more); P.line(p, P.ink, P.w * w); };
+/** one body of one colour, painted: light from the upper left, a soft shade along the far edge, a thin light along the near edge, then ink */
+export const ob = (P: Pen, p: Path2D, c: string, x0: number, x1: number, more?: () => void, w = 1) => { const d = Math.min(0.5, Math.abs(x1 - x0)), dk = mix(mix(c, "#7A1E4A", 0.35), P.ink, 0.25); P.fill(p, P.lin([x0, d * 0.25], [x1, -d * 0.25], [[0, mix(c, "#FFF8E0", 0.34)], [0.34, mix(c, "#FFF8E0", 0.06)], [0.66, c], [1, mix(c, dk, 0.62)]])); P.clip(p, () => { if (more) more(); P.soft(d * 0.035, () => { P.at([-d * 0.035, d * 0.045], 0, () => P.line(p, alpha(dk, 0.42), d * 0.13)); }); P.soft(d * 0.008, () => P.at([P.w * w * 0.62, -P.w * w * 0.62], 0, () => P.line(p, "rgba(255,255,255,.34)", d * 0.022))); }); P.line(p, P.ink, P.w * w); };
 export { label, rr };
 Object.assign(ITEMS, {
   // the maths test, with a duck drawn in the corner
