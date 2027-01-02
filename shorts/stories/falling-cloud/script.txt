@@ -1,0 +1,14 @@
+# voice: bm_george
+# speed: 1.18
+# How to write lines: see stories/eiffel-tower/script.txt
+
+What if a cloud* / fell* / on your head*? ~0.2
+It looks like / a pillow*. / But a small one / weighs about / {500|five hundred} tonnes*. ~0.15
+That's roughly / a hundred* / elephants*. ~0.3
+So why doesn't / it fall? ~0.15 / It does*. ~0.12 / Very, very slowly*. ~0.25
+A cloud is just / tiny drops* of water, / so small / that rising air* / holds them up*. ~0.2
+Now drop them / all*, / in one go*. ~0.3
+Spread out / under the cloud, / it's a puddle* / half a millimetre* deep. ~0.15
+You'd barely / get wet*. ~0.3
+But squeeze it / into one* / big water balloon*, / and it's / {10|ten} metres* wide. ~0.2 / And it's above / you*. ~0.9
+So next time / someone says / you're light* / as a cloud*, ~0.35 / be offended*. ~1.5

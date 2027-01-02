@@ -1,0 +1,64 @@
+import { S, Y, you, who, sus, cap, it, art, start, now, count, go, mixN, rng, thud, glow, blob, INK, Pen, NIGEL, P, CREW, FAR, type List, type X, type Ctx, type Who } from "../ship/all";
+import { put } from "../ship/big";
+start(); now({ day: "DECEMBER", you: Y.b4, off: true, roll: 4 });
+const ST = { mood: "storm", rain: 1.2, sway: 4 } as any, IN = { mood: "night", sway: 7 } as any, real = { day: "TRUE STORY", roll: 0, plate: { off: false } } as any;
+/** a rope round something: two turns and a knot */
+const tied = (x: number, y: number, z: number, w: number, s = 1) => art({ x, y, z, s }, (Q) => { for (const q of [0, 0.22]) { const a = blob([[-w, q], [-w * 0.4, q - 0.07], [w * 0.4, q - 0.07], [w, q]], false, 6); Q.line(a, INK, 0.13); Q.line(a, "#E9CE93", 0.075); } const k = blob([[-0.1, 0.06], [-0.26, 0.24], [-0.04, 0.14], [0.2, 0.28], [0.1, 0.06], [0.16, -0.2], [0, -0.02], [-0.16, -0.2]], true, 5); Q.fill(k, "#E9CE93"); Q.line(k, INK, 0.035); });
+/** the piano, from the front, sliding */
+const piano = (x0: number, v: number, o: any = {}) => art({ x: x0, v, z: 0, y: 0, s: 1, shadow: true, ...o }, (Q, _x, c) => { const r = (a: number, b: number, w: number, h: number, col: string, e = 0.02) => { const q = new Path2D(); q.roundRect(a, b, w, h, e); Q.fill(q, col); Q.line(q); }; for (const a of [-0.95, 0.77]) r(a, 0, 0.18, 0.75, "#2A1D40"); r(-1.05, 0.62, 2.1, 0.24, "#4A3672", 0.05); r(-0.95, 0.86, 1.9, 0.72, "#3A2A5C", 0.05); r(-1.0, 1.54, 2.0, 0.12, "#57407F", 0.05); r(-0.55, 1.02, 1.1, 0.4, "#F7F1E2"); r(-0.92, 0.8, 1.84, 0.1, "#FFFFFF"); for (let i = 0; i < 20; i++) { const d = Math.sin(c.T * 13 + i * 2.4) > 0.75 ? 0.02 : 0, q = new Path2D(); q.rect(-0.88 + i * 0.09, 0.84 - d, 0.045, 0.06); if (i % 7 !== 2 && i % 7 !== 6) Q.fill(q, INK); } });
+const notes = (x: X, c: Ctx) => { for (let i = 0; i < 6; i++) { const u = (c.T * 0.5 + i / 6) % 1; put(x, 560 + i * 170 + 40 * Math.sin(u * 8), 480 - u * 300, 90, (Q) => { const q = blob([[-0.3, 0], [-0.1, 0.16], [0.14, 0.06], [-0.04, -0.14]], true, 6); Q.x.globalAlpha = Math.sin(u * Math.PI); for (const [col, w] of [[INK, 0.16], ["#FFD65A", 0.07]] as const) { Q.line(blob([[0.1, 0.06], [0.1, 0.8], [0.42, 0.56]], false, 2), col, w); } Q.fill(q, "#FFD65A"); Q.line(q, INK, 0.05); }); } };
+/** a wave of jam jars down the stairs of the hall */
+const jam: Who = (c, q) => { const R = rng(9); return [...Array(64)].flatMap((_, i) => { const t = c.t * 1.05 - (i % 32) * 0.085 + 0.5, u = t / 1.7; if (u < 0) return []; const z = Math.min(1.4, mixN(-8.4, -1.2, u)), st = Math.max(0, (-(z + 3.5)) / 0.4) * 0.2, x = (R() - 0.5) * 2.5 * (1 + Math.max(0, u - 1) * 2); return [(it("jam", { x, y: Math.min(2.8, st) + 0.22 * Math.abs(Math.sin(t * 9 + i)) + 0.08, z, s: 0.5 + R() * 0.25, rot: t * 400 + i * 50 }) as any)(c, q)]; }).flat(); };
+const wave = (k: number) => (x: X, c: Ctx) => { const g = go(c.t, 0, 1.4); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); void g; void k; x.restore(); };
+const inBath = (a: string, o: any = {}) => you(a, { x: 0, z: 0, y: -0.14, ...o }), BATH: [string, any][] = [["bath", { x: 0, z: 0 }]];
+const dark = (a: number) => (x: X) => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(8,5,38,${a})`; x.fillRect(0, 0, 1920, 1080); x.restore(); };
+const calm = { mood: "grey" } as any;
+export default [
+  S("And then its winter", "deck half 8", [you("cold")], { h: 1.8, mood: "winter", snow: 0.8 }),
+  S("The winter storms", "farr 90 20 7", [], { h: 84, ...ST, sway: 2 }),
+  S("Between Iceland", "sea 6 8 6", [art({ x: 0, y: -14.2, z: 0, s: 1 }, (Q, _x, c) => { Q.x.rotate(0.22 * Math.sin(c.T * 1.7)); const r = (p: [number, number][], col: string) => { const q = blob(p, true, 1); Q.fill(q, col); Q.line(q, INK, 0.05); }; r([[-0.9, 0], [-0.7, 0.5], [0.7, 0.5], [0.9, 0]], "#FFC93A"); r([[-0.3, 0.5], [-0.14, 1.9], [0.14, 1.9], [0.3, 0.5]], "#E5402E"); const l = new Path2D(); l.arc(0, 2.05, 0.2, 0, 7); Q.fill(l, Math.sin(c.T * 6) > 0 ? "#FFF3A8" : "#FFB03A"); Q.line(l, INK, 0.05); })], { h: 5.4, dy: -13.6, ...ST, sway: 5, ...real, set: "oceanRough" }),
+  S("One day in 2013", "sea 60 10 5", [], { h: 50, dy: -6, ...ST, sway: 3, ...real, set: "oceanRough", over: count((c) => Math.round(mixN(0, 19, go(c.t, 1.4, 2.8))) + " METRES", { y: 300, size: 190 }) }),
+  S("Thats a six", "street wide 14 -2", [who(P.STREET[3], "lookup", { x: -1.4 })], { h: 7, dy: 1.7, ...real }),
+  S("And that wasnt", "sea 60 -16 5", [], { h: 42, dy: -6, ...ST, ...real, set: "oceanRough" }),
+  S("That was the average", "rough half 6", [you("blank")], { h: 1.6, ...ST }),
+  S("Ships have a trick", "bridge full 8", [who(CREW[1], "calm", { x: -0.9 }), who(CREW[3], "point", { x: 0.9 })], { h: 2.7, day: null, roll: 0, plate: { off: false } }),
+  S("You point the front", "farr 74 50 6", [], { h: 70, ...ST, sway: 2 }),
+  S("You havent got", "bridge half -6", [you("shrug")], { h: 1.9, ...IN }),
+  S("So on day two", "ball full 8", [you("show:ball=rope", { x: 0 })], { h: 2.7, day: "DAY 288", sway: 2 }),
+  S("You tie down the chairs", "ball 1.6 6 5", [tied(-0.55, 0.45, 0.3, 0.42), tied(0.65, 0.45, 0.3, 0.42)], { h: 1.7, dy: -0.1, day: "DAY 288", sway: 2, add: [["chair", { x: -0.55, z: 0 }], ["chair", { x: 0.65, z: 0 }]] }),
+  S("You tie down the captain", "cap half -6", [cap({ foot: 1 }), tied(0, 0.95, 0.15, 0.48)], { h: 2.1, dy: 0.25, day: "DAY 288", sway: 2 }),
+  S("You tie down the duck", "table 1 4", [it("duckie", { x: 0, y: 0.84, z: 0.35, s: 0.9, text: "faded" }), tied(0, 0.94, 0.4, 0.34, 0.8)], { h: 0.95, dy: 0.72, day: "DAY 288", sway: 2 }),
+  S("You forget about", "ball full -14 6", [piano(0, 0)], { h: 3, dy: 0.05, day: "DAY 288", sway: 2, z: [1, 1.12] }),
+  S("The first wave", "farr 66 -18 5", [], { h: 60, ...ST, sway: 9 }),
+  S("and holds it", "rough half 8", [you("lookup")], { h: 1.9, ...ST, sway: 2, z: [1, 1.1] }),
+  S("and lets go", "rough full 6", [you("armup", { y: 0.3, hop: 0.5 })], { h: 3.2, dy: 0.3, ...ST, sway: 12, shake: (c) => thud(c.t - 0.9, 46, 0.9) }),
+  S("The pool leaves", "pool wide 6 9", [art({ x: 0, y: 0, z: -4.6, s: 1, box: [-11, 11, -2, 9] }, (Q, _x, c) => { const h = 3.4 * Math.sin(Math.min(1, c.t / 2.2) * Math.PI), d = (i: number) => 0.28 * Math.sin(c.T * 6 + i * 1.9), q = blob([[-7, 0.2 + h * 0.6], [-5.6, 1.4 + h + d(1)], [-2.6, 1.9 + h + d(2)], [0.4, 1.5 + h + d(3)], [3.4, 2.1 + h + d(4)], [6.2, 1.3 + h + d(5)], [7.4, 0.3 + h * 0.6], [4, -0.1 + h * 0.5 + d(6)], [0, -0.3 + h * 0.5], [-4, -0.1 + h * 0.5 + d(7)]], true, 8); Q.fill(q, Q.lin([0, 2 + h], [0, h * 0.4], [[0, "#9FF0F4"], [0.5, "#35C6D6"], [1, "#1B93B8"]])); Q.line(q, INK, 0.11); for (let i = 0; i < 5; i++) Q.line(blob([[-5 + i * 2.3, 1 + h + d(i)], [-4.3 + i * 2.3, 1.2 + h + d(i)], [-3.6 + i * 2.3, 1 + h + d(i)]], false, 5), "#E4FFFF", 0.13); }), you("gasp" as any, { x: 0.2, z: 0 })], { h: 8.5, dy: 1.4, set: "rough", ...ST, rain: 0.8 }),
+  S("Nine thousand tiny", "hall full 0 6", [jam], { h: 4.6, dy: 0.9, dz: -2, ...IN, sway: 4 }),
+  S("The piano goes", "ball wide 4", [piano(-3.4, 2.7)], { h: 4.4, ...IN }),
+  S("It comes back", "ball wide -4", [piano(2.6, -3.4)], { h: 4.2, ...IN }),
+  S("Its playing something", "ball full 6", [piano(-0.7, 0.8)], { h: 2.8, ...IN, over: notes }),
+  S("Its better than", "ball half -6", [you("cross", { f: { lid: 0.4, mouth: "sad" } })], { h: 1.8, ...IN }),
+  S("You get into", "plain full 8", [inBath("up")], { h: 2.4, dy: 0.05, ...IN, add: BATH }),
+  S("Its the only thing", "plain 1.3 20 8", [], { h: 1.4, dy: -0.1, ...IN, sway: 3, add: BATH }),
+  S("You hold on", "plain half 6", [inBath("push", { yaw: 60 })], { h: 1.5, dy: 0.1, ...IN, add: BATH }),
+  S("Susan holds on", "plain half -6", [inBath("shock"), sus({ x: 0.02, y: 1.62, z: 0.1, s: 0.36, arms: "hold" })], { h: 1.6, dy: 0.25, ...IN, add: BATH }),
+  S("And it goes on", "farr 80 14 6", [], { h: 74, ...ST, sway: 8, over: (x, c) => { const k = Math.sin(c.T * 9) > 0.93 || (c.t > 1.1 && c.t < 1.2) ? 0.55 : 0; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(230,240,255,${k})`; x.fillRect(0, 0, 1920, 1080); x.restore(); } }),
+  S("And about four", "plain half 8", [inBath("blank"), sus({ x: 0.55, y: 0.76, z: 0.2, s: 0.32 })], { h: 1.7, dy: 0.1, ...IN, sway: 3, add: BATH, top: dark(0.3) }),
+  S("And the emergency", "corr wide 0 3", [], { h: 3, ...IN, sway: 2, top: (x, c) => { const k = c.word("wakes") > 0 ? (Math.sin(c.T * 31) > -0.2 ? 0.1 : 0.55) : 0.62; dark(k)(x); } }),
+  S("Its another beautiful", "plain big 6", [inBath("blank")], { h: 1.3, dy: 0, ...IN, sway: 2, add: BATH, over: (x) => glow(x, 1500, 160, 620, "255,214,130", 0.55) }),
+  S("And you start to laugh", "plain big -4", [inBath("laugh")], { h: 1.3, dy: 0, ...IN, sway: 2, add: BATH }),
+  S("And you cant", "plain half 6", [inBath("laugh"), sus({ x: 0.55, y: 0.76, z: 0.2, s: 0.32 })], { h: 1.6, dy: 0.1, ...IN, sway: 2, add: BATH }),
+  S("And then it isnt", "plain full 4", [inBath("cry"), sus({ x: 0.62, y: 0.76, z: 0.2, s: 0.34 })], { h: 2.3, dy: 0, ...IN, sway: 1, add: BATH, z: [1.12, 1] }),
+  S("In the morning", "sea 70 8 5", [], { h: 54, dy: -2, mood: "dusk" }),
+  S("Its as flat", "far 80 -16 6", [], { ...FAR, mood: "dusk" }),
+  S("The sun comes", "rail full 8 3", [you("calm", { x: -0.5 }), sus({ x: 0.5 })], { h: 2.8 }),
+  S("You count whats", "deck half 8", [you("finger")], { h: 1.7 }),
+  S("One ship", "far 90 24 8", [], { ...FAR }),
+  S("One captain a bit", "cap half 6", [cap({ foot: 1, bend: 0.22 })], { h: 2.1, dy: 0.25 }),
+  S("One duck", "table 1 4", [it("duckie", { x: 0, y: 0.84, z: 0.35, s: 0.9, text: "faded" })], { h: 0.95, dy: 0.72 }),
+  S("One rat", "deck rat 6 4", [sus({ x: 0, z: 0 })], { h: 0.8 }),
+  S("One you", "deck big -4", [you("calm")], { h: 1.25, dy: -0.15, z: [1, 1.1] }),
+  S("Three thousand", "office half 6", [who(NIGEL, "read:clipboard")], { h: 1.7, dy: 0.25, day: null, roll: 0, plate: { off: false } }),
+  S("No Nigel", "home half -6", [who(P.MRSPOTTS, "cross")], { h: 1.8, dy: 0.15, day: null, roll: 0, plate: { off: false } }),
+] as List;
+void [wave, calm, Pen];

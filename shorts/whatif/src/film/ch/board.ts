@@ -1,0 +1,53 @@
+import { S, Y, you, who, cap, it, mob, queue, art, start, now, count, both, think, pic, label, go, mixN, LIGHT, INK, Pen, P, TREVOR, KIDS, KINDS, fig, drawProp, oval, blob, circle, FAR, type List, type Who } from "../ship/all";
+import { chart } from "../ship/big"; import { ob, rr } from "../things";
+start(); now({ day: "DAY 1" });
+const Q = (n: number, o = {}): Who => queue(n, { dx: 0.66, yaw: 62, ...o });
+/** somebody's music and dancing, seen as notes */
+const notes = (x0: number, y0: number, col = "#FFC93A") => (x: any, c: any) => { for (let i = 0; i < 5; i++) { const t = (c.T * 0.55 + i * 0.2) % 1; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = Math.sin(t * Math.PI); x.font = "800 90px Poppins"; x.translate(x0 + 260 * t + 50 * Math.sin(t * 9 + i), y0 - 190 * t + i * 20); x.rotate(0.3 * Math.sin(t * 7)); x.lineWidth = 16; x.lineJoin = "round"; x.strokeStyle = INK; x.fillStyle = col; const q = new Path2D("M -14 20 a 17 13 -20 1 0 0.1 0 M 1 14 L 1 -46 L 34 -34 L 34 -20 L 6 -30 L 6 14 Z"); x.lineWidth = 12; x.stroke(q); x.fill(q); x.restore(); } };
+export default [
+  S("Day one", "street half 12", [you("tea")], { z: [1, 1.05] }),
+  S("Youve won", "street face 8", [you("blank", { on: { won: "happy" } })]),
+  S("It was in", "street half -6", [you("show:crisps")], { dx: -0.2 }),
+  S("Its a week", "far 70 -24 10", [], { ...FAR, h: 70, z: [1, 1.08] }),
+  S("sailing from", "far wide", [], { flat: (x, c) => chart(x, c, { you: 0.0, line: 0, home: false, zoom: 1.5 }) }),
+  S("all the way", "far wide", [], { flat: (x, c) => chart(x, c, { you: 0.02, line: go(c.t, 0.1, 1.5), zoom: 1.02 }) }),
+  S("Shes thirty", "far 30 -10 4", [], { h: 30, dx: 34, dy: 0, fov: 34 }),
+  S("Shes got a water", "slide 11 30 6", [who(KIDS[0], "up", { x: 7.5, y: 0.2, z: -1, seat: 1 } as any)], { h: 11, dy: 1.3, dx: -3 }),
+  S("a ballroom", "ball wide 0 5", [who(P.STREET[0], "dance", { x: -1, yaw: 30 }), who(P.STREET[1], "dance", { x: 0.3, yaw: -30 }), who(P.STREET[7], "dance", { x: 2.2, z: -1 }), who(P.STREET[6], "dance", { x: -2.6, z: -1.2 })]),
+  S("and carpets", "corr 2.4 0 12", [you("down", { z: 0.8 })], { h: 2.4, dy: -0.1, over: notes(1180, 330, "#F2A03A") }),
+  S("This is her last", "far 44 30 5", [], { h: 44, dx: 20, dy: 1, mood: "dusk" }),
+  S("When she gets", "cabin half 6", [you("show:spoon", { on: { spoons: "hold:spoon" } })], { dx: -0.1, over: think(1440, 330, 250, (P0) => { for (let i = 0; i < 9; i++) { P0.x.save(); P0.x.translate(-0.62 + (i % 5) * 0.3, i < 5 ? 0.12 : -0.52); P0.x.scale(0.7, 0.7); drawProp(P0, "ladle"); P0.x.restore(); } }, { from: 1.9, tail: [1190, 520] }) }),
+  S("There are three", "pool huge 6 14", [mob(44, ["watch", "film", "wait", "cheer"], { w: 20, d: 6, z: 1, seed: 7 })], { h: 9, dy: 0.4, over: count(() => "3,000", { y: 190 }) }),
+  S("And all of them", "hall full 4 8", [you("calm", { z: 1.6, yaw: 172 }), mob(26, "wait", { w: 7, d: 6, z: -3, yaw: 172, seed: 9 })], { h: 3.8, dy: 0.3 }),
+  S("Theres a queue to", "pier 5 62 6", [queue(12, { x: 0, z: -12, dx: 0, dz: 1.15, yaw: -30 }), you("calm", { x: 0.1, z: 2.1, yaw: -20 })], { h: 5, dz: 0.5, plate: { sun: { az: 60, el: 42 } }, add: [["ship", { at: [-70, 13.4, -60], ry: 64 }]] }),
+  S("Theres a queue for the lift", "hall full 10", [queue(8, { x: -5.5, z: -7.6, dx: 0.16, dz: 0.72, yaw: 168 }), you("sideL", { x: -4.05, z: -1.5, yaw: 20 })], { dx: -4.3, dz: -3, h: 3.4 }),
+  S("Theres a queue for the buffet", "buf full 16 5", [Q(7, { x: -1.6, z: 0.3, yaw: 70 })], { h: 3.2 }),
+  S("and its so long", "buf wide -24 8", [Q(18, { x: -7, z: 0.3, yaw: 70 })], { h: 5, pan: [[300, 0], [-300, 0]], z: [1.12, 1.12] }),
+  S("round the pool", "pool wide 0 20", [queue(26, { x: -9.8, z: 0.2, dx: 0.78, yaw: 66 })], { h: 7.4 }),
+  S("and back to", "buf full -14 4", [you("blank", { x: -1.9, z: 0.3, yaw: 40, on: { back: "sideL" } }), Q(5, { x: -1.1, z: 0.3, yaw: 70 })]),
+  S("The man in front", "buf half 10", [who(TREVOR, "side", { x: 0.1, z: 0.3, yaw: 34 }), you("calm", { x: -0.78, z: 0.35, yaw: 50 })], { dy: 0.28, h: 1.75, dx: -0.15 }),
+  S("Trevor is choosing", "buf face 6", [who(TREVOR, "think", { z: 0.3, yaw: 10 })], { dy: 0.36, h: 1.15 }),
+  S("Trevor puts", "buf half -8", [who(TREVOR, "show:potato", { z: 0.3, on: { puts: "down" } }), you("calm", { x: -0.95, z: 0.35, yaw: 50, on: { back: "side" } })], { dy: 0.3, h: 1.85, dx: -0.3 }),
+  S("So you go", "pool full 14", [you("walk", { x: -2, v: 0.9 })]),
+  S("There are four", "beds huge 0 24", [], { h: 11, dz: -1 }),
+  S("Theres a towel", "beds wide 16 12", [], { h: 4.2, pan: [[160, 0], [-160, 0]], z: [1.1, 1.1] }),
+  S("Theres nobody", "beds full 10", [you("sideL", { x: 0.3, z: 0.95, on: { nobody: "side", them: "blank" } })]),
+  S("Good afternoon", "deck full 8 -3", [it("megaphone", { x: 0, y: 2.05, s: 1.3, rot: 0 }), you("lookup", { x: -0.3, z: 0.6, on: { another: "sideL", "bingo's": "huh" } })], { h: 3.4, dy: 0.35, add: [["box", { s: [0.1, 2.2, 0.1], at: [13.5, 0, 0.45], col: "#FFFFFF" }]] }),
+  S("Thats a recording", "deck 1 0 0", [it("megaphone", { y: 0.3, s: 1.3, swing: 2 })], { h: 1.4, dy: 0.25 }),
+  S("It plays every", "deck half -10", [you("cold", { x: 0.2 })], { mood: "storm", rain: 0.8 }),
+  S("Remember the recording", "deck face 6", [you("calm")]),
+  S("At dinner", "table half 8", [you("blank", { z: -0.35, on: { soup: "down" } }), who(P.STREET[1], "laugh", { x: 0.72, z: -0.3, yaw: -18 }), who(P.STREET[3], "eat:spoon", { x: -0.8, z: -0.4, yaw: 20 }), it("mug", { x: 0.1, y: 0.86, z: 0.6, s: 0.5 })], { dy: 0.1, h: 1.9 }),
+  S("Theres a life size", "cap full 6", [cap(), you("lookup", { x: -0.95, yaw: 50 })], { h: 2.9 }),
+  S("for photographs", "cap half -4", [cap(), who(P.STREET[2], "wave", { x: -0.72, yaw: 8 }), who(P.STREET[0], "up", { x: 0.85, yaw: -8 })], { dy: 0.28, h: 1.9 }),
+  S("Theres a queue for him", "cap wide 14", [cap({ x: -1.6 }), who(KIDS[1], "wave", { x: -0.9, z: 0.1 }), queue(9, { x: 0.4, dx: 0.62, yaw: -62 }), you("calm", { x: 6.1, yaw: -40 })], { h: 4.3, dx: 1.6 }),
+  S("And that night", "bed half 0 12", [you("blank", { z: 0.05, y: 0.02 })], { mood: "night", h: 1.9, dy: 0.0 }),
+  S("and next door", "corr full 0 2", [], { mood: "night", h: 2.6, dx: 0.5, over: notes(1330, 560) }),
+  S("and upstairs", "bed half 0 -6", [you("lookup", { z: 0.05 })], { mood: "night", h: 2.2, dy: 0.25, shake: (c) => 5 * Math.max(0, Math.sin(c.T * 13)) }),
+  S("and Trevors", "corr full 8", [who(TREVOR, "shrug", { x: 0.3, yaw: -36, on: { potato: "open" } }), who(P.STREET[6], "sad", { x: -0.62, yaw: 46 })], { mood: "night", h: 2.7, dy: 0.1, over: think(1480, 260, 170, pic("potato", 3.2), { from: 2.2, tail: [1180, 420] }) }),
+  S("And you say", "bed half 4 8", [you("blank", { z: 0.05 })], { mood: "night", h: 1.5, dy: 0.08 }),
+  S("I wish", "bed face 0 6", [you("blank", { z: 0.05 })], { mood: "night", h: 1.05, dy: 0.02, z: [1, 1.09] }),
+  S("Then you put", "bed face 10 6", [you("ears", { z: 0.05 })], { mood: "night", h: 1.25, dy: 0.04 }),
+  S("You put on", "bed face -6 6", [you("sleep", { z: 0.05 })], { mood: "night", h: 1.05, you: Y.mask, dy: 0.02 }),
+  S("And you have", "bed wide 0 22", [you("sleep", { z: 0.05 })], { mood: "night", h: 3.4, you: Y.mask, dy: -0.4, z: [1.08, 1], over: (x, c) => { for (let i = 0; i < 3; i++) { const t = (c.T * 0.4 + i / 3) % 1; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = Math.sin(t * Math.PI); x.font = `800 ${60 + 70 * t}px Poppins`; x.lineWidth = 18; x.lineJoin = "round"; x.strokeStyle = INK; x.fillStyle = "#FFF"; x.strokeText("z", 1090 + 170 * t, 430 - 260 * t); x.fillText("z", 1090 + 170 * t, 430 - 260 * t); x.restore(); } } }),
+] as List;
+void [art, both, label, mixN, LIGHT, Pen, KINDS, fig, oval, blob, circle, ob, rr];

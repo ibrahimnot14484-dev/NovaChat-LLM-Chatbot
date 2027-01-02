@@ -1,0 +1,15 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+In {1990|nineteen ninety}, / one man* tried to / invade* a whole island. ~0.3
+Sark* is a tiny island / in the English Channel*. ~0.15 / It has no cars*. ~0.35
+A French physicist* / arrived with a gun*, / and put up posters*. ~0.3
+They said / he was taking over*. ~0.15 / Tomorrow*. ~0.15 / At noon*. ~0.35
+So the next day, / the island's constable* / went and found him / on a bench*, / waiting* for noon. ~0.35
+The constable said, ~0.1 / nice gun*. ~0.4
+So the man / took the bullets out*, / to let him admire* it. ~0.35
+And the constable / punched him* / on the nose. ~0.5
+He got / seven days* in jail. ~0.3
+And the next year, / he tried again*. ~0.35
+The duck / has put up / his own* poster. ~1.4

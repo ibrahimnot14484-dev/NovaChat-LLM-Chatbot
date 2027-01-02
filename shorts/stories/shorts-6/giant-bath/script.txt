@@ -1,0 +1,12 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if your bath* / was ten times bigger*? ~0.3
+It would be / longer than a bus*. ~0.3
+Ten times longer, / wider and deeper / is a thousand times* / the water. ~0.3
+So with a normal tap*, / it takes more than / five days* to fill. ~0.35
+And by then, / it's freezing*. ~0.35
+It weighs / eighty tonnes*, / so your floor* / says... ~0.15 goodbye*. ~0.5
+Hello* downstairs. ~0.4
+The good news? ~0.25 / Your rubber duck* / is now this big*. ~0.35 / Would you / get in*? ~1.4

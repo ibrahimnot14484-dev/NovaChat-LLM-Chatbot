@@ -1,0 +1,18 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number five*. ~0.15 / Oxygen*. ~0.4
+About one fifth* / of the air you breathe / is oxygen. ~0.2 / The duck makes it two* fifths. ~0.5
+At first, / it's brilliant*. ~0.15 / You can run further*. ~0.1 / You get less tired*. ~0.15 / Everyone feels great*. ~0.5
+But you know / who else / loves* oxygen? ~0.25 / Fire*. ~0.5
+It burns hotter* / and it spreads faster*. ~0.15 / A tiny campfire / is now / a very big* campfire. ~0.4
+Even damp* wood burns. ~0.2 / So please, / nobody have a barbecue*. ~0.6
+And then, / there are / the insects*. ~0.4
+Insects don't have / lungs* like ours. ~0.15 / Air gets in / through tiny holes* / in their sides. ~0.2 / So how big they can grow / may depend / on how much oxygen* / there is. ~0.4
+Three hundred million* years ago, / the air probably had / a lot more* oxygen. ~0.2 / And there were dragonflies / seventy centimetres* across. ~0.4
+That's nearly / as wide as / a duck*. ~0.7
+Scientists still argue* / about whether / the oxygen did it. ~0.25 / The duck / is not* arguing. ~0.5
+And it wouldn't happen / overnight*. ~0.15 / It would take / millions of years*. ~0.2 / The duck / did not read* that part. ~0.6
+Besides, / you can have / too much* of a good thing. ~0.15 / Breathe pure* oxygen / for a day or so, / and it starts / to hurt your lungs*. ~0.4
+So the lever / goes back*. ~0.25 / Quickly*. ~0.7

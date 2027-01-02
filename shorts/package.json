@@ -1,0 +1,18 @@
+{
+  "name": "shorts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code-made 3D Shorts: script in, finished vertical video out",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "make": "bash make.sh"
+  },
+  "dependencies": {
+    "@fontsource/limelight": "6.0.0",
+    "@fontsource/playfair-display": "6.0.2",
+    "@fontsource/poppins": "6.0.0",
+    "@fontsource/special-elite": "6.0.0",
+    "phonemizer": "1.2.1",
+    "three": "0.170.0"
+  }
+}

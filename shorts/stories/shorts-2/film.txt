@@ -1,0 +1,35 @@
+# Three Shorts that share the duck film's cast and tools. Each == is one Short.
+== emu-war
+[title] In {1932|nineteen thirty two}*, / <aus>Australia* went to war / with <emu>emus*. ~0.3
+[farm] As many as / {20,000|twenty thousand}* hungry emus / had marched* into the farms / and were eating / <wheat>all the wheat*. ~0.3
+[army] So the army sent / <three>three men*, / and <guns>two machine guns*. ~0.3
+[creep] They crept up / on the emus*. ~0.2 / The emus / <ran>ran away*. ~0.35
+[truck] So they put a gun / on a <truck>truck*. ~0.2 / It was too bumpy* to aim, / and the emus / <fast>were faster*. ~0.4
+[count] After nearly / ten thousand* bullets, / they'd stopped / <few>fewer than a thousand* birds. ~0.35
+[home] So the army / <went>went home*. ~0.4
+[won] Final score*. ~0.15 / Emus, <one>one*. ~0.15 / Australia, <nil>nil*. ~0.45
+[duck] The duck / <duck>would like to join*. ~1.3
+
+== earth-hole
+[title] What if / you fell down a hole* / that went <all>all the way through* / the Earth? ~0.3
+[rules] First, / we have to cheat*. ~0.15 / <air>No air* in the hole. ~0.15 / And <heat>no melting*. ~0.3
+[jump] Then you / <jump>jump in*. ~0.5
+[fast] In about / twenty minutes*, / you reach the middle*, / going faster than / <speed>{28,000|twenty eight thousand}* / kilometres an hour. ~0.3
+[middle] Here, gravity / pulls you <every>every way* / at once, / so it cancels out*. ~0.35
+[slow] You fly past*, / and start / to slow down*. ~0.2 / And about / <forty>forty minutes* / after you jumped, ~0.15
+[side] <side>you pop up* / on the other side. ~0.4
+[stop] For a moment, / you <stop>stop*. ~0.25 / So <grab>grab* something. ~0.3 / Quickly*. ~0.5
+[miss] Because if you miss*, / you <fall>fall all the way back*. ~0.35
+[ever] And <ever>back again*. ~0.3 / And back again*. ~0.3
+[duck] <duck>Hello* again. ~1.3
+
+== big-jump
+[title] What if / everyone on Earth* / <jump>jumped* / at the same time? ~0.3
+[fit] Eight billion* people, / really squashed up*, / would just about fit / <fit>into London*. ~0.35
+[count] <three>Three*. ~0.2 / <two>Two*. ~0.2 / <one>One*. ~0.3
+[up] <up>Jump*! ~0.5
+[move] And the Earth* / moves the other way. ~0.2 / By <atom>less than the width / of an atom*. ~0.4
+[land] Then everybody / <lands>lands*, ~0.35 / and the Earth / moves <back>straight back*. ~0.35
+[quake] The ground shakes*. ~0.1 / The windows rattle*. ~0.15 / But the planet / <no>doesn't care*. ~0.4
+[loo] And then / eight billion people* / need / <loo>the same toilet*. ~0.6
+[duck] The duck / <duck>didn't jump*. ~0.25 / He was <busy>busy*. ~1.4

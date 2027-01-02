@@ -1,0 +1,28 @@
+# Three short Shorts built on what the first uploads taught us: trouble at once, one simple story, the twist held back, a question at the end.
+== giant-duck
+[title] What if this duck / was as <big>big* / as a <house>house*? ~0.3
+[weigh] It would weigh / about ten <ton>tonnes*. ~0.15 / More than an <ele>elephant*. ~0.3
+[legs] But its legs* / would be far too <weak>weak*. ~0.2 / One step*, / and... <crack>crunch*. ~0.4
+[fly] It couldn't <fly>fly* either. ~0.35
+[water] But put it on <water>water*, ~0.3 / and it floats <float>perfectly*. ~0.2 / Just like a <ship>ship*. ~0.35
+[egg] Then it would lay / an <egg>egg*. ~0.2 / Four hundred <kilo>kilos*. ~0.4
+[duck] And it still wants / your <bread>bread*. ~0.35 / Would you / say <no>no*? ~1.3
+== world-yawn
+[title] What if one <yawn>yawn* / spread to <every>everyone* / on Earth? ~0.3
+[catch] Yawns really are <catch>catching*. ~0.3
+[double] So say every yawn / sets off one <more>more*. ~0.2 / <two>Two*. ~0.1 <four>Four*. ~0.1 <eight>Eight*. ~0.3
+[world] The whole planet* / would have yawned / in under <min>four minutes*. ~0.35
+[pilot] <pilot>Pilots*. ~0.25
+[goal] <goal>Goalkeepers*. ~0.4
+[dog] Even <dog>dogs* / can catch one. ~0.35
+[you] And just <think>thinking* about it / can set <you>you* off. ~0.4
+[duck] So be honest*. ~0.2 / Did you <did>yawn*? ~1.5
+== welsh-sign
+[title] This road sign* / has a very big <mistake>mistake*. ~0.2 / And nobody* / in the office / could <read>read it*. ~0.3
+[need] In Wales*, / road signs / come in two <two>languages*. ~0.3
+[email] So in {2008|two thousand and eight}, / {Swansea|Swonzee} council / emailed a <trans>translator*. ~0.35
+[reply] A <reply>reply* came back, / in <welsh>Welsh*. ~0.25 / Lovely*. ~0.3
+[print] They <print>printed* it, / and put it / by the <road>road*. ~0.4
+[reveal] But the Welsh / <said>actually said*: ~0.25 / I am not in / the <office>office* at the moment. ~0.35
+[down] The sign / came <down>down*. ~0.35
+[duck] The duck / is also / <duck>out of the office*. ~1.4

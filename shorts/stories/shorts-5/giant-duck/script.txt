@@ -1,0 +1,11 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if this duck / was as big* / as a house*? ~0.3
+It would weigh / about ten tonnes*. ~0.15 / More than an elephant*. ~0.3
+But its legs* / would be far too weak*. ~0.2 / One step*, / and... crunch*. ~0.4
+It couldn't fly* either. ~0.35
+But put it on water*, ~0.3 / and it floats perfectly*. ~0.2 / Just like a ship*. ~0.35
+Then it would lay / an egg*. ~0.2 / Four hundred kilos*. ~0.4
+And it still wants / your bread*. ~0.35 / Would you / say no*? ~1.3

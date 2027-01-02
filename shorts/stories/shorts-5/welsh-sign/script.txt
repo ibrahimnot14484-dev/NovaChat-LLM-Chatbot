@@ -1,0 +1,12 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+This road sign* / has a very big mistake*. ~0.2 / And nobody* / in the office / could read it*. ~0.3
+In Wales*, / road signs / come in two languages*. ~0.3
+So in {2008|two thousand and eight}, / {Swansea|Swonzee} council / emailed a translator*. ~0.35
+A reply* came back, / in Welsh*. ~0.25 / Lovely*. ~0.3
+They printed* it, / and put it / by the road*. ~0.4
+But the Welsh / actually said*: ~0.25 / I am not in / the office* at the moment. ~0.35
+The sign / came down*. ~0.35
+The duck / is also / out of the office*. ~1.4

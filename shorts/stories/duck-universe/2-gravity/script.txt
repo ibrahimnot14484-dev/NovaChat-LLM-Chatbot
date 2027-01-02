@@ -1,0 +1,17 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number two*. ~0.15 / Gravity*. ~0.25 / This one has a dial, / and the duck turns it / to double*. ~0.5
+Suddenly, everyone on Earth / weighs twice* as much. ~0.3
+It's like carrying / another you*, / everywhere you go, / all day*. ~0.45
+Your arms are heavy*. ~0.1 / Your head is heavy*. ~0.1 / Even your eyelids* / have to try harder. ~0.4
+Your heart has to pump blood / all the way up / to your brain*, / and now the blood / is twice as heavy* too. ~0.2 / So if you stand up / too quickly, ~0.1 / you fall down* again. ~0.6
+Could you get used to it*? ~0.2 / Maybe. ~0.15 / One study worked out / that a very strong*, / very well trained human / could still walk / in about four times* / normal gravity. ~0.4
+You are not / a very strong human*. ~0.6
+Things fall / faster* too. ~0.15 / Drop your toast, / and it lands / in about seven tenths* / of the time. ~0.2 / Still butter side down*. ~0.5
+And your best jump / is now / half* a jump. ~0.5
+But the strangest part / is the sky*. ~0.2 / Air has weight*. ~0.15 / So all the air / above your head / now presses down* / twice as hard. ~0.25
+Your ears go pop*. ~0.25 / Everybody's* ears / go pop. ~0.5
+And every cake* / in the world ~0.15 / goes flat*. ~0.7
+The duck / does not enjoy this*. ~0.15 / He only wanted / a sit down*. ~0.2 / Gravity goes back to normal*. ~0.25 / The duck does not. ~0.5

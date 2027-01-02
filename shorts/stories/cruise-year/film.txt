@@ -1,0 +1,631 @@
+# What If You Got STUCK on a Cruise Ship for a YEAR?
+#
+# Every line starts a new shot, unless it starts with +
+# |  another cut      ~.4  a pause in seconds      @name  another voice      {show|say}  how to pronounce it
+# The facts about real ships, people and the sea are true. Their sources are in shorts/README.md.
+
+== cold
+What if you got stuck on a cruise ship, | on your own, | for a year? ~.5
+This is you. ~.2 | That's the ship. ~.2 | And that's everybody else. ~.3 | They went home ten months ago. ~.6
+You've got eleven restaurants, | a thousand bedrooms, | and one working toilet. ~.6
+The whole world knows about this ship. ~.3 | There are helicopters. | There are soldiers. | There's a very large piece of cheese. ~.5
+Because the whole world thinks it's full of rats. ~.5
+It isn't. ~.3 | It's you. ~.4 | And one rat. ~.7
+It all started with a queue. ~.6
+
+== board
+Day one. ~.3
+You've won a holiday. ~.2 | It was in a packet of crisps. ~.5
+It's a week on a ship called the Jolly Duchess, | sailing from New York, | all the way home to England. ~.4
+She's thirty one years old. | She's got a water slide, | a ballroom, | and carpets you can hear. ~.4
+This is her last trip. ~.3 | When she gets home, she's being turned into spoons. ~.6
+There are three thousand people on board. ~.3 | And all of them are in front of you. ~.6
+There's a queue to get on. ~.25 | There's a queue for the lift. ~.25 | There's a queue for the buffet, ~.2 | and it's so long that it goes past the buffet, ~.3 | round the pool, | and back to the buffet. ~.5
+The man in front of you is called Trevor. ~.3 | Trevor is choosing a potato. ~1.0
+Trevor puts the potato back. ~.9
+So you go and lie down by the pool. ~.3 | There are four hundred sunbeds. ~.25 | There's a towel on every single one. ~.3 | There's nobody on any of them. ~.6
+@tannoy Good afternoon, and welcome aboard the Jolly Duchess. It's another beautiful day. Bingo's at four. ~.6
+That's a recording. ~.25 | It plays every day, whatever the weather. ~.25 | Remember the recording. ~.6
+At dinner, somebody's elbow is in your soup. ~.5
+There's a life size cardboard captain by the stairs, | for photographs. ~.3 | There's a queue for him too. ~.6
+And that night, you lie in bed, | and next door is singing, | and upstairs is dancing, | and Trevor's in the corridor, telling somebody about the potato. ~.5
+And you say it out loud. ~.4
+"I wish everybody would just go away." ~1.0
+Then you put in your earplugs. | You put on your eye mask. ~.3 | And you have the best night's sleep of your life. ~1.0
+
+== alone
+You wake up at eleven. ~.5
+It's quiet. ~.5 | It's lovely. ~.7
+There's no queue for the lift. ~.4 | There's no queue for the buffet. ~.4 | There's nobody at the buffet. ~.7
+"Hello?" you say. ~1.0
+A bread roll falls off a pile. ~1.0
+You have six breakfasts. ~.5
+You go out to the pool. ~.25 | Four hundred sunbeds. ~.2 | You move one towel. ~.2 | You look around. ~.5 | You lie down. ~.8
+Now, a sensible person would be worried. ~.5
+You go down the water slide eleven times. ~.5
+You play the piano in the ballroom. ~.25 | You can't play the piano. ~.7
+You have a photograph with the cardboard captain. ~.25 | You take it yourself. ~.3 | You try a few different hats. ~.6
+You slide down the big stairs on a silver tray. ~.6 | You do that one twice. ~.5
+@tannoy It's another beautiful day. Bingo's at four. ~.5
+At four o'clock, you go to the bingo. ~.5 | You call the numbers. | You play the card. ~.4 | You still don't win. ~.8
+And that's when you start to wonder. ~.5
+You look in the kitchen. | You look in the gym. | You look in the theatre. ~.3 | You look in the room that says do not look in this room. ~.4 | It's mops. ~.7
+You go right up to the top, to the bridge, | where they drive the ship. ~.5
+There's nobody driving the ship. ~1.0
+There's half a cup of cold coffee. ~.4 | There's a note. ~.3 | The note says, "buy milk." ~.7
+You look out of the front window. ~.3 | Sea. ~.5 | You look out of the back window. ~.3 | Sea. ~.5
+You look at where the lifeboats go. ~.9 | There are no lifeboats. ~1.2
+"Oh," you say. ~1.0
+
+== happened
+Here's what happened. ~.4
+At three in the morning, somebody made toast. ~.5 | It was Trevor. ~.6
+The toast caught fire. ~.25 | Then the toaster caught fire. ~.25 | Then the curtain. ~.3 | And the curtain was attached to quite a lot of ship. ~.6
+So they rang the alarm. ~.4 | It's the loudest alarm on any ship in the world. ~.5
+You turned over. ~1.0
+Everybody got into the lifeboats. ~.3 | Now, there's a rule. ~.25 | Before you go, you count. ~.4
+A man called Nigel did the counting. ~.4 | There should have been three thousand people. ~.3 | And without you, there were two thousand, nine hundred and ninety nine. ~.5
+But Trevor went back for his sandwich. ~.6 | So Nigel counted him twice. ~.7
+@nigel Three thousand. Lovely. ~.8
+They put the fire out from the outside. ~.3 | By breakfast, everyone was safe, | and wrapped in a foil blanket, | on another ship, | in a queue. ~.6
+So now there's an empty cruise ship with a broken engine. ~.3 | You can't just leave it there. ~.3 | So they send a tug boat, | to tow it to the scrapyard. ~.5
+And this next bit is true. ~.5
+In {2013|twenty thirteen}, a real empty cruise ship was being towed to a scrapyard, | from Canada. ~.4 | There was a storm. ~.3 | And the rope snapped. ~.7
+They caught it again. ~.3 | But then it drifted out into the part of the sea that doesn't belong to anybody. ~.4 | So it wasn't anybody's job. ~.5 | So they let it go. ~.9
+A whole cruise ship, ~.3 | just wandering about. ~.4 | Nobody ever found it. ~.9
+Yours had a storm too. ~.3 | Yours had a rope. ~.9
+You slept through that as well. ~1.0
+
+== plan
+So. ~.3 | Let's look at where you are. ~.5
+You're here. ~.3 | Home is here. ~.3 | That's three and a half thousand kilometres. ~.5
+There are no engines. ~.25 | But in this bit of the Atlantic, the wind and the water are mostly going one way. ~.3 | And it's the right way. ~.5
+The bad news is the speed. ~.4
+You're doing about ten kilometres, ~.5 | a day. ~.6 | A toddler could overtake you. ~.6
+You work it out on the back of a bingo card. ~.4 | Three thousand five hundred, | divided by ten, | is three hundred and fifty days. ~1.0
+You check it again. ~.5 | You check it on another bingo card. ~.7
+Nearly a year. ~1.0
+"Well," you say. ~.4 | "I've only packed for a week." ~.9
+But people have done it with less. ~.4
+In {2012|twenty twelve}, a fisherman set off from Mexico for a couple of days. ~.3 | A storm broke his engine. ~.3 | He drifted right across the Pacific, | for four hundred and thirty eight days, | in an open boat the size of a van. ~.5
+He drank rain. ~.2 | He ate fish, and turtles, and birds. ~.3 | And he walked up a beach on the other side of the world. ~.8
+He had a boat the size of a van. ~.3 | You've got a ballroom. ~.6
+You'll be fine. ~.3 | As long as the lights stay on. ~.9
+
+== power
+The lights are not going to stay on. ~.6
+A ship makes its own electricity, from its engines. ~.25 | Yours are full of wet toast. ~.5
+But there's a spare. ~.3 | Every passenger ship has to have an emergency generator, | high up, away from the water. ~.3 | And the rules say it has to last for thirty six hours. ~.5
+You find it. ~.3 | You look at the dial. ~.5
+It's been on for thirty five. ~1.0
+One hour. ~.3 | What do you need most in the world, if you've got one hour of electricity? ~.5
+You could send a message. ~.3 | You could charge the torches. ~.3 | You could fill every bucket on the ship. ~.5
+You think very hard. ~.9
+You go to the ice cream machine. ~1.0
+To be fair, it was going to melt. ~.6
+You make eleven ice creams. ~.25 | You make a very big ice cream. ~.3 | You run out of bowls, and you start on the hats. ~.6
+@tannoy It's another beautiful day. Bingo's at ~1.0
+And everything stops. ~1.2
+The lights stop. ~.4 | The fridges stop. ~.4 | There's a hum you didn't know you could hear, | and that stops too. ~1.2
+You're in the dark, ~.4 | in the middle of the Atlantic, ~.4 | holding a hat full of ice cream. ~.9
+It's the quietest place you've ever been. ~1.2
+"Good," you say. ~.3 | You don't say it very loud. ~1.2
+
+== food
+In the morning, you make a list. ~.4
+First, food. ~.3
+The biggest cruise ships in the world carry about forty seven thousand eggs. ~.4 | That's for one week. ~.6
+Yours is smaller. ~.3 | You've only got fifteen thousand. ~.7
+In fact, you've got a week of food for three thousand people. ~.3 | So for one person, | that's enough for fifty seven years. ~.7
+There's just one problem. ~.3 | The fridges are off. ~.8
+So it's not really a list of food. ~.3 | It's a race. ~.6
+First goes the fish. ~.3 | You don't want to be second with the fish. ~.6
+Then the milk. ~.25 | Then the strawberries. ~.25 | You have steak for breakfast. | You have steak for lunch. ~.3 | You have a nine layer wedding cake for a wedding that isn't happening. ~.7
+You have lobster, | in your dressing gown, | with your hands. ~.5 | You've never been so fancy, or so disgusting. ~.8
+By day twelve, there's a smell. ~.5
+By day fourteen, you've shut a door. ~.3 | You're never going to open that door again. ~.5 | Remember the door. ~.9
+But some things don't go off. ~.3
+People have eaten white rice that was thirty years old. ~.4 | And in Egypt, they found honey in a tomb. ~.3 | It was three thousand years old. ~.3 | It was still honey. ~.6
+You've got four hundred kilos of rice. ~.25 | You've got tins of everything. ~.25 | You've got nine thousand tiny jars of jam. ~.6
+And you've got the bar. ~.3 | You don't want it for that. ~.3 | You want it for the limes. ~.5
+Because on a long trip, old sailors got a thing called scurvy. ~.3 | Their gums went soft. | Their teeth fell out. ~.3 | And it was because they'd run out of fruit. ~.5
+So, every morning, you suck a slice of lime. ~.8
+Your face never gets used to it. ~1.0
+
+== toilets
+Second, water. ~.4
+You're floating on more water than you could ever drink. ~.3 | And you can't drink any of it. ~.4
+Sea water's so salty that your body uses more water getting rid of the salt | than it got from the drink. ~.3 | So the more you drink, the thirstier you get. ~.6
+But the ship's got tanks. ~.3 | There's three hundred tonnes of fresh water down there. ~.3 | That's enough for one person for about three hundred years. ~.5
+It's at the bottom of the ship. ~.4 | You're at the top of the ship. ~.4 | The lifts are off. ~.8
+Twelve floors. ~.3 | Two buckets. ~.9
+By April, you've got legs like a horse. ~.9
+Third. ~.5 | We need to talk about the toilets. ~.9
+On a ship, they don't flush like the one at home. ~.25 | They suck. ~.4 | There's a big vacuum pump, and it goes whoosh. ~.5
+And the pump's electric. ~.9
+So every toilet on this ship now works exactly once. ~1.2
+You think about this. ~.9
+You've got a thousand bedrooms. ~.3 | Every bedroom's got a toilet. ~.4 | You only need to last three hundred and fifty days. ~.9
+"Right," you say. ~.3 | And you get a pen. ~.9
+Toilet one. ~.4 | Toilet two. ~.4 | Toilet three. ~.5
+You do the same with the beds. ~.25 | You sleep in a new one every night. ~.25 | You never wash a sheet. ~.25 | You never make a bed. ~.3 | And there's a little chocolate on every single pillow. ~.7
+One thousand chocolates. ~.4 | You eat every one. ~.3 | You don't think about who's paying. ~.9
+Remember the chocolates. ~.9
+
+== jobs
+Day seventeen. ~.4 | The ship's getting messy. ~.6
+On a big cruise ship, there's about one person working for every two or three on holiday. ~.4 | There are cooks, and cleaners, and sailors, and singers. ~.5
+There were a thousand of them. ~.4 | Now there's you. ~.9
+So you do it properly. ~.3 | You make a timetable. ~.6
+At eight o'clock, you're the chef. ~.3 | You make the toast. ~.3 | You watch the toast very carefully. ~.9
+At nine, you're the cleaner. ~.3 | You've got eleven floors of carpet, and one mop. ~.6 | You do a corner. ~.9
+At ten, you're the lifeguard. ~.3 | You watch the pool for an hour, in case you're in it. ~.9
+At twelve, you're the waiter. ~.3 | "Is everything all right with your meal?" you say. ~.7 | You sit down. ~.5 | "The toast's a bit burnt," you say. ~.8
+It gets quite heated. ~1.0
+So you go to the front desk, to make a complaint. ~.5 | There's a little bell. ~.4 | You ring it. ~.9
+You wait. ~.9 | You ring it again. ~.8
+Then you remember, and you go round the other side. ~1.0
+"How can I help?" you say. ~.5 | You run back round. ~.4 | "It's about the waiter." ~.6 | You run back round. ~.5 | "I've heard this before." ~1.0
+You write it all down in the complaints book. ~.4 | There's already a complaint in there. ~.3 | It's from Trevor. ~.4 | It's about a potato. ~1.0
+And at eight o'clock at night, you're the show. ~.6
+You sing. ~.3 | You do a magic trick. ~.4 | You pick somebody from the audience. ~.8 | You're very surprised it's you. ~1.0
+You get a standing ovation. ~.5 | It's only one person. ~.4 | But he stands for ages. ~1.2
+Then you go to bed, and you fill in the form on the pillow. ~.4 | How was your stay? ~.6
+You give yourself four stars. ~.7 | You take one off for the singing. ~1.3
+
+== beacon
+Day nineteen. ~.3
+You find a yellow thing, up on the roof. ~.5
+It's about the size of a loaf of bread. ~.3 | It's got one button. ~.3 | And it's the best thing you've ever found. ~.6
+It's an emergency beacon. ~.3 | It talks to satellites. ~.3 | It tells them which ship you are, and that you're in trouble. ~.4 | And it does that for at least forty eight hours. ~.6
+You press the button. ~.6 | A little light goes on. ~.7
+"That's that, then," you say. ~.9
+You get dressed up. ~.3 | You pack your bag. | You do your hair. ~.5
+You sit on your suitcase, and you wait to be rescued. ~1.2
+Here's what happens on land. ~.5
+A light goes on in an office. ~.4 | It says, Jolly Duchess. ~.5
+Now, this beacon's clever. ~.3 | If a ship sinks, the beacon floats off on its own, | and switches itself on. ~.5
+So if a ship's got nobody on it, | and its beacon goes off, ~.4 | what does that mean? ~.9
+@boss It's sunk. ~.8
+And that's true as well. ~.3 | The real empty ship had beacons too. ~.3 | Two signals came from the middle of the Atlantic, | and people thought that probably meant it was at the bottom. ~.8
+They send one plane, just to check. ~.4 | You hear it. ~.4 | You run out on deck. ~.3 | You jump up and down. ~.3 | You wave both arms. ~.7
+It's foggy. ~1.2
+The plane sees a cloud. ~.5 | You see a cloud. ~.5 | The plane goes home. ~1.2
+And that night, it's on the news. ~.4
+@news The empty cruise ship Jolly Duchess has sunk. Nobody was on board. And now, the weather. ~.8
+So that's what you did with your one emergency button. ~.5 | You told the whole world that you weren't there. ~1.3
+
+== radio
+Day twenty six. ~.3 | You find a radio. ~.5
+It's a little one, with a battery, in a cupboard on the bridge. ~.3 | It only works if somebody's quite close. ~.5
+So every day, at four o'clock, instead of bingo, you switch it on. ~.4
+"Hello?" you say. ~.8 | Nothing. ~.8
+You try for eleven days. ~.5 | And on the twelfth, ~.5
+@fisher Hello? ~1.0
+It's a fisherman. ~.3 | You've never been so happy to hear anyone in your life. ~.6
+"I'm stuck!" you say. ~.25 | "I'm on a ship! | I'm all on my own!" ~.5
+@fisher Which ship? ~.5
+"The Jolly Duchess!" ~1.2
+@fisher That one sank. ~.9
+"It didn't sink," you say. ~.3 | "I'm standing on it." ~.7
+@fisher It was on the news. ~.9
+"I'm looking at it now," you say. ~.25 | "I'm touching it." ~.8
+@fisher Very funny. My cousin worked on that ship. You should be ashamed. ~.7
+And he hangs up. ~1.4
+You didn't know you could be told off by the only person in the world. ~1.2
+You press the button again. ~.4 | The little light goes orange. ~.4 | The little light goes out. ~1.2
+That's the last voice you'll hear for a very long time. ~1.3
+
+== susan
+Day forty. ~.3
+You've started talking to the cardboard captain. ~.5
+He's a good listener. ~.3 | He agrees with you about most things. ~.5
+You have dinner together. ~.3 | You tell him about your day. ~.3 | He's seen your day. ~.3 | He was there. ~.8
+And then one night, there's a noise. ~.8
+Something's in the kitchen. ~.5
+It's going crunch. ~.9
+You get a torch. ~.25 | You get a ladle. ~.4 | You tell the captain to stay there. ~.7
+You open the cupboard. ~1.2
+It's a rat. ~.9
+It's one rat. ~.4 | It's holding one of your crackers, in both hands. ~.6
+You look at the rat. ~.7 | The rat looks at you. ~.9
+Neither of you has had a visitor for forty days. ~1.0
+You put down the ladle. ~.9
+You call her Susan. ~.7
+Susan's very good company. ~.3 | She likes crackers. | She likes jam. ~.3 | She doesn't like the captain. ~.5 | She's eaten his foot. ~.9
+You teach her to fetch. ~.4 | She teaches you to share. ~.7
+And on Sunday, the two of you play bingo. ~.5
+Susan wins. ~1.0
+She wins every week. ~.5 | You've checked her card. ~.4 | You can't work out how she's doing it. ~1.1
+
+== iceberg
+Day sixty one. ~.3 | It's got cold. ~.5
+You're wearing four dressing gowns. ~.3 | Susan's got a sock. ~.7
+And this morning, there's somebody in the next parking space. ~1.0
+It's an iceberg. ~.9
+Off this part of Canada, there's a bit of sea called Iceberg Alley. ~.3 | Every spring, hundreds of them come down it, from Greenland. ~.5
+And there's a thing everybody knows about icebergs. ~.3 | Most of it's under the water. ~.3 | About nine tenths. ~.5
+So this is the bit that's going to miss you. ~.5 | And this is the bit that isn't. ~1.1
+There's nobody to steer. ~.3 | There's nothing to steer with. ~.5
+You do the only thing you can think of. ~.4
+You go down to the side of the ship, ~.3 | you put your foot out, ~.3 | and you push. ~1.2
+The ship weighs forty thousand tonnes. ~.4 | The iceberg weighs a million. ~.5 | You weigh about the same as a washing machine. ~.9
+You push anyway. ~1.3
+It goes past with one metre to spare. ~1.0
+"You're welcome," you tell the captain. ~1.0
+And as it goes, a big lump falls off, ~.3 | and lands in the pool. ~1.2
+Now you've got ice. ~.6
+And this isn't normal ice. ~.3 | It fell as snow, on Greenland, more than ten thousand years ago. ~.3 | There were still woolly mammoths. ~.6
+It's the cleanest water on Earth. ~.5
+You have it in a lime and jam cocktail, with a little umbrella. ~.8
+"Cheers," you say. ~.5 | Susan doesn't say anything. ~.3 | But she's in the other chair. ~1.2
+
+== wave
+Day ninety four. ~.4
+You see a ship. ~1.0
+A real one. ~.3 | With lights, and an engine, and people. ~.6
+You run to the top deck. ~.3 | You shout. ~.3 | You jump up and down. ~.3 | You wave both arms. ~.6
+And up on the other ship, somebody sees you. ~1.0
+You can see him seeing you. ~.9
+He puts up his arm. ~.9
+And he waves back. ~1.5
+You wave harder. ~.5 | He waves harder. ~.9
+He gets his friends. ~.5 | They all wave. ~.9
+Because what would you think, if you saw somebody on a cruise ship, | in a dressing gown, | waving? ~.5
+You'd think, | that person's having a lovely time. ~1.3
+And off they go. ~1.5
+You stand there for a while. ~.5 | You've still got your arm up. ~1.5
+So that's two things you've learned about being rescued. ~.4 | You can't just ask. ~.3 | You have to ask so that nobody can get it wrong. ~.9
+You turn round. ~.4 | And you look at the sunbeds. ~1.2
+
+== help
+Four hundred sunbeds. ~.5
+From up in space, one person's too small to see. ~.3 | But a satellite can take a picture of something the size of a car. ~.4
+So you need to write something really, really big. ~.6
+It takes you four days. ~.3 | You drag every sunbed up to the top deck. ~.3 | You put them in lines. ~.5 | They all have to face the right way. ~.3 | Susan sits on the ones that are finished. ~.7
+H. ~.6 | E. ~.6 | L. ~.7
+And on the last bit of the P, ~.5 | you run out of sunbeds. ~1.2
+So it says ~.3 | HELF. ~1.3
+"They'll know what I mean," you say. ~1.2
+Now. ~.3 | Remember Nigel? ~.7
+Nigel's the man who did the counting. ~.3 | And Nigel hasn't slept properly for three months. ~.6
+Because when he got home, he found something in his pocket. ~.5 | It was the key list. ~.3 | One thousand bedroom keys. ~.3 | Nine hundred and ninety nine came back. ~1.0
+@nigel Somebody didn't check out. ~.9
+He told his boss. ~.3
+@boss Nigel, it sank. ~.6
+He told the coastguard. | He told the navy. | He told a man on a bus. ~.7
+And every night, after work, Nigel looks at pictures of the sea. ~.4 | Thousands of them. ~.3 | From satellites. ~.3 | It's all just blue. ~.8
+Blue. ~.5 | Blue. ~.5 | Blue. ~.9
+And then, one Thursday, ~.8
+there's a little white ship. ~.9 | And on the top, in very small letters, ~.9
+@nigel Helf. ~1.5
+
+== rats
+Nigel runs all the way to the office. ~.4 | He's still got his slippers on. ~.5
+@nigel It didn't sink! And there's somebody on it! They can write! ~.7
+The boss looks at the picture. ~.9
+@boss It can't be a person. We counted. You counted. ~.7
+Nigel goes red. ~.7
+@boss So what's alive, on an empty ship, for three months? ~1.0
+And this part's real as well. ~.4
+When that real ship was lost, the newspapers said it was full of rats. ~.3 | Hungry ones. ~.3 | They said it was coming to Britain. ~.3 | It was on the front page. ~.5
+There was never any proof of a single rat. ~.3 | But it was a very good headline. ~.7
+So by Friday, it's everywhere. ~.5
+@news The Jolly Duchess is still afloat. And experts say it's full of rats. Rats that can spell. ~.7
+A professor explains it. ~.3 | One rat can have sixty babies in a year. ~.3 | And those babies have babies. ~.3 | So by now, there could be thousands. ~.5
+@prof And they've moved four hundred sunbeds. These are organised rats. ~.8
+People buy traps. ~.25 | People buy cats. ~.25 | The cats look worried. ~.8
+Somebody draws what the rats might look like. ~.4 | They've got little hats. ~.9
+@nigel It's a person! ~.4
+@news That was Nigel, who isn't very good at counting. ~.9
+And out on the sea, you're lying on the last sunbed, | with Susan on your tummy. ~.8
+"Any day now," you tell her. ~1.4
+
+== bottles
+Day one hundred and thirty. ~.4
+Nobody's come. ~.3 | So you try the oldest trick in the sea. ~.6
+You write a letter, ~.3 | you put it in a bottle, ~.3 | and you throw it as far as you can. ~.8
+It lands on the deck below. ~.9
+You go and get it. ~.3 | You throw it again. ~1.0
+Now, this does work. ~.3 | It just isn't very fast. ~.5
+In {1886|eighteen eighty six}, some German sailors threw a bottle off a ship, to find out where the sea would take it. ~.4 | Somebody found it, on a beach in Australia, in {2018|twenty eighteen}. ~.5
+That's a hundred and thirty two years. ~.8
+You look at Susan. ~.6 | "We'd better do a few," you say. ~.8
+So you do three hundred. ~.5
+The first one says, "Help. I'm stuck on a cruise ship. Please tell somebody." ~.6
+The fiftieth one says, "Help. Ship. Me." ~.6
+The two hundredth one's mostly about Susan. ~.9
+And they bob off, all in a line, like ducklings. ~1.0
+And three weeks later, one of them lands on a beach. ~.5 | A real beach, with a real person on it. ~.5
+He picks it up. ~.5 | He takes out the cork. ~.5 | He unrolls the letter. ~.8
+And it's Trevor. ~1.3
+Trevor reads it. ~.6 | Trevor reads it again. ~.9 | Trevor looks out to sea, for a long time. ~1.3
+@trevor Litter. ~1.1
+And he puts it in the bin. ~1.0
+To be fair to Trevor, he put the bottle in the glass, ~.3 | and the paper in the paper. ~1.0
+There are still two hundred and ninety nine out there. ~.4 | So if you ever find one, on a beach, ~.4 | do read the back. ~1.2
+
+== summer
+Nobody comes. ~.9
+June goes past. ~.4 | July goes past. ~.5
+But a funny thing's happening under the ship. ~.5
+If you leave anything floating in the sea for long enough, | things start to live on it. ~.4
+First there's green slime. ~.3 | Then there's weed. ~.3 | Then barnacles. ~.4 | Then little fish come, to hide under it. ~.3 | Then big fish come, to eat the little fish. ~.5
+Scientists aren't completely sure why fish love floating things so much. ~.3 | They just do. ~.3 | Fishermen put rafts out specially. ~.5
+And you're the biggest raft in the ocean. ~.7
+So now you've got fish under you, ~.3 | and dolphins after the fish, ~.4 | and one whale, ~.5 | who just seems to like you. ~1.0
+You make a fishing rod, out of a curtain pole. ~.4 | You sit on a balcony in a captain's hat. ~.5 | You catch a fish. ~.6 | You say sorry to the fish. ~.9
+You plant a garden in the crazy golf. ~.4 | Tomatoes, on the third hole. ~.3 | Potatoes, in the windmill. ~.5 | You think about Trevor. ~.9
+You've got a washing line in the casino. ~.3 | You've got a football pitch in the ballroom. ~.3 | Susan's in goal. ~.3 | She's small, but she reads the game well. ~.9
+You've read every book in the library. ~.4 | There are nine. ~.3 | One of them's called The Sinking Ship. ~.3 | You put it back. ~.9
+And it's sunny, ~.3 | and there's no queue for anything. ~.5
+This is the best holiday anybody's ever had. ~1.2
+You say that to the captain. ~.6 | Then you say it again. ~1.3
+
+== glow
+One night in August, you can't sleep. ~.6
+It's hot. ~.3 | It's Toilet One Hundred and Fifty Six that's keeping you awake. ~.8
+So you go out on deck, in the dark. ~.6 | There's no moon. ~.5 | There's no light at all. ~.8
+And you look down, ~.5 | and the sea's switched on. ~1.5
+It's blue. ~.5 | It's glowing. ~.4 | All the way along the side of the ship, wherever the water moves. ~1.0
+It isn't magic. ~.4 | It's better. ~.5
+It's tiny living things, too small to see. ~.3 | There are millions of them in every bucket. ~.4 | And when something bumps them, they light up. ~.7
+Nobody's completely certain why. ~.3 | The best guess is, it's a burglar alarm. ~.5
+Something tries to eat them, so they switch the lights on, ~.3 | and something bigger comes along and eats the burglar. ~.9
+You drop in a spoon. ~.6 | It falls, and falls, like a little blue comet. ~1.1
+Then the dolphins come. ~.6 | And every dolphin's made of light. ~1.3
+You can see them turn. ~.4 | You can see them breathe. ~1.2
+And above you, there are more stars than you've ever seen in your life. ~.5 | At home, you can see about a hundred. ~.3 | Out here, there are thousands. ~.7
+So there are lights above you, and there are lights below you, ~.5 | and one big dark ship in the middle, ~.5 | with one little person on it. ~1.4
+"Well," you say. ~.8
+You can't think of anything to put after it. ~1.8
+You stay up till it gets light. ~.6 | You don't want to go in first. ~.4 | It'd be rude. ~1.5
+
+== ducks
+Day one hundred and seventy. ~.4
+Something bumps into the ship. ~.7 | Something small. ~.7
+You look over the side. ~.8
+It's a rubber duck. ~1.2
+And this one's true, too. ~.4
+In {1992|nineteen ninety two}, a ship in the Pacific lost a box in a storm. ~.3 | And inside the box were twenty eight thousand, eight hundred bath toys. ~.4 | Yellow ducks. | Red beavers. | Blue turtles. | Green frogs. ~.6
+They floated off in every direction. ~.3 | They turned up in Alaska. ~.3 | They turned up for years. ~.4
+And a scientist started writing down where. ~.3 | Because it turns out, if you want to know how the sea moves, | you need to drop something in it, and see where it goes. ~.4 | And nobody would ever have let him drop that many ducks. ~.9
+Your duck's all faded. ~.4 | It's been out here a lot longer than you. ~.9
+"Where've you been?" you say. ~1.1
+You put it on the dinner table. ~.4 | So now there's you, | and Susan, | and the captain, | and the duck. ~.6
+Nobody says anything. ~1.2
+And you notice something. ~.6
+You've laid a place for Trevor. ~1.8
+
+== lonely
+It sort of creeps up on you. ~.9
+It isn't a big sad thing. ~.4 | It's little things. ~.7
+You find a good joke in a cracker, ~.3 | and you turn round to tell somebody. ~1.3
+You see the best sunset there's ever been. ~.5 | Purple, and gold, and pink. ~.5 | And you hear yourself say, ~.4 | "Look at that." ~1.6
+And nobody looks. ~1.6
+People who live alone for a long time say the same thing. ~.4 | Sailors, and explorers, and astronauts. ~.4 | You don't miss the parties. ~.3 | You miss the bits in between. ~1.0
+Somebody else's music, through a wall. ~.8
+Somebody asking if that seat's taken. ~.8
+An elbow in your soup. ~1.5
+So one night, you go to the buffet. ~.6
+You take a plate. ~.5
+And you stand ~.4 | where the queue used to be. ~1.5
+You wait for a bit. ~1.5
+Then you take one step forward. ~1.5
+And you wait again. ~2.0
+Susan comes, and stands behind you. ~2.2
+
+== visitors
+Day two hundred and five. ~.4
+You wake up, ~.3 | and you can hear feet. ~1.2
+Not Susan's feet. ~.5 | Big feet. ~.9
+There's a little boat tied to the side of the ship. ~.4 | And there are three people on your stairs, with torches. ~.9
+They're treasure hunters. ~.4
+Because an empty ship's worth a lot of money, if you can find one. ~.4 | And people do find them. ~.5
+In {1931|nineteen thirty one}, a ship called the {Baychimo|Bay cheemo} got stuck in the ice, up in the Arctic. ~.3 | So the crew went home. ~.5
+And the ship didn't sink. ~.3 | It just floated about, with nobody on it, | for thirty eight years. ~.6 | People kept seeing it. ~.3 | Now and then, somebody climbed on board and had a look round. ~.6
+And nobody knows where that one is either. ~.9
+So now it's your turn. ~.3 | You've got visitors. ~.7
+You're so happy, you don't stop to get dressed. ~.4 | You don't stop to have a wash. ~.5
+And you've just been baking. ~.8
+So this is what they see. ~.7
+It's dark. ~.4 | The piano's playing. ~.3 | That's Susan. ~.7
+And at the top of the stairs there's something white, from head to toe, ~.4 | with a great big beard, ~.4 | and a ladle. ~.9
+And it opens its arms, ~.4 | and it says, ~.5
+"Stay." ~1.3
+You meant to say, would you like to stay for dinner. ~.5 | You're a bit out of practice. ~.9
+One of them drops his torch. ~.4 | One of them drops his trousers. ~.6 | One of them goes straight through a window. ~.9
+"No, wait!" you say. ~.3 | "I've made buns!" ~.8
+You run after them, with the buns. ~.6 | It doesn't help. ~1.0
+You've never seen anybody row that fast. ~.5 | They've still got their anchor down. ~.4 | They take the anchor with them. ~1.2
+And then it's quiet again. ~1.3
+They've left a torch, | and some trousers, | and half a sandwich. ~.8
+You give Susan the cheese. ~.5 | You keep the bread. ~.5 | It's the first thing you've eaten for months that somebody else made. ~1.5
+It's only a cheese sandwich. ~.7 | You make it last all day. ~1.8
+And when they get home, they tell everyone exactly what they saw. ~.6
+@news The rats have a ghost. ~1.5
+
+== leak
+Day two hundred and thirty. ~.4
+You drop a pea. ~.6
+The pea rolls off the table. ~.6 | It rolls across the floor. ~.5 | It rolls out of the door. ~.9
+That's odd. ~.9
+You put down a tomato. ~.5 | Off it goes. ~.8
+The ship's leaning. ~1.2
+You go down. ~.3 | And down. ~.3 | And down. ~.3 | Past the cabins, | past the kitchens, | past the door. ~.4 | You hold your nose for the door. ~.6
+And at the very bottom of the ship, your slippers go splash. ~1.3
+It's a hole. ~.4 | It's only the size of a plate. ~.5
+But a hole that size, that far down, | lets in about two baths full of water, | every single second. ~.9
+Now, a ship's a bit like an egg box. ~.4 | It's split into lots of rooms, with very thick doors. ~.3 | So if one room fills up, you shut it in. ~.5
+You find the door. ~.3 | It's made of steel. ~.3 | It weighs more than a cow. ~.4 | And it hasn't been moved by hand for thirty years. ~.7
+You pull. ~.9 | The water's at your knees. ~.6
+You pull. ~.9 | The water's at your tummy. ~.6
+And Susan runs along the pipe, ~.4 | and bites through a bit of string, ~.5 | that was holding the handle. ~.9
+Clang. ~1.5
+It holds. ~1.3
+You sit on the stairs, all wet, and you don't say anything for a minute. ~1.2
+People always say that rats leave a sinking ship. ~1.0
+Susan shakes her feet. ~.9 | She sits down next to you. ~1.8
+She didn't, though. ~2.0
+The ship stays wonky. ~.5 | From now on, everything you own lives on the left. ~1.2
+
+== storm
+And then it's winter. ~.9
+The winter storms out here are some of the biggest in the world. ~.5
+Between Iceland and Britain, there's a buoy that measures the waves. ~.3 | One day in {2013|twenty thirteen}, they were nineteen metres high. ~.4 | That's a six storey building. ~.3 | And that wasn't the biggest one. ~.3 | That was the average. ~1.0
+Ships have a trick for waves like that. ~.3 | You point the front at them, and you keep going. ~.5
+You haven't got a going. ~1.0
+So on day two hundred and eighty eight, you tie everything down. ~.4 | You tie down the chairs. | You tie down the captain. | You tie down the duck. ~.6
+You forget about the piano. ~1.2
+The first wave picks up the whole ship, ~.6 | and holds it there, ~.8 | and lets go. ~1.5
+The pool leaves the pool. ~.9
+Nine thousand tiny jars of jam come down the stairs. ~1.0
+The piano goes across the ballroom. ~.4 | It comes back. ~.4 | It's playing something. ~.3 | It's better than you are. ~1.0
+You get into a bath. ~.4 | It's the only thing that's screwed to the floor. ~.5 | You hold on to the taps. ~.4 | Susan holds on to you. ~1.0
+And it goes on all night. ~.8
+And about four in the morning, there's a knock in the wall. ~.3 | And the emergency battery wakes up, for a second, in the dark. ~.9
+@tannoy It's another beautiful day. ~1.8
+And you start to laugh. ~.9 | And you can't stop. ~.8
+And then it isn't really laughing. ~2.2
+In the morning, it's flat. ~.6 | It's as flat as a plate. ~.6 | The sun comes up, as if it never did anything. ~1.0
+You count what's left. ~.5 | One ship. ~.3 | One captain, a bit bent. ~.3 | One duck. ~.3 | One rat. ~.9
+One you. ~1.6
+@nigel Three thousand. ~.3
+No, Nigel. ~1.2
+
+== christmas
+It's Christmas. ~.6
+You've got a tree. ~.3 | It's forty umbrellas. ~.6
+You've got presents. ~.3 | You wrapped them yourself, so they're not a big surprise. ~.6
+The captain gets a new foot. ~.6 | Susan gets a whole cheese. ~.4 | She cries. ~.3 | Or it's the cheese. ~.8
+And Susan's got something for you. ~.8
+It's a cracker. ~.6 | It's only been chewed a bit. ~1.5
+And at home, Nigel's got Christmas dinner with his mum. ~.5 | And he's laid an extra place. ~1.0
+@mum Who's that for? ~.8
+@nigel I don't know yet. ~1.8
+Because Nigel's been counting again. ~.5 | But this time he's doing it slowly. ~.6
+He's counted ten kilometres a day. ~.3 | He's counted the wind. ~.3 | He's drawn a line across a map, ~.4 | and the line stops ~.5 | at the end of his road. ~1.3
+@nigel It's coming here. ~1.5
+He tells his boss. ~.4
+@boss The rats are coming here? ~1.2
+He really should've said it differently. ~1.3
+
+== cheese
+So Britain gets ready for the rats. ~.7
+They close the beach. ~.3 | They build a wall. ~.3 | The wall's got a mousehole painted on it, to trick them. ~.8
+The army comes. ~.25 | The navy comes. ~.3 | Eleven hundred cats come, and go to sleep on the navy. ~.8
+And a man from the government has a big idea. ~.5
+@boss Cheese. ~.9
+They make the largest cheese in history. ~.4 | It's the size of a church. ~.4 | They put it on the end of the pier. ~.5
+The plan is, the rats all run to the cheese. ~.3 | And then, ~.5
+@boss We haven't done that bit. ~1.0
+There's a song about the rats. ~.3 | There's a film about the rats. ~.3 | There are children who want to be a rat when they grow up. ~.7
+And on the end of the pier, next to the cheese, there's one man, | with a folding chair, | and a sign. ~.7
+The sign says, ~.3 | "Welcome home, whoever you are." ~1.6
+
+== sail
+Day three hundred and fifty seven. ~.5
+You smell something. ~.8
+It's not the door. ~.6 | It's nice. ~.6
+It's grass. ~1.5
+Then there's a seagull. ~.4 | Then there's a crisp packet. ~.5
+And then there's a thin, grey line. ~1.3
+Land. ~1.6
+You look at the captain. ~.4 | The captain looks at the land. ~.4 | He's facing that way. ~.9
+Then you look at the map. ~.7
+And you do some more sums on a bingo card. ~.7 | You don't like them. ~1.0
+Because in front of the land, there are rocks. ~.5 | And the wind doesn't know about rocks. ~1.0
+You're going to miss the harbour by two kilometres. ~.9
+You need to turn. ~.3 | Only a little bit. ~.4 | But a little bit's a lot, if you start early. ~.5
+If you turn a ship by just two degrees, ~.3 | then sixty kilometres later, | you're two kilometres to the side. ~.8
+Two degrees. ~.3 | That's all you need. ~.5
+You haven't got an engine. ~.5 | What've you got? ~1.1
+You've got a thousand bedrooms. ~.8
+You've got two thousand clean sheets. ~1.3
+You sew for two days and two nights. ~.3 | You sew with curtain hooks. | You sew with fishing line. ~.3 | Susan runs through with the string, over and under. ~.3 | She's the fastest needle you've ever seen. ~.9
+You hang it from the funnel, | to the water slide, | to the mast. ~.7
+It's the worst sail in the history of sailing. ~.4 | It's got a monogram. ~.8
+And there's no wind. ~1.2
+And you wait. ~1.5
+And a corner lifts up. ~1.3
+And the whole thing goes ~.3 | whoomph. ~1.8
+And forty thousand tonnes of Jolly Duchess, ~.5 | very, ~.3 | very, ~.3 | slowly, ~.6
+turns. ~2.0
+
+== land
+Day three hundred and sixty five. ~.9
+There's a beach. ~.3 | There are fifty thousand people on it. ~.4 | They've all got a net. ~.8
+@news And here she comes. The ship of the rats. ~.9
+The whole country goes quiet. ~1.2
+Out of the fog comes a cruise ship. ~.5 | It's leaning over. ~.3 | It's got weed down to its knees. ~.3 | It's got four hundred sunbeds on the roof, | and a sail made of pants. ~.6
+You did run out of sheets. ~1.1
+@boss Wait for it. ~.9
+And you're up at the front. ~.3 | And you can see the pier. ~.5 | And it's getting bigger. ~.8
+And you remember something about ships. ~.6
+You've learned how to keep one going. ~.6 | You've learned how to turn one. ~.9
+Nobody's ever told you how to stop. ~1.5
+"Susan," you say. ~.4 | "What's that big red handle?" ~1.0
+It's the anchor. ~.4 | You don't need electricity for an anchor. ~.3 | It's nine tonnes. ~.3 | It knows where down is. ~.9
+You pull the handle. ~.7 | It's stuck. ~.9
+Two hundred metres. ~.7
+You pull. | Susan pulls. ~.8
+One hundred metres. ~.7
+You jump on it. ~.4 | You tie the captain to it. ~.7
+Fifty. ~.9
+And you say something you never thought you'd say. ~.8
+"Sorry, Captain." ~1.3
+And you push him over the side. ~1.5
+Clunk. ~1.0
+And nine tonnes of anchor goes down, ~.4 | and the chain goes after it, ~.5 | and the whole ship groans, ~.4 | and slows, ~.5 | and slows, ~.7
+and stops. ~1.5
+One metre from the cheese. ~2.0
+Nobody moves. ~1.0
+Then a little door opens, in the side of the ship. ~1.3
+Fifty thousand people lift up their nets. ~1.3
+And out comes one rat. ~1.5
+In a sock. ~1.5
+And everybody screams. ~1.8
+And behind her, ~.5 | in a dressing gown, ~.4 | and duck slippers, ~.5 | with a very long beard, ~.9
+there's you. ~2.0
+"Hello," you say. ~.5 | "Is this the queue?" ~2.2
+
+== count
+It's very quiet. ~1.0
+And then a man gets up off a folding chair. ~.6 | He walks right up to you. ~.5 | He's shaking a bit. ~.5 | And he puts out one finger. ~1.0
+@nigel One. ~2.5
+And then he's crying, ~.5 | and you're crying, ~.5 | and Susan's in the cheese. ~1.8
+It's on every television in the world. ~.5
+@news There are no rats. There's one rat. She's lovely. ~1.2
+And a fisherman in Newfoundland spits out his tea. ~1.5
+@fisher Oh no. ~1.5
+And then somebody taps you on the shoulder. ~.5 | It's a lady from the cruise company. ~.3 | She's got a very long piece of paper. ~.9
+@desk Did you have anything from the minibar? ~1.8
+Your holiday was for seven nights. ~.3 | You stayed for three hundred and sixty five. ~.7
+And you had one thousand chocolates. ~.7
+The bill goes off the pier. ~1.0
+But there's an old law of the sea. ~.4 | It's hundreds of years old, and it's still real. ~.4
+If a ship's been left behind, and it's in danger, | and somebody saves it, ~.4 | then the owners owe that person a reward. ~.8
+And it works even better, if the captain told everyone to get off. ~1.0
+The lawyers argue about it for a month. ~.5 | They add up the ship. | They take off the chocolates. ~.6
+And in the end, it comes to ~.5 | four pounds. ~1.5
+And the ship. ~2.0
+They didn't want her. ~.4 | She smells. ~.3 | Somebody opened the door. ~1.8
+
+== queue
+So that's how you got stuck on a cruise ship for a year. ~1.0
+People ask what you missed the most. ~.5 | Was it your bed? ~.3 | Was it television? ~.3 | Was it a toilet that works more than once? ~.9
+And it was that, quite a lot. ~1.0
+But the first morning you're home, you go out, | and you walk down the road, ~.4 | and there's a bakery. ~.5
+And there are forty people outside it. ~.8
+Somebody's got an elbow in somebody. ~.4 | Somebody's singing. ~.4 | And right at the front, ~.5 | a man called Trevor is choosing a bun. ~1.3
+He puts the bun back. ~1.5
+And you get on the end. ~1.0
+And somebody comes, and stands behind you. ~1.8
+And it takes an hour. ~1.5
+And it's the best queue you've ever been in. ~2.5
+So. ~.3 | If you had a whole ship, all to yourself, for a year, ~.4 | what's the first thing you'd do? ~.4 | And who'd you save a sunbed for? ~1.8
+Oh, and the Jolly Duchess never did get turned into spoons. ~.5
+She's a hotel now. ~.3 | She's parked by the cheese. ~.6 | There's a life size cardboard captain by the stairs. ~.4 | He's a bit wet. ~1.2
+And there's bingo, every day, at four. ~1.3
+Susan always wins. ~2.5
+@tannoy It's another beautiful day. ~2.0

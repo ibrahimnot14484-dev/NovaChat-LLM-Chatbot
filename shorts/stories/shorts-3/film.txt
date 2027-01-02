@@ -1,0 +1,33 @@
+# Three Shorts on subjects with no matching video found on YouTube (checked 31 December 2026). Each == is one Short.
+== sark-invasion
+[title] In {1990|nineteen ninety}, / one man* tried to / <inv>invade* a whole island. ~0.3
+[isle] Sark* is a tiny island / in the English <chan>Channel*. ~0.15 / It has <cars>no cars*. ~0.35
+[posters] A French physicist* / arrived with a <gun>gun*, / and put up <post>posters*. ~0.3
+[read] They said / he was taking over*. ~0.15 / Tomorrow*. ~0.15 / At <noon>noon*. ~0.35
+[bench] So the next day, / the island's constable* / went and found him / on a <bench>bench*, / waiting* for noon. ~0.35
+[nice] The constable said, ~0.1 / <nice>nice gun*. ~0.4
+[mag] So the man / <mag>took the bullets out*, / to let him admire* it. ~0.35
+[punch] And the constable / <punch>punched him* / on the nose. ~0.5
+[jail] He got / <days>seven days* in jail. ~0.3
+[again] And the next year, / he tried <again>again*. ~0.35
+[duck] The duck / has put up / <duck>his own* poster. ~1.4
+== ant-wages
+[title] What if we paid / every <ant>ant* on Earth / the minimum <wage>wage*? ~0.3
+[many] There are about / {20|twenty} quadrillion* of them. ~0.2 / That's more than / two million* ants / for <you>each of you*. ~0.35
+[rate] In Britain, / they'd get / <rate>{£12.71|twelve pounds seventy one}* an hour. ~0.35
+[bill] So one hour* of ants / would cost / <cost>{254|two hundred and fifty four} / quadrillion* pounds. ~0.35
+[world] That's more than / the whole world* makes / in <years>two thousand years*. ~0.35
+[gone] A year of / all the world's money* / would be gone / in <sec>two seconds*. ~0.35
+[lazy] And in some colonies, / about {40%|forty percent}* of the workers / hardly <lazy>do anything*. ~0.4
+[boss] Nobody tell / the <boss>queen*. ~0.45
+[duck] The duck / has <duck>applied for a job*. ~1.4
+== sun-bill
+[title] What if the Sun* / sent us / <bill>a bill*? ~0.3
+[free] It's left the light on* / for four and a half / billion* years. ~0.2 / For <free>free*. ~0.35
+[meter] Sunlight hits the Earth / with {173,000|a hundred and seventy three thousand}* / terawatts of <power>power*. ~0.3
+[rate] At British electricity prices*, / that's about / <cost>{£56 trillion|fifty six trillion pounds}* / an hour. ~0.35
+[broke] We'd spend a year / of the whole world's money* / in <two>under two hours*. ~0.35
+[refund] About a third* of it / bounces straight off*. ~0.15 / So we'd want a <refund>refund*. ~0.35
+[cut] And the Sun / would <cut>cut us off*. ~0.4
+[dark] We'd find out / <eight>eight minutes* later. ~0.5
+[duck] Luckily, / the duck / has found the <duck>meter*. ~1.5

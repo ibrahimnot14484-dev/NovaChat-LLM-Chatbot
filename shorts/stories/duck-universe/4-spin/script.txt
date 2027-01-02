@@ -1,0 +1,20 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+Lever number four*. ~0.15 / Spin*. ~0.4
+You think / you're sitting still*. ~0.15 / You're not*. ~0.3
+The Earth is turning, / and at the equator, / it carries you along / at more than / sixteen hundred kilometres* / an hour. ~0.35
+You don't feel* it, / because everything around you / is moving too*. ~0.15 / The ground*. The air*. ~0.1 / Your tea*. ~0.5
+Then the duck / stops the Earth*. ~0.5
+The ground stops*. ~0.35 / You don't*. ~0.5
+Every person, / every dog*, / and every elephant* / carries on going east*, / faster than / a passenger jet*. ~0.5
+The air keeps going too, / so now there's a wind / faster than sound*. ~0.35
+And so does the sea*. ~0.3 / Let's not talk about / the sea*. ~0.6
+There is one safe* place. ~0.2 / Stand exactly / on the North Pole*, / and you just / stop turning round*. ~0.2 / You'd barely notice*. ~0.6
+And once the wind dies down, / there's a new problem. ~0.15 / With no spin, / one day* / lasts a whole year*. ~0.35
+That's six months / of sunshine*, ~0.2 / then six months / of night*. ~0.4
+It's a great time / for a nap*. ~0.2 / It's a terrible time / to say, / see you tomorrow*. ~0.6
+And here's a true* one. ~0.15 / The Earth really is / slowing down*. ~0.15 / Every century, / a day gets longer / by about / two thousandths* / of a second. ~0.35
+So you have / slightly more time* / than your great grandparents. ~0.2 / Don't waste it on ducks*. ~0.6
+Spin goes back on*. ~0.2 / Everybody / please hold on*. ~0.7

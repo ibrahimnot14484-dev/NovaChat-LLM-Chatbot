@@ -1,0 +1,15 @@
+# voice: bm_george
+# speed: 1.18
+# How to write lines: see stories/eiffel-tower/script.txt
+
+What if gravity* / quit* / for one* second? ~0.2
+If you're / standing still*, / almost nothing* happens. ~0.15
+You'd float up / less than / {2|two} centimetres*. ~0.25
+But if you / just jumped*, / you're in trouble*. ~0.2
+Normally, / gravity slows you / down*. ~0.15 / Now, / nothing* does. ~0.2
+You sail up / {3|three} metres*, / as high as / a basketball* hoop. ~0.3
+Then the second / ends*. ~0.5
+Everyone / who was running* / is in the air* too. ~0.2
+So is every dog*, / every football*, / and every pancake*. ~0.3
+One second. / Then it all / comes down*. ~0.6
+So if gravity / ever quits*, ~0.25 / don't jump* / for joy*. ~1.5

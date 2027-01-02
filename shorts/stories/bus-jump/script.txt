@@ -1,0 +1,16 @@
+# voice: bm_george
+# speed: 1.18
+# How to write lines: see stories/eiffel-tower/script.txt
+
+In {1952*|nineteen fifty two}, / a London bus* / jumped* / over Tower Bridge*. ~0.2
+Really*. ~0.1 / With about / twenty* people / on board. ~0.2
+Tower Bridge / opens* in the middle, / to let ships* through. ~0.15
+So before it moves, / somebody stops / the traffic*. ~0.25
+But that day*? ~0.2 / Nobody* did. ~0.35
+Albert* Gunter / was driving / the number {78*|seventy eight}, / when the road / started to rise*. ~0.25
+Brake*, / and the bus / might end up / in the river*. ~0.25
+So Albert did / the opposite*. ~0.15 / He put / his foot down*. ~0.3
+The bus flew / off the edge*, / and dropped / onto the other side*. ~0.45
+Some people / were hurt. / But everyone* / survived*. ~0.25
+And Albert's / reward*? ~0.2 / Ten pounds*. ~0.2 / And a day off*. ~0.3
+He said he'd keep / five* for himself, / and give five* / to his wife*. ~1.6

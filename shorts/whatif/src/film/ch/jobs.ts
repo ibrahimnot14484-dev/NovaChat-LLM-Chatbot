@@ -1,0 +1,58 @@
+import { S, Y, you, it, art, start, now, count, go, mixN, both, glow, who, queue, INK, mob, P, CREW, COOK, LADY, type List } from "../ship/all";
+start(); now({ day: "DAY 17", off: true });
+const RC: any = { add: [["reception", { x: 0, z: 1.4 }]] };
+const shades = { f: { lid: 0.3, mouth: "line", gaze: [0, -0.4] } };
+const desk = { h: 2, dy: 0.15, ...RC };
+const spot = (x: any) => glow(x, 960, 520, 720, "255,240,190", 0.35);
+export default [
+  S("Day seventeen", "deck half 8", [you("hold:mop")], { h: 1.9 }),
+  S("The ships getting", "buf full 10 8", [you("down", { x: -1.2, z: 0.4 }), it("crumbs", { x: 0.3, y: 0.02, z: 0.8, s: 0.9 }), it("lobster", { x: 1.1, y: 0.02, z: 0.5, s: 0.5, rot: 140 }), it("towel", { x: 0.6, y: 0.02, z: 0.1, s: 0.7, rot: 70 }), it("cake", { x: 1.9, y: 0.05, z: 0.1, s: 0.5, rot: 78 })], { h: 3.2 }),
+  S("On a big cruise", "pool wide 8 8", [mob(10, ["cheer", "watch"], { x: 1.2, w: 5, d: 1.6, seed: 4 }), who(CREW[0], "hold:tray", { x: -3.2, z: 0.6 }), who(CREW[1], "hips", { x: -4.4, z: 0.4 })], { h: 4.8, day: null }),
+  S("There are cooks", "deck full 10", [who(COOK, "hold:ladle", { x: -1.8 }), who(CREW[2], "hold:mop", { x: -0.6 }), who(CREW[3], "salute", { x: 0.6 }), who(LADY, "sing", { x: 1.8 })], { h: 3, day: null }),
+  S("There were a", "deck wide 14 10", [mob(40, ["wait", "watch"], { w: 11, d: 6, seed: 31 })], { h: 5.6, day: null, over: count(() => "1,000", { y: 200 }) }),
+  S("Now theres you", "deck wide 14 10", [you("calm")], { h: 5.6, over: count(() => "1", { y: 200 }) }),
+  S("So you do it", "deck half 6", [you("salute")], { h: 1.8 }),
+  S("You make a time", "table half 6", [you("read:page=8 CHEF|9 CLEAN|10 POOL|12 LUNCH", { z: -0.35 })], { h: 1.5, dy: 0.1 }),
+  S("At eight", "kit half 8", [you("hold:ladle")], { h: 1.8 }),
+  S("You make the toast", "kit half -6", [you("show:toast")], { h: 1.8 }),
+  S("You watch the toast", "kit 1.2 4 4", [it("toast", { x: -0.3, y: 0.94, z: -1.95, s: 0.9 }), you("calm", { x: 0.35, z: -1.3, yaw: -24, f: { lid: 0, mouth: "line", gaze: [-0.7, -0.3] } })], { h: 1.4, dy: 0.55, dz: -1.7 }),
+  S("At nine", "corr half 6", [you("hold:mop", { z: 0.6 })], { h: 2, dz: 0.6, dy: 0.1 }),
+  S("Youve got eleven", "corr wide 0 5", [you("hold:mop", { z: -1.4, yaw: 8 })], { h: 3, z: [1.16, 1] }),
+  S("You do a corner", "corr full 20 12", [you("hold:mop", { x: -0.9, z: 0.5, yaw: -40, on: { corner: "hips" } })], { h: 2.3, dx: -0.4, dz: 0.5 }),
+  S("At ten", "pool half 8", [you("hold:binoculars")], { h: 1.7 }),
+  S("You watch the pool", "pool wide -10 9", [you("sit", { y: 0.05 })], { h: 4.4, add: [["chair", { x: 0, z: 7.1 }]], z: [1, 1.12] }),
+  S("At twelve", "table half 8", [you("hold:tray", { z: -0.9 })], { h: 1.7, dy: 0.05 }),
+  S("Is everything", "table half -6", [you("both:tray", { z: -0.9, f: { lid: 0.2, mouth: "smile", gaze: [0, -0.5] } })], { h: 1.6, dy: 0.1 }),
+  S("You sit down", "table half 6", [you("calm", { z: -0.35 }), it("toast", { y: 0.84, z: 0.4, s: 0.7 })], { h: 1.6, dy: 0.1 }),
+  S("The toasts", "table big 4", [you("show:toast", { z: -0.35, f: { lid: 0.5, mouth: "sad", browL: { h: 0, r: 12 }, browR: { h: 0, r: 12 } } })], { h: 1.3, dy: -0.15 }),
+  S("It gets quite", "table half -8", [you("shout", { z: -0.35, on: { heated: "cross" } }), it("toast", { y: 0.84, z: 0.4, s: 0.7 })], { h: 1.7, dy: 0.1, shake: (c) => 5 * Math.sin(c.T * 30) * Math.exp(-c.t) }),
+  S("So you go", "hall full 8 5", [you("walk", { x: -2.1, z: 0.6, v: 0.6, yaw: 60 })], { h: 3.2, ...RC }),
+  S("Theres a little", "hall 0.9 4 6", [it("bell", { x: 0, y: 1.1, z: 0, s: 0.9 })], { h: 1.0, dy: 0.9, ...RC }),
+  S("You ring it", "hall half 4", [you("press", { x: -0.35, z: 0.55, yaw: 14, f: { lid: 0.3, mouth: "line", gaze: [0.6, -0.5] } }), it("bell", { x: 0.15, y: 1.1, z: 0, s: 0.5 })], { ...desk }),
+  S("You wait", "hall half 4", [you("calm", { x: -0.35, z: 0.55, yaw: 14, on: { wait: "sideL" } }), it("bell", { x: 0.15, y: 1.1, z: 0, s: 0.5 })], { ...desk }),
+  S("You ring it again", "hall half -6", [you("press", { x: -0.35, z: 0.55, yaw: 14 }), it("bell", { x: 0.15, y: 1.1, z: 0, s: 0.5 })], { ...desk, shake: (c) => 4 * Math.sin(c.T * 40) }),
+  S("Then you remember", "hall full 6 4", [you("blank", { x: -1.9, z: 0.5, v: 0.1, on: { go: "walk" } }), it("bell", { x: 0, y: 1.1, z: 0, s: 0.5 })], { h: 2.9, ...RC }),
+  S("How can I", "hall half 4", [you("calm", { z: -0.75, f: { lid: 0.2, mouth: "smile" } }), it("bell", { x: 0.55, y: 1.1, z: 0, s: 0.5 })], { ...desk }),
+  S("You run back", "hall full 6 4", [you("run", { x: 2.6, z: 0.6, v: -2.2, yaw: -80 }), it("bell", { x: 0, y: 1.1, z: 0, s: 0.5 })], { h: 2.9, ...RC }),
+  S("Its about the", "hall half -4", [you("cross", { x: -0.4, z: 0.55, yaw: 20 }), it("bell", { x: 0.35, y: 1.1, z: 0, s: 0.5 })], { ...desk }),
+  S("You run back", "hall full 6 4", [you("run", { x: -2.6, z: -0.8, v: 2.2, yaw: 80 }), it("bell", { x: 0, y: 1.1, z: 0, s: 0.5 })], { h: 2.9, ...RC }),
+  S("Ive heard", "hall big 4", [you("sideL", { z: -0.75 })], { h: 1.4, dy: 0.05, ...RC }),
+  S("You write it", "hall half 6", [you("read:book=TOAST|BURNT", { z: -0.75 })], { ...desk, h: 1.8 }),
+  S("Theres already", "hall big -4", [you("read:book=POTATO|TREVOR", { z: -0.75, f: { lid: 0, mouth: "o", gaze: [0, -0.5] } })], { h: 1.5, dy: -0.02, ...RC }),
+  S("Its from Trevor", "hall 0.9 0 4", [it("page", { x: 0, y: 1.16, z: 0.1, s: 0.95, text: "FROM:|TREVOR" })], { h: 1.0, dy: 1.05, ...RC }),
+  S("Its about a", "hall 0.9 0 4", [it("page", { x: -0.3, y: 1.16, z: 0.1, s: 0.95, text: "FROM:|TREVOR" }), it("potato", { x: 0.45, y: 1.1, z: 0.15, s: 0.9 })], { h: 1.2, dy: 1.0, ...RC }),
+  S("And at eight", "ball wide 0 6", [you("bow", { y: 0.6, z: -6 })], { mood: "night", h: 5.2, top: spot }),
+  S("You sing", "stage half 4", [you("sing")], { mood: "night", h: 1.7, top: spot }),
+  S("You do a magic", "stage half -6", [you("show:wand", { on: { trick: "both:hat" } })], { mood: "night", h: 1.8, top: spot }),
+  S("You pick", "stage full 8", [you("point", { yaw: 20 })], { mood: "night", h: 2.8, top: spot }),
+  S("Youre very", "ball half 6", [you("shock", { z: 1 })], { mood: "night", h: 1.6, dz: 1 }),
+  S("You get a standing", "ball full -6", [you("calm", { z: 1, f: { lid: 0.2, mouth: "smile", gaze: [0, 0.4] }, p: {} })], { mood: "night", h: 2.8, dz: 1, add: [["chair", { x: -0.9, z: 0.6 }], ["chair", { x: 0.9, z: 0.6 }], ["chair", { x: 1.8, z: 0.6 }], ["chair", { x: -1.8, z: 0.6 }]] }),
+  S("Its only one", "ball wide 4 10", [you("happy", { z: 1 })], { mood: "night", h: 6, add: [-3, -2, -1, 1, 2, 3].map((x) => ["chair", { x, z: 0.6 }] as [string, any]) }),
+  S("But he stands", "ball big 4", [you("happy", { z: 1, f: { lid: 0.5, mouth: "smile" } })], { mood: "night", h: 1.3, dz: 1, dy: -0.05, z: [1, 1.14] }),
+  S("Then you go", "bed half 0 10", [you("read:form", { z: 0.05 })], { mood: "night", h: 1.7, dy: 0.05 }),
+  S("How was your", "bed 1 0 8", [it("form", { y: 0.75, z: 0.1, s: 1 })], { mood: "night", h: 1.1, dy: 0.75 }),
+  S("You give yourself", "bed half 0 10", [you("show:pen", { z: 0.05, f: { lid: 0.4, mouth: "smirk" } })], { mood: "night", h: 1.7, dy: 0.05, over: (x, c) => stars(x, c, 5) }),
+  S("You take one", "bed big 0 8", [you("blank", { z: 0.05, on: { singing: "sideL" } })], { mood: "night", h: 1.4, dy: -0.15, over: (x, c) => stars(x, c, c.word("off") > 0 ? 4 : 5) }),
+] as List;
+function stars(x: any, c: any, n: number) { for (let i = 0; i < 5; i++) { const k = go(c.t, 0.15 + i * 0.12, 0.3 + i * 0.12); x.save(); x.translate(960 + (i - 2) * 150, 170); x.scale(k, k); x.beginPath(); for (let j = 0; j < 10; j++) { const r = j % 2 ? 30 : 66, a = -1.571 + j * 0.6283; x[j ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fillStyle = i < n ? "#FFC93A" : "#6A6590"; x.fill(); x.lineWidth = 9; x.lineJoin = "round"; x.strokeStyle = INK; x.stroke(); x.restore(); } }
+void [Y, art, mixN, both, queue];

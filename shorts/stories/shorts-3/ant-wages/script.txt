@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if we paid / every ant* on Earth / the minimum wage*? ~0.3
+There are about / {20|twenty} quadrillion* of them. ~0.2 / That's more than / two million* ants / for each of you*. ~0.35
+In Britain, / they'd get / {£12.71|twelve pounds seventy one}* an hour. ~0.35
+So one hour* of ants / would cost / {254|two hundred and fifty four} / quadrillion* pounds. ~0.35
+That's more than / the whole world* makes / in two thousand years*. ~0.35
+A year of / all the world's money* / would be gone / in two seconds*. ~0.35
+And in some colonies, / about {40%|forty percent}* of the workers / hardly do anything*. ~0.4
+Nobody tell / the queen*. ~0.45
+The duck / has applied for a job*. ~1.4

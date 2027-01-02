@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+In {1949|nineteen forty nine}, / Big Ben* was late*, / because of some birds*. ~0.35
+One summer evening, / a flock of starlings* / landed on the minute hand*. ~0.3
+It's more than / four metres* long. ~0.15 / A lovely place / for a sit down*. ~0.35
+But the hand / was climbing* up / towards nine o'clock*. ~0.2 / And the birds / were too heavy*. ~0.35
+So the most famous clock* / in Britain / slowed down*. ~0.4
+On the radio*, / the nine o'clock news / started / without its bongs*. ~0.4
+Big Ben was / four and a half* / minutes late*. ~0.35
+By midnight*, / it was right* again. ~0.4
+The duck says / he was / nowhere near it*. ~1.4

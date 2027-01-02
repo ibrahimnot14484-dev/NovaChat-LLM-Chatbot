@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if / the Earth* / wore a scarf*? ~0.35
+To go round the middle*, / it would have to be / forty thousand* / kilometres* long. ~0.35
+That's about / twenty five million* / normal scarves*. ~0.3
+At five hours each, / that's fourteen thousand years* / of knitting*. ~0.2 / Without stopping*. ~0.4
+You'd need the wool / from about / four million sheep*. ~0.35
+Luckily, / Wales* has / more than eight million*. ~0.4
+But most of the equator / is sea*. ~0.15 / So your scarf / would be soggy*. ~0.35
+And then the Moon* / would want one*. ~0.4
+The duck / has found / a loose thread*. ~1.5

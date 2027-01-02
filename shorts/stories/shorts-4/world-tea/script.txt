@@ -1,0 +1,13 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if you had to make / a cup of tea* / for everyone* on Earth*? ~0.3
+Eight billion* mugs of tea / would fill about / eight hundred* / Olympic swimming pools*. ~0.35
+With one kettle*, / you'd be boiling water / for more than / seven thousand years*. ~0.35
+So you should have started / in the Stone Age*. ~0.4
+Or you could / boil it all at once*. ~0.2 / That would take / all of Britain's* electricity, / for about six hours*. ~0.35
+So everyone / would drink it / in the dark*. ~0.4
+And when you'd finally / finished*, / someone would say*, ~0.3
+Actually*, / I'd prefer coffee*. ~0.5
+The duck / is in the teapot*. ~1.4

@@ -1,0 +1,18 @@
+import { drawBird, drawFlyer, KEITH, FLOCK, GULL, FALCON } from "./puppet/bird";
+import { drawPuppet } from "./puppet/draw"; import { pose } from "./puppet/cast"; import { armchair, CHAIR } from "./puppet/solid"; import { Pen, mix } from "./puppet/pen"; import { ITEMS, drawItem } from "./puppet/items"; import * as W from "./people";
+const L: [number, number] = [-0.64, 0.77];
+const bg = (x: any, w: number, h: number, c = "#BFE0F2") => { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = c; x.fillRect(0, 0, w, h); };
+const at = (x: any, px: number, py: number, k: number, f: () => void) => { x.setTransform(k, 0, 0, -k, px, py); f(); };
+export const birds = (x: any, w: number, h: number) => { const K = 300; bg(x, w, h);
+  [0, 35, 65, 90, 140, 180].forEach((y, i) => at(x, 190 + i * 310, 360, K, () => drawBird(x, KEITH, { yaw: y }, { K, L })));
+  at(x, 190, 720, K, () => drawBird(x, KEITH, { yaw: 50, wingR: { to: [0.02, 0.9], bend: -1, feather: "flat" }, lid: 0.2 }, { K, L }));
+  at(x, 500, 720, K, () => drawBird(x, KEITH, { yaw: -60, open: 1, head: [0, 0.03] }, { K, L })); at(x, 810, 720, K, () => drawBird(x, KEITH, { yaw: 30, nod: 1, head: [0.03, -0.09], lid: 0.6 }, { K, L }));
+  at(x, 1120, 720, K, () => drawBird(x, FLOCK[2], { yaw: 60, step: 0.15 }, { K, L })); at(x, 1430, 720, K, () => drawBird(x, GULL, { yaw: 55 }, { K, L })); at(x, 1740, 720, K, () => drawBird(x, FALCON, { yaw: 30 }, { K, L }));
+  [0, 0.2, 0.45, 0.7].forEach((f, i) => at(x, 230 + i * 340, 940, 200, () => drawFlyer(x, FLOCK[i], { yaw: 90 - i * 18, flap: f }, { K: 200, L }))); at(x, 1560, 940, 200, () => drawFlyer(x, KEITH, { yaw: 150, flap: 0.1, el: 25 }, { K: 200, L })); at(x, 1790, 940, 200, () => drawFlyer(x, FLOCK[1], { yaw: 0, flap: 0.05 }, { K: 200, L })); };
+export const hero = (x: any, w: number, h: number) => { const K = 172; bg(x, w, h);
+  [0, 35, 65, 90, 145, 180].forEach((y, i) => at(x, 150 + i * 250, 510, K, () => drawPuppet(x, W.YOU, { ...(i === 1 ? W.TEA : W.STAND), yaw: y }, { K, L })));
+  at(x, 1710, 510, K, () => drawPuppet(x, W.YOU, { ...W.STAND, yaw: 30, legL: { f: 25, k: 10 }, legR: { f: -18, k: 30 }, armL: { a: 8, f: -30, a2: 0, f2: -10 }, armR: { a: 8, f: 30, a2: 0, f2: 60 } }, { K, L }));
+  [20, -28].forEach((y, i) => at(x, 240 + i * 470, 1030, 200, () => armchair(new Pen(x, 200, L, "#210063", 0.02), y, 12, () => { x.save(); x.translate(0, 0.16); drawPuppet(x, W.YOU, { ...W.SIT, yaw: y }, { K: 200, L }); x.restore(); })));
+  at(x, 1230, 1030, 200, () => armchair(new Pen(x, 200, L, "#210063", 0.02), 35, 14)); at(x, 1680, 1200, 430, () => drawPuppet(x, W.YOU, { ...W.TEA, yaw: 32 }, { K: 430, L })); };
+export const people = (x: any, w: number, h: number) => { const K = 125; bg(x, w, h); const l = [W.POTTS, W.MRSPOTTS, W.TREVOR, W.ZARA, W.TEACHER, W.NIGEL, W.OFFICER, W.MINISTRY, W.ARTHUR, W.DOCTOR, W.PAINTER]; l.forEach((s, i) => at(x, 95 + i * 173, 500, K, () => drawPuppet(x, s, { ...W.STAND, yaw: 28 }, { K, L }))); [...W.STREET, W.statue(W.ARTHUR), { ...W.POTTS, wear: ["beard", "hat"] }, { ...W.OFFICER, wear: ["tie", "phones"] }].forEach((s: any, i) => at(x, 95 + i * 173, 1020, K, () => drawPuppet(x, s, { ...W.STAND, yaw: i % 2 ? -32 : 30 }, { K, L }))); };
+export const items = (x: any, w: number, h: number) => { bg(x, w, h); const n = Object.keys(ITEMS); n.forEach((k, i) => at(x, 120 + (i % 10) * 186, 190 + Math.floor(i / 10) * 340, 210, () => drawItem(new Pen(x, 210, L, "#210063", 0.02), k, L, { text: k === "sign" ? "FISH|AHEAD" : undefined, t: 0.3 }))); void mix; void CHAIR; };

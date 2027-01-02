@@ -1,0 +1,15 @@
+# voice: bm_george
+# speed: 1.14
+# Made from film.txt by tools/chapters.py. Edit that file, not this one.
+
+What if / you fell down a hole* / that went all the way through* / the Earth? ~0.3
+First, / we have to cheat*. ~0.15 / No air* in the hole. ~0.15 / And no melting*. ~0.3
+Then you / jump in*. ~0.5
+In about / twenty minutes*, / you reach the middle*, / going faster than / {28,000|twenty eight thousand}* / kilometres an hour. ~0.3
+Here, gravity / pulls you every way* / at once, / so it cancels out*. ~0.35
+You fly past*, / and start / to slow down*. ~0.2 / And about / forty minutes* / after you jumped, ~0.15
+you pop up* / on the other side. ~0.4
+For a moment, / you stop*. ~0.25 / So grab* something. ~0.3 / Quickly*. ~0.5
+Because if you miss*, / you fall all the way back*. ~0.35
+And back again*. ~0.3 / And back again*. ~0.3
+Hello* again. ~1.3

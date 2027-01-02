@@ -1,0 +1,13 @@
+"""Music and effects for lever seven, the speed of light."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from chapter import *
+f = Chapter(3, 55); C, N, P, m = f.C, f.N, f.P, f.m
+f.duck(C['lever'], C['fast']); f.sec(C['fast'], C['slow'], 'grand', 1, celesta, .14); f.duck(C['slow'], C['atoms']); f.sec(C['atoms'], m('ignore') - .1, 'silly', .7); W, H = m('wait'), m('there'); f.sec(W + .3, H - .3, 'float', .6); f.stab(H, .9); f.sec(C['past'], C['behind'], 'float', 1.1, clarinet, .1, rest=.3); B = m('behind'); f.stab(B, 1.2, False); f.sec(C['limit'], C['bus'], 'walk', .8, clarinet, .12); f.sec(C['bus'], C['colour'], 'jolly', .9, clarinet, .13)
+f.sec(C['colour'], C['shop'], 'float', 1.1, celesta, .1); f.sec(C['shop'], C['week'], 'tense', .8, clarinet, .1); f.sec(C['week'], m('week') - .9, 'jolly', .9, lead, .17); f.sec(m('week') - .8, C['real'], 'gentle', .8, clarinet, .12, rest=.4); f.sec(C['real'], C['back'], 'grand', .9, celesta, .13); f.duck(C['back'], m('next') - .35); f.stab(m('next'), 1.4)
+f.lever_shots('lever', 'slow'); f.pull(m('walk')); [P(whoosh(.25, 600, 3000), t, .1, pan(i, .7)) for i, t in enumerate(np.arange(C['fast'] + 2, C['slow'], .3))]; f.label(m('seven')); I = m('ignore'); P(stamp(), I, .7); P(clang(110, .4), I, .2); P(flick(), C['lamp'] + .7, .5, -.4); [P(wood(700 if i % 2 else 560), t, .13) for i, t in enumerate(np.arange(W + .4, H - .1, .5))]; [P(step(.3), t, .16) for t in np.arange(W + 1.4, H, .4)]; P(shimmer(.8), H - .1, .2); P(ding(1047, .8), H, .15)
+f.birds(C['past'], C['bus'], .05); [P(ding(1500 + 150 * (i % 3), .15), t, .04) for i, t in enumerate(np.arange(C['past'], C['park'], .4))]; f.label(m('ago')); P(boing(260, .35), B - .05, .3); P(slide(300, 1500, .25), B - .1, .14); f.steps(C['limit'], C['bus'], .45, .18); f.label(m('walk2') - .55); q = secs(C['colour'] - C['bus']); f.bed.put(fade(lp(np.sign(np.sin(2 * np.pi * (46 + 4 * np.sin(q)) * q)), 260), .1, .1), C['bus'], .2); f.feet(m('push') - 1.2, C['colour'], .16, .2); P(horn(220, .4), C['bus'] + .3, .15)
+P(slide(400, 1300, .8), m('blue') - .4, .1); P(slide(1000, 260, .8), m('red') - .4, .1); f.label(m('blue') + .05); f.label(m('red') + .05); t = C['shop'] + .1; g = .22
+while t < C['week'] - .1: P(wood(900 if int(t * 10) % 2 else 700), t, .2, .4); t += g; g *= 1.13 if t > C['shop'] + 2 else 1
+f.feet(C['shop'], m('week') - .9, .17, .13); f.label(m('five')); f.label(m('week')); P(sigh(.7), m('week') + .3, .22); f.bed.put(fade(lp(noise(C['back'] - C['real']), 200), .2, .2), C['real'], .2); f.label(m('younger')); f.room_hum(C['back'], m('next') - .35); f.pull(m('on'), True); X = m('next'); P(whoosh(.35, 200, 3000), X - .3, .5); P(cymbal(1.2), X, .25); P(thud(50, .4), X, .5)
+f.finish()

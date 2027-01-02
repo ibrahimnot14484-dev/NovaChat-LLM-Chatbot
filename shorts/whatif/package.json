@@ -1,0 +1,7 @@
+{
+  "name": "whatif",
+  "private": true,
+  "type": "module",
+  "description": "Painted 3D world and drawn characters for the long films (built on the what-if kit by WinkLore, MIT)",
+  "dependencies": { "@napi-rs/canvas": "1.2.1", "esbuild": "0.23.1", "postprocessing": "6.36.4", "three": "0.169.0" }
+}
