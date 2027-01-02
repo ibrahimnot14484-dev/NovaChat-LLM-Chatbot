@@ -1,0 +1,35 @@
+// THE PEOPLE OF THE FILMS. Our own cast: nobody here belongs to another channel.
+import { character, pose } from "./puppet/cast";
+import type { Pose, Spec } from "./puppet/types";
+
+/** YOU: paper-white head, a crest of three feathers, a dressing gown all week and duck slippers */
+export const YOU: Spec = character({ name: "you", metres: 1.45, heads: 2.66, garment: "gown", color: "#EF5A33", trim: "#FFF0D2", under: "#9CC7F2", hair: "crest", hairColor: "#8A4620", hairLight: "#E08A48", legs: "#7FB2E8", pj: "#FFFFFF", duck: true, wear: ["stripes"] });
+export const POTTS: Spec = character({ name: "Mr Potts", metres: 1.72, heads: 3.15, garment: "cardigan", color: "#4F9A62", trim: "#FFD27A", under: "#FFF6E2", hair: "bald", hairColor: "#B9BCD0", legs: "#8C6A4E", sole: "#4A2E2A", shoe: "#8A4B2A", skin: "#FFD5BC", wear: ["moustache"], wide: 1.12 });
+export const MRSPOTTS: Spec = character({ name: "Mrs Potts", metres: 1.66, heads: 3.1, garment: "coat", color: "#B65BB4", trim: "#FFD27A", under: "#FFF6E2", hair: "bun", hairColor: "#C9CCE0", legs: "#8C7AB8", sole: "#4A2E5A", shoe: "#6A3A7A", skin: "#FFD5BC" });
+export const TREVOR: Spec = character({ name: "Trevor", metres: 1.5, heads: 2.75, garment: "jumper", color: "#3F8F5A", stripe: "#FFD23A", hair: "spiky", hairColor: "#E8702A", legs: "#4A5C9A", sole: "#3F8F5A", skin: "#FFDCC6", wide: 1.14 });
+export const ZARA: Spec = character({ name: "Zara", metres: 1.42, heads: 2.63, garment: "hoodie", color: "#FFC22E", trim: "#FFFFFF", hair: "curly", hairColor: "#3A2450", hairLight: "#7A5AA8", legs: "#4F7BD0", sole: "#FFC22E", skin: "#B97850" });
+export const TEACHER: Spec = character({ name: "Miss Hale", metres: 1.7, heads: 3.3, garment: "cardigan", color: "#4B8FD6", trim: "#FFD27A", under: "#FFF6E2", hair: "bun", hairColor: "#6A3A2A", legs: "#6A5A9A", sole: "#4A2E5A", shoe: "#8A4B5A", skin: "#F2C3A0", glasses: true });
+export const NIGEL: Spec = character({ name: "Nigel", metres: 1.74, heads: 3.3, garment: "suit", color: "#5C6FB8", trim: "#FFD27A", under: "#FFFFFF", stripe: "#E4512B", hair: "short", hairColor: "#7A4A2A", legs: "#4A5490", sole: "#2A2450", shoe: "#4A3A5A", skin: "#FFDCC6", glasses: true, wear: ["tie"] });
+export const OFFICER: Spec = character({ name: "officer", metres: 1.7, heads: 3.2, garment: "suit", color: "#2F4BA8", trim: "#E8EDF8", under: "#DCEBFF", stripe: "#1E2A60", hair: "short", hairColor: "#5A3018", legs: "#2F3F86", sole: "#1E2450", shoe: "#2A2A55", skin: "#E9B48E", wear: ["tie", "police"] });
+export const MINISTRY: Spec = character({ name: "the woman in the black coat", metres: 1.76, heads: 3.4, garment: "coat", color: "#3B3560", trim: "#8E86C8", under: "#FFFFFF", stripe: "#D8344A", hair: "bob", hairColor: "#2A1D50", hairLight: "#6A58B0", legs: "#2E2A55", sole: "#1A1040", shoe: "#2E2A55", skin: "#F6D2BC", wear: ["tie", "shades"] });
+export const ARTHUR: Spec = character({ name: "Corporal Arthur Crumb", metres: 1.72, heads: 3.1, garment: "coat", color: "#8C8A55", trim: "#FFC928", under: "#E9E0BC", stripe: "#6A6A3E", hair: "crest", hairColor: "#8A4620", hairLight: "#E08A48", legs: "#7C7A4C", sole: "#4A3326", shoe: "#6A4630", skin: "#FFE2CE", wear: ["tie", "belt", "medals"] });
+export const DOCTOR: Spec = character({ name: "scientist", metres: 1.72, heads: 3.3, garment: "coat", color: "#EEF2FB", trim: "#9AA8D0", under: "#8FD0C0", stripe: "#E4512B", hair: "curly", hairColor: "#9A9DB8", hairLight: "#E8EAF6", legs: "#6A78A8", sole: "#3A3560", shoe: "#4A4470", skin: "#F2C3A0", glasses: true, wear: ["tie"] });
+export const PAINTER: Spec = character({ name: "scientist 2", metres: 1.68, heads: 3.2, garment: "coat", color: "#EEF2FB", trim: "#9AA8D0", under: "#F2C04A", stripe: "#5A4FC0", hair: "pony", hairColor: "#2A1D50", hairLight: "#6A58B0", legs: "#5A7AB0", sole: "#3A3560", shoe: "#4A4470", skin: "#C98A62", wear: ["tie"] });
+/** people of the street: eight passers-by, each with one strong colour */
+export const STREET: Spec[] = [
+  character({ name: "a", metres: 1.7, heads: 3.3, garment: "hoodie", color: "#F0487A", trim: "#FFF1C9", hair: "bob", hairColor: "#4A2A6A", hairLight: "#8A62C0", legs: "#3F4E8C", skin: "#FFD5BC" }),
+  character({ name: "b", metres: 1.78, heads: 3.4, garment: "track", color: "#2FA3A0", stripe: "#FFFFFF", hair: "short", hairColor: "#2A1D50", hairLight: "#6A58B0", legs: "#2F4B8C", skin: "#A8683F" }),
+  character({ name: "c", metres: 1.38, heads: 2.6, garment: "tee", color: "#FFFFFF", stripe: "#3F8FE0", hair: "curly", hairColor: "#C9702E", legs: "#5A6AA0", skin: "#FFDCC6" }),
+  character({ name: "d", metres: 1.68, heads: 3.2, garment: "coat", color: "#E9A23A", trim: "#8A4B2A", under: "#FFFFFF", stripe: "#3F8F5A", hair: "pony", hairColor: "#F2C04A", legs: "#5A4A7A", sole: "#4A2E2A", shoe: "#8A4B2A", skin: "#FFDCC6" }),
+  character({ name: "e", metres: 1.75, heads: 3.35, garment: "jumper", color: "#6A5AC8", stripe: "#FFD23A", hair: "helmet", hairColor: "#1E1638", hairLight: "#6A5AA8", legs: "#7A5A48", skin: "#C98A62" }),
+  character({ name: "f", metres: 1.4, heads: 2.63, garment: "hoodie", color: "#43B45B", trim: "#FFFFFF", hair: "bun", hairColor: "#2A1D50", hairLight: "#6A58B0", legs: "#4A5C9A", skin: "#8A5636", glasses: true }),
+  character({ name: "g", metres: 1.7, heads: 3.2, garment: "suit", color: "#4A4E86", trim: "#FFD27A", under: "#FFFFFF", stripe: "#2FA3A0", hair: "bald", hairColor: "#7A4A2A", legs: "#3A3E70", sole: "#2A2450", shoe: "#4A3A5A", skin: "#F2C3A0", wear: ["tie"] }),
+  character({ name: "h", metres: 1.66, heads: 3.15, garment: "cardigan", color: "#E4512B", trim: "#FFD27A", under: "#FFF6E2", hair: "curly", hairColor: "#F0F0FA", hairLight: "#FFFFFF", legs: "#6A78A8", sole: "#4A2E2A", shoe: "#8A4B2A", skin: "#FFD5BC", glasses: true })];
+/** the same person in stone or bronze */
+export const statue = (S: Spec, base = "#B9B4C8"): Spec => { const q = character({ name: S.name, metres: S.heightM, heads: S.H, garment: S.top.kind, color: base, trim: base, under: base, stripe: base, hair: S.hair.style, hairColor: base, legs: base, sole: base, shoe: base, skin: base, wear: S.wear }); return { ...q, ink: "#4A3F6E", top: { ...q.top, trim: base }, shoe: { sole: base, body: base } }; };
+
+const A = (a: number, f: number, a2: number, f2: number, hand: Pose["armL"] extends infer T ? any : never = "relaxed", o = {}) => ({ a, f, a2, f2, hand, ...o });
+/** his resting pose: one hand in the gown pocket, the other one holds the mug */
+export const TEA: Pose = pose({ armL: { ...A(18, 0, -2, 0), pocket: 0.9 }, armR: { to: [-0.34, 1.16], bend: -1, hand: "grip", hold: { name: "mug", rot: 0, off: [-0.02, 0.02] } }, face: { lid: 0.34, browL: { h: 0.01, r: 2 }, browR: { h: 0.0, r: -2 }, mouth: "rest" } });
+export const STAND: Pose = pose({ armL: { a: 15, f: 2, a2: -5, f2: 8, hand: "relaxed" }, armR: { a: 15, f: 2, a2: -5, f2: 8, hand: "relaxed" } });
+export const SIT: Pose = pose({ seat: true, armL: { to: [0.56, 0.96], bend: 1, hand: "relaxed" }, armR: { to: [-0.3, 1.14], bend: -1, hand: "grip", hold: { name: "mug", rot: 0 } }, face: { lid: 0.34 } });

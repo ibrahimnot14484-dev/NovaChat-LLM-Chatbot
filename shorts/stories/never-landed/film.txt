@@ -1,0 +1,183 @@
+# What If You Jumped... and NEVER Came Down?
+#
+# Every line starts a new shot, unless it starts with +
+# |  another cut      ~.4  a pause in seconds      @name  another voice      {show|say}  how to pronounce it
+# The facts about real people, buildings and planets are true. Their sources are in README.md next to this file.
+
+== cold
+What if you jumped, | and never came down? ~.35
+This is you. ~.15 | That's a puddle. ~.2 | And in between, there's nothing. ~.45
+You've been up here for nine years. ~.3
+A truck couldn't move you. | A tank couldn't move you. ~.25 | And tonight, | the whole town is tied to your left leg. ~.6
+You have a sip of tea. ~.7
+It all started on a Monday, | with a puddle, | and a maths test. ~.6
+
+== jump
+Monday. ~.2 | Eight forty one. ~.25 | You're late for school, | and you're still in your dressing gown. ~.35
+There's a maths test. ~.2 | You haven't revised. ~.4
+There's a puddle. ~.3 | So you jump. ~.7
+And at the top of the jump, ~.5 | you stop. ~1.3
+You wait. ~1.1
+You look down. ~.5 | The puddle looks up. ~.9
+"Huh," you say. ~.7
+Now, this happens to everyone. ~.2 | At the top of every jump, you've stopped going up, | and you haven't started coming down. ~.25 | So for an instant, you're completely still, | in mid air. ~.35
+That's real. ~.15 | It just normally takes no time at all. ~.35
+Yours is taking a bit longer. ~.8
+You can move your arms. ~.15 | You can move your legs. ~.15 | You just can't go anywhere. ~.5
+Your best friend Zara pulls your hand. ~.5 | Nothing. ~.5
+@zara Are you doing that on purpose? ~.4
+"No," you say. ~.6
+Trevor gives you a shove. ~.6 | Trevor falls in the puddle. ~.9
+By nine o'clock, half the school is hanging off you. ~.5 | You haven't moved a millimetre. ~.6
+Then Miss Hale comes out with the register. ~.3
+@teacher You're late. ~.3
+"I'm here," you say. ~.3
+@teacher You're forty one centimetres away. ~.6
+And she's got your maths test. ~.25
+@teacher You can do it when you come down. ~.6
+You look at the test. ~.7 | You look at the sky. ~.8
+You're fine up here. ~.9
+
+== still
+It's lucky you got stuck to the right thing, though. ~.3
+Because nothing on Earth is actually still. ~.3
+Your town is spinning round | at a thousand kilometres an hour. ~.2 | The Earth is going round the Sun | at a hundred and seven thousand. ~.2 | And the Sun is going round the galaxy | at about eight hundred thousand. ~.4
+So if you were really stuck, in space, ~.3 | then one second after you jumped, | the Earth would be thirty kilometres away. ~.5 | With your school on it. ~.3 | And all the air. ~.8
+So you're not stuck in space. ~.2 | You're stuck to the pavement. ~.3 | Without touching it. ~.7
+It gets dark. ~.35 | Everyone goes home for dinner. ~.3 | You don't. ~.7
+Zara leaves you her coat. ~.6
+It turns out you can sleep in mid air. ~.25 | Astronauts do it every night, | in sleeping bags tied to the wall, | so they don't float off and bump into things. ~.35
+You don't bump into anything. ~.35 | That's sort of the problem. ~.7
+And if you need the toilet, ~.9 | anyway. ~.8
+
+== famous
+Tuesday. ~.25 | A man turns up with a stopwatch. ~.4
+This is Nigel. ~.25 | Nigel's from the Big Book of Records. ~.4
+@nigel That's the longest jump in history. ~.45
+"Have I won?" you say. ~.4
+@nigel Not until you land. ~.7
+So Nigel sits down, ~.5 | and waits. ~.8
+Remember Nigel. ~.7
+Wednesday. ~.2 | The council puts cones round you. ~.6
+Thursday. ~.2 | You get a parking ticket. ~.9
+Friday. ~.2 | You're on the news. ~.25 | The headline is, ~.2 | "Still Up." ~.7
+And on Saturday, the crowds come. ~.25 | They bring sandwiches. | They bring deckchairs. | Someone brings an ice cream van. ~.5
+That's nothing new. ~.2 | People have always loved looking at somebody stuck up in the air. ~.35
+Sixteen hundred years ago, in Syria, | a man called Simeon climbed up a pillar, | and lived on it ~.25 | for thirty seven years. ~.5 | Even emperors asked him for advice. ~.5
+And in nineteen thirty, | a man called Alvin Kelly sat on a flagpole | for forty nine days. ~.3 | Twenty thousand people came to watch him | sit. ~.7
+They both did it on purpose, though. ~.7
+
+== experts
+Then the experts arrive. ~.35
+First, a truck. ~.3 | Five tonnes. ~.6 | The rope snaps. ~.5
+Then a helicopter. ~.3 | Ten tonnes. ~.7 | That rope snaps as well. ~.4 | Trevor falls in the puddle. ~.9
+Then the army sends a tank. ~.35 | Sixty tonnes. ~.9 | The tank digs itself a hole. ~.7
+Then they bring the biggest crane in the world. ~.3 | It can lift five thousand tonnes. ~.25 | That's four hundred London buses. ~.4
+You weigh thirty two kilos. ~.35 | With the tea. ~.9
+Something goes ping. ~1.0 | It isn't you. ~.8
+Then come the scientists. ~.25 | Four hundred of them. ~.4
+They measure your feet. ~.1 | They measure your hair. ~.1 | They measure the air underneath you. ~.4
+They write eleven thousand pages. ~.3 | The answer is on the last one. ~.5 | "Stuck." ~1.0
+They ask you hundreds of questions. ~.3 | But there's one they never ask. ~.6
+You don't mention it. ~1.0
+
+== useful
+Then one day, somebody hangs a coat on you. ~.6
+So somebody hangs a bag on you. ~.4 | Then a bike. ~.5 | Then Mrs Potts ties up her washing line. ~.7
+And that's when the town works it out. ~.5
+Everything on Earth moves. ~.25
+On a hot day, the Eiffel Tower leans away from the Sun. ~.25 | The tallest building in the world sways in the wind. ~.25 | Even the ground goes up and down. ~.25
+Twice a day, the Moon lifts Switzerland by up to twenty five centimetres, ~.3 | and puts it back. ~.7
+But not you. ~.4 | You're the only thing in the world | that stays put. ~.7
+So the town stops trying to get you down, | and starts hanging things on you. ~.6
+A swing. ~.4 | The Christmas lights. ~.45 | One end of the new bridge. ~.8
+When it rains, they feel bad, | so they build you a roof. ~.4 | Then walls. ~.35 | Then a front door. ~.6
+Then Mr Potts moves in. ~1.0
+@potts Can you move? ~.4
+"No," you say. ~.8
+Mr Potts hasn't seen the middle of his telly for two years. ~1.0
+
+== grow
+Then you turn eleven, ~.3 | and something happens. ~.6
+You grow. ~.7
+But your head's stuck where it is. ~.4 | So you can't grow up. ~.6
+You grow down. ~1.1
+Forty one centimetres. ~.4 | Thirty six. ~.4 | Thirty one. ~.6
+It's not as silly as it sounds. ~.25 | Astronauts get taller in space, | by up to three percent, | because there's nothing squashing their backs. ~.5
+A scientist draws a graph. ~.35 | If you keep going, | you'll touch the ground on your eighteenth birthday. ~.7
+The world goes mad. ~.4
+There are T shirts. ~.1 | There's a countdown. ~.1 | There's a cake the size of a bus. ~.5
+Twenty five. ~.4 | Eighteen. ~.4 | Eleven. ~.5
+Everyone else is growing up too. ~.35 | Trevor gets a moustache. ~.6 | Zara passes her maths test. ~.6
+And then it's your birthday. ~.5
+Four billion people are watching. ~.35 | Nigel stands up. ~.7
+Six. ~.8 | Five. ~.8 | Four. ~1.9
+You've stopped growing. ~1.0
+Four centimetres. ~1.5
+Somebody coughs. ~1.1
+It's nice cake, though. ~1.1
+
+== quiet
+Nobody likes a story without an ending. ~.5
+So the cameras go home. ~.35 | The crowd goes home. ~.35 | Even the ice cream van goes home. ~1.0
+Zara's leaving too. ~.35 | She's going to university, | four hundred miles away. ~.5
+@zaraold I'll come back. ~.6
+"I'll be here," you say. ~1.3
+She hangs her coat on you. ~.9
+And that's the thing about being stuck. ~.35 | Everyone else goes somewhere. ~.6 | You hold the coats. ~1.5
+Nigel stays. ~.7 | He's on his fourth chair. ~.9
+There was a man who lived in an airport in Paris. ~.25 | He'd got stuck there without his papers. ~.3 | He stayed for eighteen years. ~.5
+But here's the strange part. ~.3 | After eleven years, they brought him his papers. ~.35 | He was free to go. ~.5 | The door was right there. ~1.0
+He stayed for seven more. ~1.1
+You think about that a lot. ~1.1
+
+== storm
+And then comes the storm. ~.9
+It's the worst one for three hundred years. ~.4
+The wind takes the cones. ~.25 | Then it takes the bus stop. ~.3 | Then it takes Mr Potts's house. ~.7
+On the bright side, he can see the telly now. ~.5 | It's going that way. ~.8
+In America, there was a weather station | that they chained to the top of a mountain, | so it wouldn't blow away. ~.35 | That's real. ~.4
+Your town hasn't got a mountain. ~.7
+It's got you. ~1.3
+Somebody ties a dog to your ankle. ~.5 | Then a pram. ~.35 | Then the school bus. ~.5 | Then the church. ~.8
+Every rope in town. ~.3 | Every house, ~.1 | every car, ~.1 | every single person, ~.3 | tied to your left leg. ~1.1
+The wind pulls. ~1.8
+You don't move. ~1.8
+For nine years, they tried to pull you down. ~.6
+Tonight, nobody lets go. ~2.4
+In the morning, the town's still there. ~.6 | Some of it's upside down. ~.9
+They give you a medal. ~.4 | They hang it on you. ~.5 | Next to the coats. ~1.1
+
+== ask
+Then, one Monday, a car stops. ~.7
+It's Zara. ~.9 | She came back. ~.9
+She looks at your feet. ~.35 | She looks at the puddle. ~.7
+And she asks you the one question nobody ever asked. ~.7
+@zaraold What were you thinking? ~.5 | When you jumped? ~1.6
+Ten years. ~.35 | Four hundred scientists. ~.35 | Eleven thousand pages. ~1.0
+So you tell her. ~1.0
+You were ten. ~.4 | You were late. ~.25 | There was a test. ~.25 | And everything that was about to happen | was going to be awful. ~.7
+But at the very top of that jump, ~.4 | just for a moment, ~.4 | nothing was happening at all. ~1.0
+It was quiet. ~.8 | It was nice up there. ~.9
+And you thought, ~.6 | "I'd like to stay here." ~2.0
+So you did. ~2.0
+Nobody was holding you up. ~.6 | You weren't stuck. ~.9 | You just weren't ready to land. ~2.2
+@zaraold And now? ~1.6
+You look down the street. ~.9
+People are late for things. ~.5 | People are dropping things. ~.5 | Trevor's fallen in something. ~.9
+It looks awful. ~.8
+You'd quite like a go. ~2.0
+
+== land
+So you give back the coats. ~.7 | You untie the washing line. ~.6 | You hand Zara your tea. ~.9
+And for the first time in ten years, ~.6 | you want to come down. ~1.6
+Four centimetres. ~.9 | Three. ~.9 | Two. ~.9 | One. ~2.0 | ~2.2
+Your slipper's full of puddle. ~1.0 | It's horrible. ~1.0 | It's brilliant. ~1.9
+@teacher You're late. ~.9
+She's still got the maths test. ~1.0
+You get eleven percent. ~1.1
+So. ~.25 If you could stop at the top of one moment, | and just stay there, ~.35 | which one would you pick? ~1.3
+Oh, and Nigel. ~.5
+Nigel's waited ten years for this. ~.5 | It's the longest jump in human history. ~.6
+He looks at his stopwatch. ~1.8
+He never pressed start. ~2.6

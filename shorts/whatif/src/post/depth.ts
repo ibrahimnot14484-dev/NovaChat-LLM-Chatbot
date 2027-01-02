@@ -1,0 +1,3 @@
+// Writes the distance of every pixel in metres, packed in two bytes: log2(1 + z) / 12.
+import { BlendFunction, Effect, EffectAttribute } from "postprocessing";
+export class DepthEffect extends Effect { constructor() { super("DepthEffect", /* glsl */ `void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) { float z = depth > .99999 ? 4000.0 : -getViewZ(depth); float v = clamp(log2(1.0 + z) / 12.0, 0.0, 0.9999) * 255.0; outputColor = vec4(floor(v) / 255.0, fract(v), 0.0, 1.0); }`, { attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL }); } }
