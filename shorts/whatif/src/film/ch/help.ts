@@ -24,7 +24,7 @@ export default [
   S("you run out", "aft full -8", [you("shrug")], { h: 2.6, day: "DAY 98" }),
   sky("So it says", "HELF", { h: 24, el: 50, day: "DAY 98" }),
   sky("HELF", "HELF", { h: 17, el: 66, day: "DAY 98", z: [1, 1.1] }),
-  S("Theyll know", "aft half 8", [you("hips", { x: -0.3 }), sus({ x: 0.75, z: 0.1, s: 0.45 })], { h: 1.9, day: "DAY 98" }),
+  S("Theyll know", "aft half 8", [you("hips", { x: -0.3 }), sus({ x: 0.75, z: 0.1, s: 0.45 })], { h: 2.35, dy: -0.25, day: "DAY 98" }),
   S("Now", "aft face 4", [you("sideL")], { h: 1.15, day: "DAY 98" }),
   S("Remember Nigel", "office half 6", [who(NIGEL, "calm")], { h: 1.7, dy: 0.25, mood: "night", ...nig }),
   S("Nigels the man", "deck half 10", [who(NIGEL, "read:clipboard")], { h: 1.8, dy: 0.28, mood: "dusk", ...nig }),

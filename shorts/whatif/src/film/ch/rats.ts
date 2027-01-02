@@ -35,8 +35,8 @@ export default [
   S("Theyve got little", "news 1 0 2", [art({ x: 0, y: 0.5, z: 0.4, s: 1 }, page([], false)), sus({ x: -0.3, y: 0.66, z: 0.44, s: 0.36 }), sus({ x: 0.28, y: 0.66, z: 0.44, s: 0.36 }), it("hat", { x: -0.25, y: 1.09, z: 0.46, s: 0.26 }), it("hat", { x: 0.33, y: 1.09, z: 0.46, s: 0.26 })], { h: 1.1, dy: 0.65 }),
   S("Its a person", "street half 8", [NG("shout")], { h: 1.9, dy: 0.25 }),
   S("That was Nigel", "street half -6", [NG("sad", { x: 0 })], { h: 1.7, dy: 0.25 }),
-  S("And out on the sea", "aft full 10 8", [you("lounge", { x: -0.2, z: 0, y: 0 })], { h: 3, dy: -0.2, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: -1.35 }]] }),
-  S("with Susan", "aft half 6 10", [you("lounge", { x: -0.2, z: 0 }), sus({ x: 0.12, y: 0.66, z: 0.14, s: 0.34 })], { h: 1.9, dy: -0.25, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: -1.35 }]] }),
-  S("Any day now", "aft wide 6 14", [you("lounge", { x: -0.2, z: 0 }), sus({ x: 0.12, y: 0.66, z: 0.14, s: 0.34 })], { h: 5.4, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: -1.35 }]], z: [1.1, 1] }),
+  S("And out on the sea", "aft full 10 8", [you("lounge", { x: -0.25, z: 0, y: 0.36 })], { h: 3, dy: -0.2, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: 1.5 }]] }),
+  S("with Susan", "aft half 6 10", [you("lounge", { x: -0.25, z: 0, y: 0.36 }), sus({ x: 0.12, y: 0.86, z: 0.14, s: 0.34 })], { h: 1.9, dy: -0.25, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: 1.5 }]] }),
+  S("Any day now", "aft wide 6 14", [you("lounge", { x: -0.25, z: 0, y: 0.36 }), sus({ x: 0.12, y: 0.86, z: 0.14, s: 0.34 })], { h: 5.4, day: "DAY 103", plate: { off: true }, add: [["sunbed", { x: -72, z: 0, ry: 1.5 }]], z: [1.1, 1] }),
 ] as List;
 void [both, LIGHT, FAR];

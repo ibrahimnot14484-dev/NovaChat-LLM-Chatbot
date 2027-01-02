@@ -9,7 +9,7 @@ varying vec3 vWp; varying vec3 vWn;
 float wh(vec3 p) { p = fract(p * 0.3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float wn(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(wh(i), wh(i + vec3(1,0,0)), f.x), mix(wh(i + vec3(0,1,0)), wh(i + vec3(1,1,0)), f.x), f.y), mix(mix(wh(i + vec3(0,0,1)), wh(i + vec3(1,0,1)), f.x), mix(wh(i + vec3(0,1,1)), wh(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
 /** the painted look: brushy value changes over every surface and a soft darkening near the ground */
-export const paint = (m: THREE.Material, extra = "", k = 1) => { m.onBeforeCompile = (s) => { s.uniforms.uSnow = SNOW;
+export const paint = (m: THREE.Material, extra = "", k = 1, snow = 1) => { m.onBeforeCompile = (s) => { s.uniforms.uSnow = SNOW;
   s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWp; varying vec3 vWn;").replace("#include <project_vertex>", `#include <project_vertex>
   { vec4 q = vec4(transformed, 1.0); vec3 nn = objectNormal;
   #ifdef USE_INSTANCING
@@ -21,7 +21,7 @@ export const paint = (m: THREE.Material, extra = "", k = 1) => { m.onBeforeCompi
     float v = (a - .5) * .17 + (b - .5) * .10 + (c - .5) * .055; diffuseColor.rgb *= 1.0 + v * ${k.toFixed(2)};
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, 1.0, .92), (a - .5) * .8);
     if (abs(vWn.y) < .6 && vWp.y > -1.0) diffuseColor.rgb *= mix(vec3(.74, .72, .84), vec3(1.0), smoothstep(-.05, .85, vWp.y)); ${extra}
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.90, .94, 1.0) * (.93 + .1 * a), uSnow * smoothstep(.38, .72, vWn.y + (b - .5) * .35 + (c - .5) * .2)); }`); };
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.90, .94, 1.0) * (.93 + .1 * a), uSnow * ${snow.toFixed(2)} * smoothstep(.38, .72, vWn.y + (b - .5) * .35 + (c - .5) * .2)); }`); };
   m.customProgramCacheKey = () => "paint" + extra + k; return m; };
 
 type Rec = { pos: number[]; nor: number[]; uv: number[]; col: number[] };
