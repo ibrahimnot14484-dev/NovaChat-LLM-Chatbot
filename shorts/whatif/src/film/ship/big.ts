@@ -22,3 +22,6 @@ export const under = (x: X, c: Ctx, o: { hull?: boolean; dark?: number; life?: n
 void label;
 /** a small thing by name, or a drawing, at a spot of the picture; k = pixels per unit */
 export const put = (x: X, px: number, py: number, k: number, f: string | ((P: Pen) => void), o: any = {}) => at(x, px, py, k, (P) => (typeof f === "string" ? drawItem(P, f, LIGHT, o) : f(P)), o.rot ?? 0);
+
+/** a flat picture that the camera slowly moves in on, so a diagram never sits still */
+export const creep = (f: (x: X, c: Ctx) => void, by = 0.07) => (x: X, c: Ctx) => { f(x, c); const s = 1 + by * c.u; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage((x as any).canvas, 960 - 960 * s, 540 - 540 * s, 1920 * s, 1080 * s); x.restore(); };

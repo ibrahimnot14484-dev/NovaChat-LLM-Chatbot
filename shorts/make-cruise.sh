@@ -13,4 +13,4 @@ t['chapters'].append(dict(id='end',t=d,end=e));t['shots']+=[dict(ch='end',i=0,t=
 json.dump(t,open(B+'timeline-end.json','w'))
 P
 (cd whatif && node film.cjs render ../$B/timeline-end.json ../$B/film ../$B/silent.mp4 "${1:-4}")
-ffmpeg -nostdin -v error -y -i $B/silent.mp4 -i $B/mix.wav -map 0:v -map 1:a -c:v copy -af "volume=1dB,alimiter=limit=0.89:level=false" -c:a aac -b:a 192k -shortest -movflags +faststart out/$F.mp4
+ffmpeg -nostdin -v error -y -i $B/silent.mp4 -i $B/mix.wav -map 0:v -map 1:a -c:v copy -af "volume=1.1dB,aresample=192000,alimiter=limit=0.8:attack=2:release=60:level=false,aresample=48000" -c:a aac -b:a 256k -shortest -movflags +faststart out/$F.mp4

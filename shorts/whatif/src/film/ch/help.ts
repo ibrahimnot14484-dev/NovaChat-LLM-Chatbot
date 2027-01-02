@@ -1,4 +1,5 @@
 import { S, Y, you, who, sus, cap, it, art, mob, start, now, think, pic, count, go, mixN, say, INK, P, NIGEL, BOSS, ARMY, LADY, FAR, type List } from "../ship/all";
+import { creep } from "../ship/big";
 start(); now({ day: "DAY 94", you: Y.b2, off: true });
 const H = (text: string): [string, any] => ["help", { text, x: -85.5, z: -4.4, y: 0 }];
 const sky = (w: string, text: string, o: any = {}) => S(w, `aft ${o.h ?? 21} ${o.az ?? 0} ${o.el ?? 56}`, o.who ?? [], { h: 21, dy: -8, dx: 0, ...(text ? { add: [H(text)] } : {}), ...o });
@@ -45,7 +46,7 @@ export default [
   desk("And then one", "half", "tea", { on: { thursday: "huh" } }, { h: 1.7, az: -6 }),
   screen("theres a little", 1, { found: true }),
   desk("And on the top", "face", "shock", {}, { h: 1.25, dy: 0.15, z: [1, 1.14] }),
-  S("Helf", "far wide", [], { flat: (x, c) => { x.save(); x.translate(960, 540); x.scale(2.7, 2.7); x.translate(-960 + 190, -540 - 30); blue(1, true)(x, { ...c, t: 5 }); x.restore(); }, day: null }),
+  S("Helf", "far wide", [], { flat: creep((x: any, c: any) => { x.save(); x.translate(960, 540); x.scale(2.7, 2.7); x.translate(-960 + 190, -540 - 30); blue(1, true)(x, { ...c, t: 5 }); x.restore(); }), day: null }),
 ] as List;
 function CREWMAN() { return { ...P.ARTHUR, name: "coast", wear: ["captain"] } as any; }
 void [cap, art, mob, think, pic, LADY, FAR];
