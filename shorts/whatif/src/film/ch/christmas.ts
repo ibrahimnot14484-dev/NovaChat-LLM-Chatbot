@@ -1,7 +1,7 @@
 import { S, Y, you, who, sus, cap, it, art, start, now, count, go, mixN, think, INK, NIGEL, BOSS, MUM, P, type List } from "../ship/all";
 import { chart } from "../ship/big";
 start(); now({ day: "CHRISTMAS DAY", you: Y.b4, off: true, roll: 4, mood: "xmas" });
-const TREE: [string, any][] = [["brollyTree", {}]], GIFT: [string, any][] = [[-1.9, "#E5402E", 0.6], [-1.2, "#3FB8AF", 0.45], [1.5, "#FFC93A", 0.55], [2.1, "#6AA0F0", 0.42]].map(([x, c, s]) => ["box", { s: [s, (s as number) * 0.8, s], at: [x, 0, -1.3], col: c, ry: 0.3 }] as [string, any]), ALL = [...TREE, ...GIFT];
+const TREE: [string, any][] = [["brollyTree", {}]], GIFT: [string, any][] = [[-1.9, "#E5402E", 0.6], [-1.2, "#3FB8AF", 0.45], [1.5, "#FFC93A", 0.55], [2.1, "#6AA0F0", 0.42]].map(([x, c, s]) => ["gift", { s, x, col: c, rib: c === "#FFC93A" ? "#E5402E" : "#FFF2D8" }] as [string, any]), ALL = [...TREE, ...GIFT];
 const ng = { day: null, roll: 0, mood: "day", plate: { off: false } } as any, xh = { ...ng, mood: "xmas", add: [["table", { x: -0.4, z: -1.35 }]] } as any;
 const N = (a: string, o: any = {}) => who(NIGEL, a, o);
 export default [
