@@ -24,7 +24,9 @@ SR = V.SR
 CAST = dict(
     you=("bm_george", 1.1, 1, None, 1), officer=("bf_emma", 1.0, 1, "megaphone", 1), potts=("bm_lewis", 1.0, 1, None, 1.05),
     pottstv=("bm_lewis", 1.0, 1, "tv", 1), teacher=("bf_isabella", .95, 1, None, .95), trevor=("bm_fable", .9, 1.3, None, 1),
-    nigel=("bm_daniel", .85, 1, None, .9), zara=("bf_lily", .92, 1.2, None, .95), zaraold=("bf_lily", .92, 1, None, .95), ministry=("bf_alice", .95, .96, None, 1), arthur=("bm_fable", .84, .97, "old", .95))
+    nigel=("bm_daniel", .85, 1, None, .9), zara=("bf_lily", .92, 1.2, None, .95), zaraold=("bf_lily", .92, 1, None, .95), ministry=("bf_alice", .95, .96, None, 1), arthur=("bm_fable", .84, .97, "old", .95),
+    tannoy=("bf_emma", .98, 1, "tv", .85), news=("bf_alice", 1.0, 1, None, 1), boss=("bm_lewis", .98, 1, None, 1.05), fisher=("bm_fable", .9, .92, "tv", 1),
+    desk=("bf_isabella", 1.0, 1, None, .95), mum=("bf_emma", .88, .94, None, 1), prof=("bm_fable", .95, 1, None, 1))
 CUT = .07  # a cut lands just before the word
 
 

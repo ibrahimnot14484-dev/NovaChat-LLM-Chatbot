@@ -20,7 +20,7 @@ export const paint = (m: THREE.Material, extra = "", k = 1) => { m.onBeforeCompi
   { float a = wn(vWp * vec3(.55, .8, .55)), b = wn(vWp * vec3(2.3, 3.4, 2.3) + 7.0), c = wn(vWp * vec3(9.0, 5.0, 9.0) + 3.0);
     float v = (a - .5) * .17 + (b - .5) * .10 + (c - .5) * .055; diffuseColor.rgb *= 1.0 + v * ${k.toFixed(2)};
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, 1.0, .92), (a - .5) * .8);
-    if (abs(vWn.y) < .6) diffuseColor.rgb *= mix(vec3(.74, .72, .84), vec3(1.0), smoothstep(-.05, .85, vWp.y)); ${extra}
+    if (abs(vWn.y) < .6 && vWp.y > -1.0) diffuseColor.rgb *= mix(vec3(.74, .72, .84), vec3(1.0), smoothstep(-.05, .85, vWp.y)); ${extra}
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.90, .94, 1.0) * (.93 + .1 * a), uSnow * smoothstep(.38, .72, vWn.y + (b - .5) * .35 + (c - .5) * .2)); }`); };
   m.customProgramCacheKey = () => "paint" + extra + k; return m; };
 
@@ -60,7 +60,7 @@ export class Builder {
     for (const s of [1, -1]) { face([-W * s, 0, D * s, W * s, 0, D * s, r * s, h, 0, -W * s, 0, D * s, r * s, h, 0, -r * s, h, 0], [-W / T, 0, W / T, 0, r / T, S, -W / T, 0, r / T, S, -r / T, S]); face([W * s, 0, D * s, W * s, 0, -D * s, r * s, h, 0], [-D / T, 0, D / T, 0, 0, S]); }
     for (const s of [1, -1]) for (const q of [1, -1]) this.bar(mat, [x + W * s, y + 0.02, z + D * q], [x + r * s, y + h + 0.02, z], 0.12, { col: o.col }); if (r > 0) this.bar(mat, [x - r, y + h + 0.03, z], [x + r, y + h + 0.03, z], 0.14, { col: o.col }); }
   mats(): Record<string, THREE.Material> { const t = this.tex, M = (map: THREE.Texture | null, o: THREE.MeshLambertMaterialParameters = {}, k = 1) => paint(new THREE.MeshLambertMaterial({ map, vertexColors: true, ...o }), "", k); const r: Record<string, THREE.Material> = {};
-    for (const k of ["stone", "brick", "roof", "planks", "plaster", "siding", "asphalt", "slabs", "checker"]) r[k] = M(t[k]); r.metal = M(null, {}, 1.2); r.glow = new THREE.MeshBasicMaterial({ vertexColors: true });
+    for (const k of ["stone", "brick", "roof", "planks", "plaster", "siding", "asphalt", "slabs", "checker"]) r[k] = M(t[k]); r.metal = M(null, {}, 1.2); r.poolwall = M(null, {}, 0.5); r.glass = M(null, { emissive: new THREE.Color("#FFB347"), emissiveIntensity: 0 }, 1.1); LIT.push(r.glass as THREE.MeshLambertMaterial); r.glow = new THREE.MeshBasicMaterial({ vertexColors: true });
     for (const k of Object.keys(t)) if (!r[k] && !["leaves", "grass", "fl0", "fl1", "fl2", "fl3"].includes(k)) { const w = /^(win1|win2|cafe|clock)$/.test(k); r[k] = M(t[k], { side: THREE.DoubleSide, ...(w ? { emissive: new THREE.Color(k === "clock" ? "#FFF2C8" : "#FFB347"), emissiveMap: t[k], emissiveIntensity: 0 } : {}) }, 0.4); if (w) LIT.push(r[k] as THREE.MeshLambertMaterial); } return r; }
   finish(root: THREE.Object3D, noShadow: string[] = []) { const M = this.mats(); for (const [k, r] of this.rec) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(r.pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(r.nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(r.uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(r.col, 3)); const m = new THREE.Mesh(g, M[k]); if (!M[k]) throw new Error("no material " + k); m.name = k; m.castShadow = !noShadow.includes(k); m.receiveShadow = true; root.add(m); } this.rec.clear(); }
 }
