@@ -10,7 +10,7 @@ const notes = (x: X, c: Ctx) => { for (let i = 0; i < 6; i++) { const u = (c.T *
 /** a wave of jam jars down the stairs of the hall */
 const jam: Who = (c, q) => { const R = rng(9); return [...Array(64)].flatMap((_, i) => { const t = c.t * 1.05 - (i % 32) * 0.085 + 0.5, u = t / 1.7; if (u < 0) return []; const z = Math.min(1.4, mixN(-8.4, -1.2, u)), st = Math.max(0, (-(z + 3.5)) / 0.4) * 0.2, x = (R() - 0.5) * 2.5 * (1 + Math.max(0, u - 1) * 2); return [(it("jam", { x, y: Math.min(2.8, st) + 0.22 * Math.abs(Math.sin(t * 9 + i)) + 0.08, z, s: 0.5 + R() * 0.25, rot: t * 400 + i * 50 }) as any)(c, q)]; }).flat(); };
 const wave = (k: number) => (x: X, c: Ctx) => { const g = go(c.t, 0, 1.4); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); void g; void k; x.restore(); };
-const inBath = (a: string, o: any = {}) => you(a, { x: 0, z: 0, y: -0.42, ...o }), BATH: [string, any][] = [["bath", { x: 0, z: 0 }]];
+const inBath = (a: string, o: any = {}) => you(a, { x: 0, z: 0, y: -0.14, ...o }), BATH: [string, any][] = [["bath", { x: 0, z: 0 }]];
 const dark = (a: number) => (x: X) => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(8,5,38,${a})`; x.fillRect(0, 0, 1920, 1080); x.restore(); };
 const calm = { mood: "grey" } as any;
 export default [
@@ -41,12 +41,12 @@ export default [
   S("You get into", "plain full 8", [inBath("up")], { h: 2.4, dy: 0.05, ...IN, add: BATH }),
   S("Its the only thing", "plain 1.3 20 8", [], { h: 1.4, dy: -0.1, ...IN, sway: 3, add: BATH }),
   S("You hold on", "plain half 6", [inBath("push", { yaw: 60 })], { h: 1.5, dy: 0.1, ...IN, add: BATH }),
-  S("Susan holds on", "plain half -6", [inBath("shock"), sus({ x: 0.02, y: 1.5, z: 0.1, s: 0.36, arms: "hold" })], { h: 1.6, dy: 0.25, ...IN, add: BATH }),
+  S("Susan holds on", "plain half -6", [inBath("shock"), sus({ x: 0.02, y: 1.62, z: 0.1, s: 0.36, arms: "hold" })], { h: 1.6, dy: 0.25, ...IN, add: BATH }),
   S("And it goes on", "farr 80 14 6", [], { h: 74, ...ST, sway: 8, over: (x, c) => { const k = Math.sin(c.T * 9) > 0.93 || (c.t > 1.1 && c.t < 1.2) ? 0.55 : 0; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(230,240,255,${k})`; x.fillRect(0, 0, 1920, 1080); x.restore(); } }),
   S("And about four", "plain half 8", [inBath("blank"), sus({ x: 0.55, y: 0.76, z: 0.2, s: 0.32 })], { h: 1.7, dy: 0.1, ...IN, sway: 3, add: BATH, top: dark(0.3) }),
   S("And the emergency", "corr wide 0 3", [], { h: 3, ...IN, sway: 2, top: (x, c) => { const k = c.word("wakes") > 0 ? (Math.sin(c.T * 31) > -0.2 ? 0.1 : 0.55) : 0.62; dark(k)(x); } }),
-  S("Its another beautiful", "plain big 6", [inBath("blank")], { h: 1.25, dy: 0.1, ...IN, sway: 2, add: BATH, over: (x) => glow(x, 1500, 160, 620, "255,214,130", 0.55) }),
-  S("And you start to laugh", "plain big -4", [inBath("laugh")], { h: 1.3, dy: 0.1, ...IN, sway: 2, add: BATH }),
+  S("Its another beautiful", "plain big 6", [inBath("blank")], { h: 1.3, dy: 0, ...IN, sway: 2, add: BATH, over: (x) => glow(x, 1500, 160, 620, "255,214,130", 0.55) }),
+  S("And you start to laugh", "plain big -4", [inBath("laugh")], { h: 1.3, dy: 0, ...IN, sway: 2, add: BATH }),
   S("And you cant", "plain half 6", [inBath("laugh"), sus({ x: 0.55, y: 0.76, z: 0.2, s: 0.32 })], { h: 1.6, dy: 0.1, ...IN, sway: 2, add: BATH }),
   S("And then it isnt", "plain full 4", [inBath("cry"), sus({ x: 0.62, y: 0.76, z: 0.2, s: 0.34 })], { h: 2.3, dy: 0, ...IN, sway: 1, add: BATH, z: [1.12, 1] }),
   S("In the morning", "sea 70 8 5", [], { h: 54, dy: -2, mood: "dusk" }),

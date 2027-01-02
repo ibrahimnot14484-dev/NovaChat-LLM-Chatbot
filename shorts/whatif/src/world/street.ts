@@ -50,7 +50,7 @@ export function street(B: Builder): { flowers: (readonly [number, number, number
   const fl: (readonly [number, number, number, number])[] = [], hedges: number[][] = []; // near pavements
   for (const z of [26.1, 36.9]) { B.box("slabs", 46, 0.12, 2.8, 0, -0.04, z); B.box("stone", 46, 0.16, 0.24, 0, -0.04, z + (z < 30 ? 1.5 : -1.5), { col: "#E8E2DA" }); }
   for (let i = 0; i < 8; i++) B.box("plaster", 0.55, 0.012, 6.6, -3.15 + i * 0.9, 0.02, STREET_Z, { col: "#FFFDF6" }); 
-  bus(B, 12.6, 29.3, Math.PI); car(B, -14.5, 29.1, Math.PI, "#3E8FE0"); car(B, -9.2, 33.9, 0, "#E5482A", 0.12); car(B, 17.5, 33.9, 0, "#5BB56A");
+  bus(B, 12.6, 29.3, Math.PI); car(B, -14.5, 29.1, Math.PI, "#3E8FE0"); car(B, -36, 33.9, 0, "#E5482A", 0.12); car(B, 17.5, 33.9, 0, "#5BB56A");
   for (const x of [-18, -5, 5.6, 19]) lamp(B, x, 25.3, 1); for (const x of [-12, 7.5, 21]) lamp(B, x, 37.7, -1);
   // bus shelter
   B.frame(-9.4, 0.08, 26.1, 0, () => { for (const x of [-1.6, 1.6]) for (const z of [-0.6, 0.6]) B.box("metal", 0.09, 2.4, 0.09, x, 0, z, { col: "#1F7A7A" }); B.rbox("metal", 3.7, 0.16, 1.8, 0.06, 0, 2.4, 0, { col: "#F0632E" }); B.rbox("metal", 3.5, 0.05, 1.6, 0.02, 0, 2.56, 0, { col: "#FFF6E6" }); B.box("metal", 3.1, 1.7, 0.03, 0, 0.45, -0.6, { col: "#C9ECFA" }); for (const y of [0.42, 2.15]) B.box("metal", 3.2, 0.06, 0.07, 0, y, -0.6, { col: "#1F7A7A" }); B.box("metal", 0.05, 1.7, 0.06, 0, 0.45, -0.6, { col: "#1F7A7A" }); bench(B, 0, -0.25, 0); B.quad("busStop", 0.62, 0.62, 2.3, 2.35, 0.03); B.quad("busStop", 0.62, 0.62, 2.3, 2.35, -0.03, { ry: Math.PI }); B.cyl("metal", 0.04, 0.05, 2.7, 2.3, 0, 0, { col: "#1F7A7A" }); });

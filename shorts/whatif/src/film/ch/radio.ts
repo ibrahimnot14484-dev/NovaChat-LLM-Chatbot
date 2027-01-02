@@ -11,7 +11,7 @@ const R = (w: string, act = "show:radio", o: any = {}, q: any = {}) => S(w, `bri
 export default [
   S("Day twenty six", "bridge wide 8 4", [you("calm", { x: -0.4 })], { h: 3.4 }),
   R("You find a radio", "show:radio=low", { f: { lid: 0.05, mouth: "o", gaze: [-0.7, 0] } }, { day: "DAY 26", size: "half" }),
-  S("Its a little one", "bridge full -8", [you("point", { x: 0.3, yaw: 10 }), it("radio", { x: 1.45, y: 1.3, z: 0.1, s: 0.7, text: "low" })], { h: 2.6, dx: 0.4, add: [["cupboard", { x: 2.35, z: -0.6, y: 0 }]] }),
+  S("Its a little one", "bridge full -8", [you("point", { x: 0.3, yaw: 10 }), it("radio", { x: 1.5, y: 1.06, z: 0.1, s: 0.7, text: "low" })], { h: 2.6, dx: 0.4, add: [["cupboard", { x: 2.35, z: -0.6, y: 0 }]] }),
   S("It only works", "far 120 20 6", [], { h: 120, dy: 14, over: (x, c) => { for (let i = 0; i < 3; i++) { const u = (c.T * 0.6 + i / 3) % 1; x.globalAlpha = (1 - u) * 0.9; x.strokeStyle = "#FFC93A"; x.lineWidth = 12; x.beginPath(); x.ellipse(1010, 470, 60 + 420 * u, 24 + 170 * u, 0, 0, 7); x.stroke(); } x.globalAlpha = 1; } }),
   S("So every day", "ball full 6", [you("show:radio", { z: -1, on: { switch: "both:radio" } })], { h: 2.9, dz: -1, day: "DAY 27" }),
   R("Hello", "show:radio", { f: { lid: 0.1, mouth: "smile", gaze: [-0.6, 0] } }, { day: "DAY 27", size: "big", h: 1.3 }),

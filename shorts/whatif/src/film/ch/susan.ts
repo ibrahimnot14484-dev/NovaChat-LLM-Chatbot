@@ -28,7 +28,7 @@ export default [
   S("Neither of you", "kit full 10", [you("calm", { x: -0.75, yaw: 30, f: { lid: 0.3, mouth: "rest", gaze: [0.6, -0.7] } }), sus({ x: 0.75, z: 0.2, s: 0.42, hold: "cracker" })], { ...night, h: 2.6, top: torch(960, 620, 860), z: [1, 1.1] }),
   S("You put down", "kit half -4", [you("calm", { x: -0.3, on: { ladle: "happy" } }), it("ladle", { x: 0.7, y: 0.2, z: 0.1, s: 0.7, rot: 100 })], { ...night, h: 1.8, top: torch(900, 520, 820) }),
   S("You call her", "kit rat 6 4", [sus({ x: 0, z: 0, hold: "cracker" })], { h: 0.85, day: "DAY 42", over: (x, c) => { if (c.word("susan") > 0) { x.save(); x.font = "800 130px Poppins"; x.textAlign = "center"; x.lineJoin = "round"; x.lineWidth = 34; x.strokeStyle = "#210063"; x.strokeText("SUSAN", 1480, 330); x.fillStyle = "#FFC93A"; x.fillText("SUSAN", 1480, 330); x.restore(); } } }),
-  S("Susans very", "deck half 8", [you("calm", { x: -0.55 }), sus({ x: 0.6, z: 0.2, s: 0.55 })], { h: 2.2, dy: -0.1, day: "DAY 43" }),
+  S("Susans very", "deck half 8", [you("calm", { x: -0.55 }), sus({ x: 0.6, z: 0.2, s: 0.55 })], { h: 2.5, dy: -0.25, day: "DAY 43" }),
   S("She likes crackers", "table 1 6", [T(0, 0.62, { hold: "cracker" })], { h: 1.15, dy: 0.75, day: "DAY 43" }),
   S("She likes jam", "table 1 -6", [T(-0.25, 0.62), it("jam", { x: 0.4, y: 0.84, z: 0.4, s: 0.7 })], { h: 1.15, dy: 0.75, day: "DAY 44" }),
   S("She doesnt like", "hall half 6", [cap({ x: 0.5, z: -0.1 }), sus({ x: -0.5, z: 0.3, s: 0.45 })], { h: 2.6, dy: 0.05, day: "DAY 45" }),
