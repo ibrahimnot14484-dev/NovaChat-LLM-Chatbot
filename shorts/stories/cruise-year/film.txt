@@ -2,7 +2,7 @@
 #
 # Every line starts a new shot, unless it starts with +
 # |  another cut      ~.4  a pause in seconds      @name  another voice      {show|say}  how to pronounce it
-# The facts about real ships, people and the sea are true. Their sources are in README.md next to this file.
+# The facts about real ships, people and the sea are true. Their sources are in shorts/README.md.
 
 == cold
 What if you got stuck on a cruise ship, | on your own, | for a year? ~.5
