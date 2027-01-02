@@ -52,7 +52,7 @@ export function drawPuppet(x: CanvasRenderingContext2D, S0: Spec, p: Pose, o: Dr
   if (S.backpack && !back) pack(P, S, J, HX, HY, false);
   for (const a of arms) if (isBehind(a)) drawArm(P, S, a, null);
   const T = torso(P, S, J, HX, HY, p.sway ?? 0);
-  if (p.seat) { x.save(); x.translate(J.piv[0], J.piv[1]); x.rotate(-J.lean); x.translate(-J.piv[0], -J.piv[1]); lap(P, S0, [HX, HY], J.yaw, p.sway ?? 0, (A, side) => shoe(P, S, J.yaw, { A, side, leg: { toe: 16, ...(side > 0 ? p.legL : p.legR) }, shin: 0 })); x.restore(); }
+  if (p.seat) { x.save(); x.translate(J.piv[0], J.piv[1]); x.rotate(-J.lean); x.translate(-J.piv[0], -J.piv[1]); const out = (p.legL?.f ?? 0) > 60, sg = Math.sign(Math.sin(rad(J.yaw)) || 1); if (out) for (const q of [0.07, 0]) { const A: P2 = [HX + sg * (1.02 + q), HY + 0.06 + q]; shoe(P, S, J.yaw, { A, side: 1, leg: { foot: -62 }, shin: 0 } as any); const b = new Path2D(); b.roundRect(Math.min(HX, A[0]), A[1] - 0.1, Math.abs(A[0] - HX), 0.24, 0.1); P.fill(b, S.legs.base); P.line(b); } lap(P, S0, [HX, HY], J.yaw, p.sway ?? 0, (A, side) => out ? undefined : shoe(P, S, J.yaw, { A, side, leg: { toe: 16, ...(side > 0 ? p.legL : p.legR) }, shin: 0 })); x.restore(); }
   for (const a of arms) if (!isBehind(a) && !overHead(a)) drawArm(P, S, a, T);
   if (arms.some((a) => (a.pk ?? 0) > 0.45 && !isBehind(a))) P.clip(T.body, () => T.pocket());     // the hands go in behind the pocket; the thumbs stay outside
   for (const a of arms) if (a.hook && !isBehind(a)) { hook(P, S, a); drawArm(P, S, a, T, true); }

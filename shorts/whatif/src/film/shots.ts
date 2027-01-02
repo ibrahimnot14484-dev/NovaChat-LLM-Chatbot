@@ -1,3 +1,3 @@
 import type { List } from "./lib";
-import jump from "./ch/jump";
-export const CHAPTERS: Record<string, List> = { jump };
+import cold from "./ch/cold"; import board from "./ch/board"; import alone from "./ch/alone"; import happened from "./ch/happened"; import plan from "./ch/plan"; import power from "./ch/power"; import food from "./ch/food"; import toilets from "./ch/toilets"; import jobs from "./ch/jobs"; import beacon from "./ch/beacon"; import radio from "./ch/radio"; import susan from "./ch/susan"; import iceberg from "./ch/iceberg"; import wave from "./ch/wave"; import help from "./ch/help"; import rats from "./ch/rats"; import bottles from "./ch/bottles"; import summer from "./ch/summer";
+export const CHAPTERS: Record<string, List> = { cold, board, alone, happened, plan, power, food, toilets, jobs, beacon, radio, susan, iceberg, wave, help, rats, bottles, summer };
