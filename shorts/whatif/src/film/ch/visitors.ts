@@ -55,7 +55,7 @@ export default [
   row("They take the anchor", "sea 10 -10 12", { h: 9, z: [1.14, 1] }),
   S("And then its quiet", "deck wide 8 6", [you("calm")], { you: Y.ghost, h: 5.4, z: [1.08, 1] }),
   S("Theyve left a torch", "hall 1.2 6 6", [it("torch", { x: 0, y: 0.16, z: 0.2, s: 1, rot: 80 })], { h: 1.1, dy: -0.15, mood: "day" }),
-  S("and some trousers", "hall 1.2 -6 6", [it("trousers", { x: 0, y: 0.5, z: 0.2, s: 0.8 })], { h: 1.7, dy: 0.1, mood: "day" }),
+  S("and some trousers", "hall 1.2 -6 6", [it("trousers", { x: 0, y: 0.5, z: 0.2, s: 0.8 })], { h: 1.9, dy: -0.15, mood: "day" }),
   S("and half a sandwich", "hall 1.2 8 6", [it("sandwich", { x: 0, y: 0.34, z: 0.2, s: 1.1 })], { h: 1.15, dy: 0.0, mood: "day" }),
   S("You give Susan", "table half 6", [you("down", { x: -0.35, z: -0.35 }), sus({ x: 0.4, y: 0.84, z: 0.2, s: 0.42, hold: "cheese" })], { h: 1.7, dy: 0.05, mood: "day" }),
   S("You keep the bread", "table half -6", [you("hold:sandwich", { z: -0.35 })], { h: 1.5, dy: 0.05, mood: "day" }),

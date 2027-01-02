@@ -6,7 +6,7 @@ const bins: any = { add: [["bin", { x: -3.4, z: 5.6, col: "#3FA052" }], ["bin", 
 const shore = { day: null, mood: "grey", plate: { off: false } } as any;
 const old = { day: "1886", mood: "dusk", plate: { off: false } } as any;
 const letter = (lines: [string, number][]) => (P0: any, x: any) => { const q = new Path2D(); q.roundRect(-0.62, 0, 1.24, 0.95, 0.03); P0.fill(q, "#FFF7DF"); P0.line(q); x.save(); x.scale(1, -1); x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "middle"; lines.forEach(([t, s], i) => { x.font = `800 ${s}px Poppins`; x.fillText(t, 0, -0.95 + (0.95 * (i + 0.75)) / (lines.length + 0.5)); }); x.restore(); };
-const write = (w: string, n: string, lines: [string, number][], o: any = {}) => S(w, "table 1.15 2 4", [art({ x: 0, y: 0.86, z: 0.35, s: 0.95 }, letter(lines))], { h: 1.25, dy: 0.78, z: [1, 1.1], over: count(() => n, { x: 260, y: 300, size: 100 }), ...o });
+const write = (w: string, n: string, lines: [string, number][], o: any = {}) => S(w, "table 1.15 2 4", [art({ x: 0, y: 0.86, z: 0.35, s: 0.95 }, letter(lines))], { h: 1.25, dy: 0.78, z: [1, 1.1], over: count(() => n, { x: 172, y: 300, size: 74 }), ...o });
 const bob = (x: number, z: number, s = 1, i = 0) => (c: any, q: any) => (it("bottle", { x: x + 0.3 * c.t, y: -15.05 + 0.1 * Math.sin(c.T * 2 + i), z, s, rot: 60 + 10 * Math.sin(c.T * 1.6 + i) }) as any)(c, q);
 export default [
   S("Day one hundred", "aft wide 8 8", [you("calm", { x: -0.6 }), sus({ x: 0.6, z: 0.2 })], { h: 5 }),

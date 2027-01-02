@@ -19,7 +19,7 @@ export default [
   S("Its nice", "deck big 4", [you("happy")], { h: 1.25 }),
   S("Its grass", "deck half -8", [you("happy")], { h: 1.8, over: think(1450, 300, 200, (Q) => { for (let i = 0; i < 9; i++) { const x = -0.6 + i * 0.15, h = 0.5 + 0.3 * ((i * 0.618) % 1), q = blob([[x - 0.07, -0.45], [x + 0.06 * (i % 3 - 1), h - 0.3], [x + 0.07, -0.45]], true, 4); Q.fill(q, i % 2 ? "#4FAE3E" : "#74C94E"); Q.line(q, INK, 0.03); } }, { tail: [1170, 430] }) }),
   S("Then theres a seagull", "rail full 8 3", [you("lookup", { x: -0.6 })], { h: 3, dy: 0.3, over: (x, c) => swim(x, c, "gull", 1250 + 120 * Math.sin(c.T * 0.8), 330 + 20 * Math.sin(c.T * 2), 150) }),
-  S("Then theres a crisp", "deck 1.2 6 6", [it("crisps", { x: 0, y: 0.02, z: 0.2, s: 1 })], { h: 1.3, dy: -0.25 }),
+  S("Then theres a crisp", "deck 1.2 6 6", [it("crisps", { x: 0, y: 0.18, z: 0.2, s: 1 })], { h: 1.3, dy: -0.25 }),
   S("And then theres a thin", "rail 40 0 2", [], { h: 30, dy: -6, dz: -60, add: LAND, mood: "grey", z: [1, 1.15] }),
   S("Land", "rail half 6", [you("shock")], { h: 1.6 }),
   S("You look at the captain", "rail full 8 3", [you("sideL", { x: -0.8 }), cap({ x: 0.8, foot: 1, bend: 0.12 })], { h: 2.5, dy: 0.05 }),
