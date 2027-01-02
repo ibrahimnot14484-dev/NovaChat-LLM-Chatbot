@@ -52,6 +52,28 @@ node tools/render.cjs eiffel-tower build/stills 540 "sold:.1,.9 run:.5"
 - `tools/chapters.py` splits it, so each chapter is built like a Short (`shots.js` and `sound.py`). Edit `film.txt`, not the files it writes.
 - `stories/<film>/lib.js` and `chapter.py` hold the cast, the poses and the music that all chapters share.
 
+## The 45-minute film
+
+`bash make-cruise.sh` builds *What If You Got STUCK on a Cruise Ship for a YEAR?*: 30 chapters and more than 1,100 shots, in widescreen. It takes a few hours on a 4-core machine.
+
+- `stories/cruise-year/film.txt` is the script. `music.py`, `sound.py` and `mix.py` next to it make the music, effects and final sound.
+- `whatif/` draws the pictures. `src/world/` is the painted 3D ship and town, `src/film/ship/` the cast, poses and shot language, and `src/film/ch/` the shots, one file per chapter.
+- To look at single shots: `cd whatif && node film.cjs stills ../build/cruise-year/timeline.json ../build/cruise-year/film ../build/stills cold:3-9`
+
+The drawing kit in `whatif/` is built on [ricksclips-style-shorts](https://github.com/WinkLore/ricksclips-style-shorts) by WinkLore (MIT). Its licence is in `whatif/LICENSE-what-if-kit.txt`. The ship, story, music and characters made for this film are our own.
+
+### True stories in the film
+
+| In the film | Source |
+| --- | --- |
+| The empty cruise ship that drifted away in 2013 (*Lyubov Orlova*) | [Wikipedia](https://en.wikipedia.org/wiki/MV_Lyubov_Orlova), [National Geographic](https://www.nationalgeographic.com/science/article/140319-ghost-ship-malaysia-airliner-atlantic-ocean) |
+| The fisherman who drifted for 438 days (José Salvador Alvarenga) | [Wikipedia](https://en.wikipedia.org/wiki/Jos%C3%A9_Salvador_Alvarenga) |
+| The ghost ship of the Arctic (*Baychimo*) | [Wikipedia](https://en.wikipedia.org/wiki/SS_Baychimo) |
+| Emergency power for 36 hours | [US rules for ships](https://www.ecfr.gov/current/title-46/chapter-I/subchapter-J/part-112) |
+| Emergency beacons | [AMSA](https://beacons.amsa.gov.au/about/float-free-epirbs.asp) |
+| 46,800 eggs in a week | [Fox News / AP](https://www.foxnews.com/travel/cruise-ship-food-10680-hot-dogs-just-tip-of-the-iceberg) |
+| Who gets paid for saving a ship | [Cornell Law School](https://www.law.cornell.edu/background/amistad/salvage.html) |
+
 ## What is here
 
 | Folder | What it holds |
